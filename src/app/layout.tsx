@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope } from "next/font/google";
+import { EB_Garamond, Spectral } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const spectral = Spectral({
+  variable: "--font-perpetua-web",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "SMENET UNTIRTA Student Chapter | Platform Digital (Prototipe)",
+    default: "SMENET UNTIRTA Student Chapter | Platform Digital",
     template: "%s | SMENET UNTIRTA Student Chapter",
   },
   description:
@@ -33,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${instrumentSerif.variable} ${manrope.variable} h-full antialiased`}
+      className={`${spectral.variable} ${ebGaramond.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#1A232B]">
         {children}
