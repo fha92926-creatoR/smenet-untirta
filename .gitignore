@@ -34,8 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
-# provisioned credential secrets (never commit!)
+# provisioned credential secrets & netlify local state (never commit!)
 /.secrets
+/.netlify
 *.pdf
 
 # vercel

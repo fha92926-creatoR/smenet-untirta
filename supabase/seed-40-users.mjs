@@ -23,15 +23,15 @@ if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
   process.exit(1);
 }
 
-const SECRETS_PATH = path.resolve(
-  process.cwd(),
-  ".secrets",
-  "accounts-provision.json",
-);
+const CANDIDATE_PATHS = [
+  path.resolve(process.cwd(), ".secrets", "accounts-provision.json"),
+  path.resolve(process.cwd(), "..", ".smenet-secrets", "accounts-provision.json"),
+];
+const SECRETS_PATH = CANDIDATE_PATHS.find((p) => fs.existsSync(p));
 
-if (!fs.existsSync(SECRETS_PATH)) {
+if (!SECRETS_PATH) {
   console.error(
-    `Berkas ${SECRETS_PATH} tidak ditemukan. Jalankan hanya sekali menggunakan file hasil generate-40-accounts.mjs.`,
+    `Berkas accounts-provision.json tidak ditemukan di:\n- ${CANDIDATE_PATHS.join("\n- ")}`,
   );
   process.exit(1);
 }
