@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf9f6;
+  --paper-muted: #f3f1eb;
+  --surface: #ffffff;
+  --ink: #1a232b;
+  --ink-secondary: #42505c;
+  --ink-muted: #5c6975;
+  --border-hairline: #ddd9d0;
+  --border-strong: #c8c3b8;
+  --sme-blue: #006aa6;
+  --sme-blue-dark: #005282;
+  --sme-blue-soft: #eaf4fa;
+  --sme-blue-border: #bcdcee;
+  --sme-green: #507b1b;
+  --sme-green-accent: #96c239;
+  --sme-green-soft: #eef6e4;
+  --sme-green-border: #c6dda7;
+}
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-heading: var(--font-manrope), system-ui, sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, serif;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+}
+
+/* Visible, high-contrast keyboard focus outline across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--sme-blue);
+  outline-offset: 2px;
+}
+
+/* Skip link helper */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 60;
+  background: var(--sme-blue);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}

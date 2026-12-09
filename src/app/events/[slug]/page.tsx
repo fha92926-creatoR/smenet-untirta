@@ -1,0 +1,89 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useCallback } from "react";
+import { EventDetailView } from "@/components/EventDetailView";
+import { PublicShell } from "@/components/PublicShell";
+import { getPublishedEventBySlug } from "@/features/events/service";
+import type { Event } from "@/features/events/types";
+import { getMediaAssetById } from "@/features/media/service";
+import type { MediaAsset } from "@/features/media/types";
+import { useSmenetQuery } from "@/lib/use-smenet-data";
+
+interface EventDetailPayload {
+  event: Event | null;
+  poster: MediaAsset | null;
+}
+
+export default function EventDetailPage() {
+  const params = useParams<{ slug: string }>();
+  const slug = Array.isArray(params.slug) ? params.slug[0] : params.slug;
+
+  const fetcher = useCallback(async (): Promise<EventDetailPayload> => {
+    if (!slug) return { event: null, poster: null };
+    const event = await getPublishedEventBySlug(slug);
+    if (!event) return { event: null, poster: null };
+    const poster = await getMediaAssetById(event.posterMediaId);
+    return { event, poster };
+  }, [slug]);
+
+  const { data, loading, error } = useSmenetQuery(fetcher);
+
+  return (
+    <PublicShell>
+      {error && (
+        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+          <div
+            role="alert"
+            className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+          >
+            {error}
+          </div>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-4">
+          <div className="h-8 w-2/3 rounded bg-[#F3F1EB]" />
+          <div className="h-64 rounded bg-[#F3F1EB]" />
+        </div>
+      ) : !data?.event ? (
+        <section
+          aria-labelledby="tidak-ditemukan"
+          className="mx-auto max-w-2xl px-4 py-16 sm:px-6 text-center space-y-4"
+        >
+          <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#5C6975]">
+            404 · Halaman Tidak Tersedia
+          </p>
+          <h1
+            id="tidak-ditemukan"
+            className="font-heading text-3xl font-bold text-[#1A232B]"
+          >
+            Kegiatan tidak ditemukan
+          </h1>
+          <p className="text-base leading-relaxed text-[#42505C]">
+            Tautan kegiatan yang Anda buka tidak tersedia, telah dihapus, atau
+            masih berstatus draf di portal pengurus.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Link
+              href="/events"
+              className="inline-flex min-h-[44px] items-center justify-center rounded bg-[#006AA6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#005282]"
+            >
+              Lihat semua kegiatan
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center justify-center rounded border border-[#C8C3B8] bg-white px-5 py-2.5 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+            >
+              Kembali ke beranda
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <EventDetailView event={data.event} poster={data.poster} />
+      )}
+    </PublicShell>
+  );
+}
