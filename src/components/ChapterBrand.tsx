@@ -20,7 +20,7 @@ export function ChapterBrand({ href = "/", compact = false }: ChapterBrandProps)
         <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded border border-[#DDD9D0] bg-white p-0.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/smenet-untirta-logo.jpg"
+            src="/images/smenet-untirta-logo.png"
             alt="Logo SME Sultan Ageng Tirtayasa University Student Chapter"
             width={40}
             height={40}

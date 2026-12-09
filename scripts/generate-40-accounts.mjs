@@ -17,7 +17,7 @@ const LOGO_PATH = path.join(
   PROJECT_ROOT,
   "public",
   "images",
-  "smenet-untirta-logo.jpg",
+  "smenet-untirta-logo.png",
 );
 const PDF_OUTPUT_PATH = path.resolve(
   PROJECT_ROOT,
