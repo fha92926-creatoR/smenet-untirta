@@ -9,8 +9,8 @@ Aplikasi SMENET Digital Platform dirancang **dual-mode**:
 ## Bagian 1: Menyiapkan Supabase
 
 1. Buat proyek baru di [Supabase Dashboard](https://supabase.com/dashboard).
-2. Buka **SQL Editor**, salin seluruh isi berkas `supabase/migrations/001_initial_schema.sql`, lalu klik **Run**.
-   - Migrasi ini membuat seluruh tabel, mengaktifkan RLS pada semua tabel, membuat bucket `smenet-media` (maksimal 2 MB, JPEG/PNG/WebP), dan memasang trigger `enforce_max_40_accounts` yang mengunci kapasitas tetap **40 akun**.
+2. Buka **SQL Editor**, jalankan secara berurutan `supabase/migrations/001_initial_schema.sql` lalu `supabase/migrations/002_org_chart_nodes.sql`.
+   - Migrasi ini membuat seluruh tabel (termasuk `org_chart_nodes` untuk diagram alir struktur yang dapat disunting Admin & Superadmin), mengaktifkan RLS pada semua tabel, membuat bucket `smenet-media` (maksimal 2 MB, JPEG/PNG/WebP), dan memasang trigger `enforce_max_40_accounts` yang mengunci kapasitas tetap **40 akun**.
 3. **Matikan pendaftaran publik:**
    - Buka **Authentication -> Providers -> Email**.
    - Matikan **Allow new users to sign up** (agar tidak ada akun ke-41 yang bisa mendaftar sendiri).

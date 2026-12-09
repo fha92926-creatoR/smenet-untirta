@@ -6,6 +6,8 @@ import {
 import type { StoredAccountRecord } from "@/features/auth/types";
 import type { Event } from "@/features/events/types";
 import type { MediaAsset } from "@/features/media/types";
+import { SEED_ORG_CHART_NODES } from "@/features/orgchart/seed";
+import type { OrgChartNode } from "@/features/orgchart/types";
 import type {
   Assignment,
   Department,
@@ -61,6 +63,10 @@ interface SmenetDBSchema extends DBSchema {
     value: StoredAccountRecord;
     indexes: { "by-username": string };
   };
+  orgChartNodes: {
+    key: string;
+    value: OrgChartNode;
+  };
   meta: {
     key: string;
     value: {
@@ -72,7 +78,7 @@ interface SmenetDBSchema extends DBSchema {
 }
 
 const DB_NAME = "smenet-untirta-demo-db";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 let dbPromise: Promise<IDBPDatabase<SmenetDBSchema>> | null = null;
 let seedPromise: Promise<void> | null = null;
@@ -138,6 +144,9 @@ async function openSmenetDb(): Promise<IDBPDatabase<SmenetDBSchema>> {
           const accStore = db.createObjectStore("accounts", { keyPath: "id" });
           accStore.createIndex("by-username", "username", { unique: true });
         }
+        if (!db.objectStoreNames.contains("orgChartNodes")) {
+          db.createObjectStore("orgChartNodes", { keyPath: "id" });
+        }
         if (!db.objectStoreNames.contains("meta")) {
           db.createObjectStore("meta", { keyPath: "key" });
         }
@@ -156,6 +165,16 @@ async function seedIfEmpty(db: IDBPDatabase<SmenetDBSchema>): Promise<void> {
       await accTx.objectStore("accounts").put(acc);
     }
     await accTx.done;
+  }
+
+  // 1b. Ensure org chart flowchart nodes exist once when empty
+  const orgNodeCount = await db.count("orgChartNodes");
+  if (orgNodeCount === 0) {
+    const orgTx = db.transaction("orgChartNodes", "readwrite");
+    for (const node of SEED_ORG_CHART_NODES) {
+      await orgTx.objectStore("orgChartNodes").put(node);
+    }
+    await orgTx.done;
   }
 
   // 2. Ensure editorial fixtures exist once when content stores are empty

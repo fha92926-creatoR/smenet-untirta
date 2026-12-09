@@ -29,10 +29,14 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [blocking, setBlocking] = useState(false);
 
-  const fetcher = useCallback(async () => listAllAccountsForSuperadmin(), []);
+  const isSuper = isSuperadminRole(session.role);
+  const fetcher = useCallback(async (): Promise<PublicAccountProfile[]> => {
+    if (!isSuper) return [];
+    return listAllAccountsForSuperadmin();
+  }, [isSuper]);
   const { data: accounts, loading, error, reload } = useSmenetQuery(fetcher);
 
-  if (!isSuperadminRole(session.role)) {
+  if (!isSuper) {
     return (
       <section className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-6 space-y-3 max-w-xl">
         <div className="flex items-center gap-2 text-[#7A2020]">
@@ -42,8 +46,9 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
           </h2>
         </div>
         <p className="text-sm text-[#42505C]">
-          Daftar 40 akun resmi hanya dapat diakses oleh Chairman Divisi IT
-          (Superadmin).
+          Daftar 40 akun resmi hanya dapat diakses oleh{" "}
+          <strong>Superadmin (Chairman Divisi IT)</strong>. Akun Admin dan Staff
+          tidak memiliki izin melihat maupun mengelola daftar 40 akun ini.
         </p>
         <Link
           href="/admin/dashboard"

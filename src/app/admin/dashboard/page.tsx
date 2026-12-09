@@ -6,6 +6,7 @@ import {
   Calendar,
   Clock,
   FileText,
+  GitBranch,
   Image as ImageIcon,
   KeyRound,
   Plus,
@@ -17,6 +18,7 @@ import { useCallback, useState } from "react";
 import { AdminShell } from "@/components/AdminShell";
 import { StatusBadge } from "@/components/StatusBadge";
 import {
+  canPublishOrDelete,
   getRoleDisplayLabel,
   isSuperadminRole,
   type AuthSession,
@@ -139,6 +141,15 @@ export default function AdminDashboardPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            {canPublishOrDelete(session.role) && (
+              <Link
+                href="/admin/organization"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[#006AA6] bg-[#EAF4FA] px-3.5 py-1.5 text-xs font-semibold text-[#005282] hover:bg-[#dceef8]"
+              >
+                <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Sunting Struktur</span>
+              </Link>
+            )}
             {isSuperadminRole(session.role) && (
               <Link
                 href="/admin/users"

@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Calendar,
   FileText,
+  GitBranch,
   Image as ImageIcon,
   KeyRound,
   LayoutDashboard,
@@ -20,6 +21,7 @@ import {
   logoutCurrentSession,
 } from "@/features/auth/service";
 import {
+  canPublishOrDelete,
   getRoleShortLabel,
   isSuperadminRole,
   type AuthSession,
@@ -70,6 +72,9 @@ export function AdminShell({
     { href: "/admin/events", label: "Kegiatan", icon: Calendar },
     { href: "/admin/publications", label: "Publikasi", icon: FileText },
     { href: "/admin/media", label: "Media", icon: ImageIcon },
+    ...(canPublishOrDelete(session.role)
+      ? [{ href: "/admin/organization", label: "Struktur", icon: GitBranch }]
+      : []),
     ...(isSuperadminRole(session.role)
       ? [{ href: "/admin/users", label: "40 Akun", icon: Users }]
       : []),
