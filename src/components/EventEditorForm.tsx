@@ -28,11 +28,11 @@ import { EVENT_CATEGORIES, type Event } from "@/features/events/types";
 import { getMediaAssetById } from "@/features/media/service";
 import type { MediaAsset } from "@/features/media/types";
 import {
-  DEMO_REFERENCE_LABEL,
   fromWibInputValue,
   slugify,
   toWibInputValue,
 } from "@/lib/demo-clock";
+import { useLiveWibClock } from "@/lib/use-live-wib-clock";
 
 interface EventEditorFormProps {
   initialEvent?: Event | null;
@@ -76,6 +76,8 @@ export function EventEditorForm({
 }: EventEditorFormProps) {
   const [currentEvent, setCurrentEvent] = useState<Event | null>(initialEvent);
   const [showPreview, setShowPreview] = useState(false);
+  const clock = useLiveWibClock();
+  const referenceNow = clock.now ?? undefined;
   const [previewPoster, setPreviewPoster] = useState<MediaAsset | null>(null);
   const [submittingAction, setSubmittingAction] = useState<
     "draft" | "publish" | null
@@ -239,7 +241,9 @@ export function EventEditorForm({
 
         <div className="flex flex-wrap items-center gap-2">
           {currentEvent && (
-            <StatusBadge {...getEventStatusLabel(currentEvent)} />
+            <StatusBadge
+              {...getEventStatusLabel(currentEvent, referenceNow)}
+            />
           )}
           <button
             type="button"
@@ -430,10 +434,13 @@ export function EventEditorForm({
         {/* Schedule WIB & Registration Deadline WIB */}
         <div className="space-y-2">
           <p className="text-xs text-[#5C6975]">
-            Acuan waktu demo saat ini:{" "}
-            <strong className="text-[#1A232B]">{DEMO_REFERENCE_LABEL}</strong>.
-            Jadwal sesudah waktu acuan masuk bagian <strong>Mendatang</strong>;
-            jadwal sebelumnya masuk bagian <strong>Arsip</strong>.
+            Waktu real-time WIB saat ini:{" "}
+            <strong className="text-[#1A232B] tabular-nums">
+              {clock.fullLabel}
+            </strong>
+            . Jadwal sesudah waktu sekarang masuk bagian{" "}
+            <strong>Mendatang</strong>; jadwal sebelumnya masuk bagian{" "}
+            <strong>Arsip</strong>.
           </p>
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-1.5">

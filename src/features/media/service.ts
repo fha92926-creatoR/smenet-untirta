@@ -139,9 +139,10 @@ export async function updateMediaAssetMeta(
 
 export async function getMediaUsageCounts(): Promise<Record<string, number>> {
   const db = await getDb();
-  const [events, publications] = await Promise.all([
+  const [events, publications, orgNodes] = await Promise.all([
     db.getAll("events"),
     db.getAll("publications"),
+    db.getAll("orgChartNodes"),
   ]);
   const counts: Record<string, number> = {};
   for (const evt of events) {
@@ -154,16 +155,25 @@ export async function getMediaUsageCounts(): Promise<Record<string, number>> {
       counts[pub.coverMediaId] = (counts[pub.coverMediaId] ?? 0) + 1;
     }
   }
+  for (const node of orgNodes) {
+    if (node.photoMediaId) {
+      counts[node.photoMediaId] = (counts[node.photoMediaId] ?? 0) + 1;
+    }
+  }
   return counts;
 }
 
 export async function deleteMediaAsset(id: string): Promise<void> {
   try {
     const db = await getDb();
-    const tx = db.transaction(["media", "events", "publications"], "readwrite");
-    const [events, publications] = await Promise.all([
+    const tx = db.transaction(
+      ["media", "events", "publications", "orgChartNodes"],
+      "readwrite",
+    );
+    const [events, publications, orgNodes] = await Promise.all([
       tx.objectStore("events").getAll(),
       tx.objectStore("publications").getAll(),
+      tx.objectStore("orgChartNodes").getAll(),
     ]);
 
     for (const evt of events) {
@@ -174,6 +184,13 @@ export async function deleteMediaAsset(id: string): Promise<void> {
     for (const pub of publications) {
       if (pub.coverMediaId === id) {
         await tx.objectStore("publications").put({ ...pub, coverMediaId: null });
+      }
+    }
+    for (const node of orgNodes) {
+      if (node.photoMediaId === id) {
+        await tx
+          .objectStore("orgChartNodes")
+          .put({ ...node, photoMediaId: null });
       }
     }
     await tx.objectStore("media").delete(id);

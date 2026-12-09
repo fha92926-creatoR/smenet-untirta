@@ -13,13 +13,21 @@ create table if not exists public.org_chart_nodes (
   holder_name text not null default '',
   subtitle text not null default '',
   category text not null check (category in ('pimpinan', 'bph', 'divisi', 'staf')),
+  photo_media_id text references public.media_assets(id) on delete set null,
   sort_order integer not null default 1 check (sort_order >= 1 and sort_order <= 99),
   updated_by uuid references public.admin_profiles(id) on delete set null,
   updated_at timestamptz not null default now()
 );
 
+alter table public.org_chart_nodes
+  add column if not exists photo_media_id text references public.media_assets(id) on delete set null;
+
 create index if not exists idx_org_chart_nodes_parent_order
   on public.org_chart_nodes (parent_id, sort_order);
+
+create index if not exists idx_org_chart_nodes_photo_media_id
+  on public.org_chart_nodes (photo_media_id)
+  where photo_media_id is not null;
 
 alter table public.org_chart_nodes enable row level security;
 

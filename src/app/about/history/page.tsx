@@ -67,10 +67,10 @@ export default function AboutHistoryPage() {
           </h2>
           <p>
             Salah satu tantangan utama organisasi mahasiswa adalah menjaga arsip
-            kegiatan, materi kuliah tamu, serta susunan kepengurusan agar tetap
-            mudah diakses saat terjadi pergantian periode. Platform digital ini
-            dirancang untuk merapikan pencatatan agenda, tulisan teknis, dan
-            riwayat penugasan pengurus antar periode secara terstruktur.
+            kegiatan, materi kuliah tamu, serta susunan kepengurusan aktif agar
+            tetap mudah diakses. Platform digital ini dirancang untuk merapikan
+            pencatatan agenda, tulisan teknis, dan bagan kepengurusan aktif
+            secara terstruktur.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
@@ -83,7 +83,7 @@ export default function AboutHistoryPage() {
               href="/people"
               className="inline-flex min-h-[44px] items-center rounded border border-[#C8C3B8] bg-white px-4 py-2 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
             >
-              Lihat pengurus lintas periode
+              Lihat pengurus Periode 2026/2027
             </Link>
           </div>
         </section>

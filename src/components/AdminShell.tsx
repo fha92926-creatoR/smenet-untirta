@@ -3,6 +3,7 @@
 import {
   ArrowUpRight,
   Calendar,
+  Clock,
   FileText,
   GitBranch,
   Image as ImageIcon,
@@ -27,7 +28,7 @@ import {
   type AuthSession,
 } from "@/features/auth/types";
 import { useAuthSession } from "@/features/auth/use-auth-session";
-import { DEMO_REFERENCE_LABEL } from "@/lib/demo-clock";
+import { useLiveWibClock } from "@/lib/use-live-wib-clock";
 
 interface AdminShellProps {
   title: string;
@@ -45,6 +46,7 @@ export function AdminShell({
   const pathname = usePathname();
   const router = useRouter();
   const { session, loading } = useAuthSession();
+  const clock = useLiveWibClock();
 
   useEffect(() => {
     if (!loading && !session) {
@@ -168,10 +170,13 @@ export function AdminShell({
                 );
               })}
             </div>
-            <p className="hidden text-xs text-[#5C6975] whitespace-nowrap xl:block">
-              {session.backendMode === "supabase"
-                ? "Mode: Supabase"
-                : `Acuan lokal: ${DEMO_REFERENCE_LABEL}`}
+            <p className="hidden items-center gap-1.5 text-xs text-[#42505C] whitespace-nowrap tabular-nums lg:inline-flex">
+              <Clock className="h-3.5 w-3.5 text-[#006AA6]" aria-hidden="true" />
+              <span>
+                {session.backendMode === "supabase"
+                  ? `Supabase · ${clock.compactLabel}`
+                  : clock.compactLabel}
+              </span>
             </p>
           </div>
         </nav>

@@ -30,6 +30,7 @@ export const orgNodeSchema = z.object({
     .max(160, "Keterangan tugas maksimal 160 karakter."),
   parentId: z.string().nullable(),
   category: categoryEnum,
+  photoMediaId: z.string().nullable(),
   sortOrder: z.number().int().min(1).max(99),
 });
 
@@ -86,10 +87,15 @@ export function collectDescendantIds(
 export async function listOrgChartNodes(): Promise<OrgChartNode[]> {
   const db = await getDb();
   const nodes = await db.getAll("orgChartNodes");
-  return nodes.sort((a, b) => {
-    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
-    return a.title.localeCompare(b.title, "id");
-  });
+  return nodes
+    .map((node) => ({
+      ...node,
+      photoMediaId: node.photoMediaId ?? null,
+    }))
+    .sort((a, b) => {
+      if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+      return a.title.localeCompare(b.title, "id");
+    });
 }
 
 export async function upsertOrgChartNode(input: {
@@ -131,6 +137,7 @@ export async function upsertOrgChartNode(input: {
       holderName: parsed.data.holderName,
       subtitle: parsed.data.subtitle,
       category: parsed.data.category,
+      photoMediaId: parsed.data.photoMediaId || null,
       sortOrder: parsed.data.sortOrder,
       updatedAt: new Date().toISOString(),
     };

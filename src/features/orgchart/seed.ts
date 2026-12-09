@@ -2,6 +2,8 @@ import type { OrgChartNode } from "./types";
 
 const BASE_TIME = "2026-12-09T10:00:00+07:00";
 
+export const ACTIVE_PERIOD_LABEL = "Periode 2026/2027";
+
 export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
   {
     id: "org-president",
@@ -10,6 +12,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Raka Pratama (Contoh)",
     subtitle: "Pimpinan tertinggi, arah strategis chapter, & koordinasi induk SME",
     category: "pimpinan",
+    photoMediaId: null,
     sortOrder: 1,
     updatedAt: BASE_TIME,
   },
@@ -20,6 +23,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Siti Rahmawati (Contoh)",
     subtitle: "Koordinasi operasional harian & sinkronisasi antar divisi",
     category: "bph",
+    photoMediaId: null,
     sortOrder: 1,
     updatedAt: BASE_TIME,
   },
@@ -30,6 +34,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Larasati Dewi (Contoh)",
     subtitle: "Kesekretariatan, surat-menyurat, & dokumentasi arsip",
     category: "bph",
+    photoMediaId: null,
     sortOrder: 2,
     updatedAt: BASE_TIME,
   },
@@ -40,6 +45,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Siti Rahmawati (Contoh)",
     subtitle: "Pengelolaan kas chapter & pelaporan keuangan periode",
     category: "bph",
+    photoMediaId: null,
     sortOrder: 3,
     updatedAt: BASE_TIME,
   },
@@ -50,6 +56,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Bagas Wicaksono (Contoh)",
     subtitle: "Kuliah tamu, workshop laboratorium, & publikasi kajian",
     category: "divisi",
+    photoMediaId: null,
     sortOrder: 1,
     updatedAt: BASE_TIME,
   },
@@ -60,6 +67,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Nadia Kusuma (Contoh)",
     subtitle: "Platform web chapter, publikasi digital, & dokumentasi",
     category: "divisi",
+    photoMediaId: null,
     sortOrder: 2,
     updatedAt: BASE_TIME,
   },
@@ -70,6 +78,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Putri Anggraini (Contoh)",
     subtitle: "Kemitraan industri, alumni, & jejaring student chapter",
     category: "divisi",
+    photoMediaId: null,
     sortOrder: 3,
     updatedAt: BASE_TIME,
   },
@@ -80,6 +89,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Larasati Dewi (Contoh)",
     subtitle: "Open Recruitment musiman, orientasi, & kaderisasi",
     category: "divisi",
+    photoMediaId: null,
     sortOrder: 4,
     updatedAt: BASE_TIME,
   },
@@ -90,6 +100,7 @@ export const SEED_ORG_CHART_NODES: OrgChartNode[] = [
     holderName: "Farhan Hidayat (Contoh)",
     subtitle: "Pemeliharaan konten agenda, media, & arsip digital",
     category: "staf",
+    photoMediaId: null,
     sortOrder: 1,
     updatedAt: BASE_TIME,
   },

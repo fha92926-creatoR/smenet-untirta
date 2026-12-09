@@ -20,6 +20,7 @@ import type { Event } from "@/features/events/types";
 import { getMediaMap } from "@/features/media/service";
 import type { MediaAsset } from "@/features/media/types";
 import { formatCompactDateTimeWib } from "@/lib/demo-clock";
+import { useLiveWibClock } from "@/lib/use-live-wib-clock";
 import { useSmenetQuery } from "@/lib/use-smenet-data";
 
 type StatusFilter = "all" | "draft" | "published";
@@ -44,6 +45,8 @@ export default function AdminEventsPage() {
   }, []);
 
   const { data, loading, error, reload } = useSmenetQuery(fetcher);
+  const clock = useLiveWibClock();
+  const referenceNow = clock.now ?? undefined;
 
   const events = (data?.events ?? []).filter((evt) => {
     if (filter === "draft") return evt.status === "draft";
@@ -186,7 +189,7 @@ export default function AdminEventsPage() {
         ) : (
           <ul className="divide-y divide-[#DDD9D0] rounded border border-[#DDD9D0] bg-white">
             {events.map((evt) => {
-              const badge = getEventStatusLabel(evt);
+              const badge = getEventStatusLabel(evt, referenceNow);
               return (
                 <li
                   key={evt.id}

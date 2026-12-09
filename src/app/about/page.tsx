@@ -141,8 +141,8 @@ export default function AboutPage() {
               Daftar Pengurus
             </h3>
             <p className="text-sm leading-relaxed text-[#42505C]">
-              Telusuri susunan pengurus periode berjalan dan arsip periode
-              sebelumnya.
+              Telusuri bagan alir kepengurusan aktif Periode 2026/2027 beserta
+              foto dan peran tiap jabatan.
             </p>
             <Link
               href="/people"

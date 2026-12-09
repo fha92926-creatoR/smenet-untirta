@@ -18,10 +18,8 @@ import {
 } from "@/features/events/types";
 import { getMediaMap } from "@/features/media/service";
 import type { MediaAsset } from "@/features/media/types";
-import {
-  DEMO_REFERENCE_LABEL,
-  formatDateTimeWib,
-} from "@/lib/demo-clock";
+import { formatDateTimeWib } from "@/lib/demo-clock";
+import { useLiveWibClock } from "@/lib/use-live-wib-clock";
 import { useSmenetQuery } from "@/lib/use-smenet-data";
 
 type CategoryFilter = "Semua" | EventCategory;
@@ -44,13 +42,18 @@ export default function EventsPage() {
   }, []);
 
   const { data, loading, error } = useSmenetQuery(fetcher);
+  const clock = useLiveWibClock();
+  const referenceNow = clock.now ?? undefined;
 
   const filteredEvents =
     data?.events.filter((evt) =>
       selectedCategory === "Semua" ? true : evt.category === selectedCategory,
     ) ?? [];
 
-  const { upcoming, archive } = partitionPublishedEvents(filteredEvents);
+  const { upcoming, archive } = partitionPublishedEvents(
+    filteredEvents,
+    referenceNow,
+  );
   const hasAnyFiltered = upcoming.length > 0 || archive.length > 0;
 
   return (
@@ -65,7 +68,11 @@ export default function EventsPage() {
           </h1>
           <p className="mt-2 max-w-2xl text-base text-[#42505C]">
             Jadwal kuliah tamu, workshop laboratorium, kunjungan lapangan, dan
-            rekrutmen chapter berdasarkan waktu acuan demo ({DEMO_REFERENCE_LABEL}).
+            rekrutmen chapter mengikuti waktu real-time WIB (
+            <span className="font-semibold text-[#1A232B] tabular-nums">
+              {clock.compactLabel}
+            </span>
+            ).
           </p>
 
           {/* Category Filter */}
@@ -164,8 +171,10 @@ export default function EventsPage() {
                   {selectedCategory !== "Semua"
                     ? ` pada kategori ${selectedCategory}`
                     : ""}{" "}
-                  setelah waktu acuan {DEMO_REFERENCE_LABEL}. Lihat dokumentasi
-                  kegiatan sebelumnya pada bagian Arsip di bawah.
+                  setelah waktu saat ini (
+                  <span className="tabular-nums">{clock.compactLabel}</span>).
+                  Lihat dokumentasi kegiatan sebelumnya pada bagian Arsip di
+                  bawah.
                 </div>
               ) : (
                 <ul className="divide-y divide-[#DDD9D0] border-b border-[#DDD9D0]">
@@ -173,7 +182,7 @@ export default function EventsPage() {
                     const poster = evt.posterMediaId
                       ? data?.mediaMap.get(evt.posterMediaId) ?? null
                       : null;
-                    const badge = getEventStatusLabel(evt);
+                    const badge = getEventStatusLabel(evt, referenceNow);
                     return (
                       <li key={evt.id} className="py-6 first:pt-2">
                         <article className="grid gap-5 md:grid-cols-12 md:items-start">

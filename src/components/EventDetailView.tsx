@@ -21,10 +21,8 @@ import {
 } from "@/features/events/rules";
 import type { Event } from "@/features/events/types";
 import type { MediaAsset } from "@/features/media/types";
-import {
-  DEMO_REFERENCE_LABEL,
-  formatDateTimeWib,
-} from "@/lib/demo-clock";
+import { formatDateTimeWib } from "@/lib/demo-clock";
+import { useLiveWibClock } from "@/lib/use-live-wib-clock";
 
 interface EventDetailViewProps {
   event: Event;
@@ -50,10 +48,12 @@ export function EventDetailView({
   backLabel = "Kembali ke daftar kegiatan",
 }: EventDetailViewProps) {
   const [previewPanelOpen, setPreviewPanelOpen] = useState(false);
+  const clock = useLiveWibClock();
+  const referenceNow = clock.now ?? undefined;
 
-  const timeBucket = getEventTimeBucket(event);
-  const regStatus = getEventRegistrationStatus(event);
-  const badge = getEventStatusLabel(event);
+  const timeBucket = getEventTimeBucket(event, referenceNow);
+  const regStatus = getEventRegistrationStatus(event, referenceNow);
+  const badge = getEventStatusLabel(event, referenceNow);
   const paragraphs = event.description
     .split(/\n+/)
     .map((p) => p.trim())
@@ -172,8 +172,9 @@ export function EventDetailView({
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-[#42505C]">
-              Acara ini berlangsung sebelum waktu acuan demo ({DEMO_REFERENCE_LABEL})
-              dan kini tersimpan pada bagian Arsip Kegiatan.
+              Acara ini telah berlangsung sebelum waktu saat ini (
+              <span className="tabular-nums">{clock.compactLabel}</span>) dan
+              kini tersimpan pada bagian Arsip Kegiatan.
             </p>
           </div>
         ) : regStatus === "closed" ? (
@@ -185,7 +186,8 @@ export function EventDetailView({
               </span>
             </div>
             <p className="text-sm leading-relaxed text-[#42505C]">
-              Batas pendaftaran telah melewati waktu acuan ({DEMO_REFERENCE_LABEL}).
+              Batas pendaftaran telah berakhir per{" "}
+              <span className="tabular-nums">{clock.compactLabel}</span>.
               Peserta yang sudah terdaftar tetap dapat mengikuti acara pada{" "}
               <strong className="text-[#1A232B]">
                 {formatDateTimeWib(event.startAt)}

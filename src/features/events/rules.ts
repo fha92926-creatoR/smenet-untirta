@@ -1,4 +1,4 @@
-import { getDemoReferenceDate } from "@/lib/demo-clock";
+import { getCurrentWibDate } from "@/lib/demo-clock";
 import type {
   Event,
   EventRegistrationStatus,
@@ -21,7 +21,7 @@ export function isValidWebUrl(raw: string): boolean {
 
 export function getEventTimeBucket(
   event: Event,
-  referenceDate: Date = getDemoReferenceDate(),
+  referenceDate: Date = getCurrentWibDate(),
 ): EventTimeBucket {
   if (event.status !== "published") return "draft";
   if (!event.startAt) return "draft";
@@ -32,7 +32,7 @@ export function getEventTimeBucket(
 
 export function getEventRegistrationStatus(
   event: Event,
-  referenceDate: Date = getDemoReferenceDate(),
+  referenceDate: Date = getCurrentWibDate(),
 ): EventRegistrationStatus {
   const bucket = getEventTimeBucket(event, referenceDate);
   if (bucket === "draft") return "draft";
@@ -69,7 +69,7 @@ export function comparePastEvents(a: Event, b: Event): number {
 
 export function partitionPublishedEvents(
   events: Event[],
-  referenceDate: Date = getDemoReferenceDate(),
+  referenceDate: Date = getCurrentWibDate(),
 ): { upcoming: Event[]; archive: Event[] } {
   const published = events.filter((e) => e.status === "published" && Boolean(e.startAt));
   const upcoming = published
@@ -88,7 +88,7 @@ export type HomeAgendaSelection =
 
 export function selectHomeAgendaEvent(
   events: Event[],
-  referenceDate: Date = getDemoReferenceDate(),
+  referenceDate: Date = getCurrentWibDate(),
 ): HomeAgendaSelection {
   const { upcoming, archive } = partitionPublishedEvents(events, referenceDate);
   if (upcoming.length > 0) {
@@ -102,7 +102,7 @@ export function selectHomeAgendaEvent(
 
 export function getEventStatusLabel(
   event: Event,
-  referenceDate: Date = getDemoReferenceDate(),
+  referenceDate: Date = getCurrentWibDate(),
 ): {
   label: string;
   tone: "draft" | "open" | "closed" | "info" | "past";

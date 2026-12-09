@@ -17,6 +17,7 @@ export interface OrgChartNode {
   holderName: string;
   subtitle: string;
   category: OrgNodeCategory;
+  photoMediaId: string | null;
   sortOrder: number;
   updatedAt: string;
 }

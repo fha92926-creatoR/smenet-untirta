@@ -35,11 +35,8 @@ import type { MediaAsset } from "@/features/media/types";
 import { listAllPublications } from "@/features/publications/service";
 import type { Publication } from "@/features/publications/types";
 import { resetDemoDatabase } from "@/lib/db";
-import {
-  DEMO_REFERENCE_LABEL,
-  formatDateTimeWib,
-  formatShortDateWib,
-} from "@/lib/demo-clock";
+import { formatDateTimeWib, formatShortDateWib } from "@/lib/demo-clock";
+import { useLiveWibClock } from "@/lib/use-live-wib-clock";
 import { useSmenetQuery } from "@/lib/use-smenet-data";
 
 interface DashboardPayload {
@@ -63,16 +60,18 @@ export default function AdminDashboardPage() {
   }, []);
 
   const { data, loading, error, reload } = useSmenetQuery(fetcher);
+  const clock = useLiveWibClock();
+  const referenceNow = clock.now ?? undefined;
 
   const events = data?.events ?? [];
   const publications = data?.publications ?? [];
   const media = data?.media ?? [];
 
-  const { upcoming, archive } = partitionPublishedEvents(events);
+  const { upcoming, archive } = partitionPublishedEvents(events, referenceNow);
   const draftEvents = events.filter((e) => e.status === "draft");
   const publishedPubs = publications.filter((p) => p.status === "published");
   const draftPubs = publications.filter((p) => p.status === "draft");
-  const homeAgenda = selectHomeAgendaEvent(events);
+  const homeAgenda = selectHomeAgendaEvent(events, referenceNow);
 
   const handleResetDemo = async () => {
     setResetting(true);
@@ -186,9 +185,9 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* Fixed Reference Clock & Storage Info Banner */}
+        {/* Real-Time WIB Clock & Storage Info Banner */}
         <section
-          aria-label="Waktu acuan demo"
+          aria-label="Waktu real-time WIB"
           className="rounded border border-[#BCDCEE] bg-[#EAF4FA] p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-3">
@@ -197,16 +196,20 @@ export default function AdminDashboardPage() {
               aria-hidden="true"
             />
             <div className="space-y-0.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#005282]">
-                Waktu Acuan Demo Tetap
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#005282]">
+                <span
+                  className="h-2 w-2 rounded-full bg-[#507B1B]"
+                  aria-hidden="true"
+                />
+                <span>Waktu Real-Time (WIB · Asia/Jakarta)</span>
               </p>
-              <p className="font-heading text-lg font-bold text-[#1A232B]">
-                {DEMO_REFERENCE_LABEL}
+              <p className="font-heading text-lg font-bold text-[#1A232B] tabular-nums">
+                {clock.fullLabel}
               </p>
               <p className="text-xs text-[#2E3A44]">
-                Dipakai untuk menentukan agenda terdekat di beranda, kelompok
-                Mendatang/Arsip, dan status tenggat pendaftaran. Perubahan Anda
-                tersimpan di perangkat ini.
+                Berjalan real-time mengikuti Waktu Indonesia Barat (WIB) untuk
+                menentukan agenda terdekat di beranda, kelompok Mendatang/Arsip,
+                dan status tenggat pendaftaran.
               </p>
             </div>
           </div>
@@ -292,7 +295,9 @@ export default function AdminDashboardPage() {
               </h2>
             </div>
             {homeAgenda.event && (
-              <StatusBadge {...getEventStatusLabel(homeAgenda.event)} />
+              <StatusBadge
+                {...getEventStatusLabel(homeAgenda.event, referenceNow)}
+              />
             )}
           </div>
 
@@ -372,7 +377,9 @@ export default function AdminDashboardPage() {
                         </p>
                       </td>
                       <td className="py-2.5 text-right align-top">
-                        <StatusBadge {...getEventStatusLabel(evt)} />
+                        <StatusBadge
+                          {...getEventStatusLabel(evt, referenceNow)}
+                        />
                       </td>
                     </tr>
                   ))}

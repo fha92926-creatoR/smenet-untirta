@@ -24,11 +24,8 @@ import { getMediaMap } from "@/features/media/service";
 import type { MediaAsset } from "@/features/media/types";
 import { listPublishedPublications } from "@/features/publications/service";
 import type { Publication } from "@/features/publications/types";
-import {
-  DEMO_REFERENCE_LABEL,
-  formatDateTimeWib,
-  formatDateWib,
-} from "@/lib/demo-clock";
+import { formatDateTimeWib, formatDateWib } from "@/lib/demo-clock";
+import { useLiveWibClock } from "@/lib/use-live-wib-clock";
 import { useSmenetQuery } from "@/lib/use-smenet-data";
 
 interface HomePayload {
@@ -48,8 +45,12 @@ export function HomeClient() {
   }, []);
 
   const { data, loading, error } = useSmenetQuery(fetcher);
+  const clock = useLiveWibClock();
+  const referenceNow = clock.now ?? undefined;
 
-  const selection = data ? selectHomeAgendaEvent(data.events) : null;
+  const selection = data
+    ? selectHomeAgendaEvent(data.events, referenceNow)
+    : null;
   const featuredEvent = selection?.event ?? null;
   const featuredMedia =
     featuredEvent?.posterMediaId && data
@@ -82,9 +83,16 @@ export function HomeClient() {
               </p>
             </div>
             <div className="shrink-0">
-              <span className="inline-flex items-center gap-1.5 rounded border border-[#D6D1C7] bg-[#F3F1EB] px-2.5 py-1 text-xs font-medium text-[#42505C]">
+              <span
+                aria-label="Waktu Indonesia Barat saat ini"
+                className="inline-flex items-center gap-2 rounded border border-[#D6D1C7] bg-[#F3F1EB] px-3 py-1.5 text-xs font-medium text-[#2E3A44] tabular-nums"
+              >
+                <span
+                  className="h-2 w-2 rounded-full bg-[#507B1B]"
+                  aria-hidden="true"
+                />
                 <Clock className="h-3.5 w-3.5 text-[#006AA6]" aria-hidden="true" />
-                <span>Acuan demo: {DEMO_REFERENCE_LABEL}</span>
+                <span>{clock.fullLabel}</span>
               </span>
             </div>
           </div>
@@ -122,7 +130,7 @@ export function HomeClient() {
                         Agenda Terdekat
                       </span>
                       <StatusBadge
-                        {...getEventStatusLabel(featuredEvent)}
+                        {...getEventStatusLabel(featuredEvent, referenceNow)}
                       />
                     </div>
 
@@ -418,7 +426,7 @@ export function HomeClient() {
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-4 py-2 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6] transition-colors"
               >
                 <Users className="h-4 w-4" aria-hidden="true" />
-                <span>Daftar pengurus lintas periode</span>
+                <span>Pengurus Periode 2026/2027</span>
               </Link>
             </div>
           </div>

@@ -12,10 +12,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { AdminShell } from "@/components/AdminShell";
+import { MediaPicker } from "@/components/MediaPicker";
 import { OrgFlowchart } from "@/components/OrgFlowchart";
 import { canPublishOrDelete, type AuthSession } from "@/features/auth/types";
+import { getMediaMap } from "@/features/media/service";
+import type { MediaAsset } from "@/features/media/types";
+import { ACTIVE_PERIOD_LABEL } from "@/features/orgchart/seed";
 import {
   collectDescendantIds,
   deleteOrgChartNode,
@@ -37,14 +41,28 @@ const EMPTY_FORM: OrgNodeFormValues = {
   subtitle: "",
   parentId: null,
   category: "divisi",
+  photoMediaId: null,
   sortOrder: 1,
 };
 
+interface OrgEditorPayload {
+  nodes: OrgChartNode[];
+  mediaMap: Map<string, MediaAsset>;
+}
+
 function OrgChartEditorContent({ session }: { session: AuthSession }) {
   const canEdit = canPublishOrDelete(session.role);
-  const fetcher = useCallback(async () => listOrgChartNodes(), []);
-  const { data: nodesData, loading, error, reload } = useSmenetQuery(fetcher);
-  const nodes = useMemo(() => nodesData ?? [], [nodesData]);
+  const fetcher = useCallback(async (): Promise<OrgEditorPayload> => {
+    const [nodes, mediaMap] = await Promise.all([
+      listOrgChartNodes(),
+      getMediaMap(),
+    ]);
+    return { nodes, mediaMap };
+  }, []);
+
+  const { data, loading, error, reload } = useSmenetQuery(fetcher);
+  const nodes = useMemo(() => data?.nodes ?? [], [data]);
+  const mediaMap = data?.mediaMap;
 
   const [mode, setMode] = useState<"edit" | "create">("create");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -58,6 +76,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     setError,
@@ -96,6 +115,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
       subtitle: node.subtitle,
       parentId: node.parentId,
       category: node.category,
+      photoMediaId: node.photoMediaId ?? null,
       sortOrder: node.sortOrder,
     });
   };
@@ -121,6 +141,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
     const normalized: OrgNodeFormValues = {
       ...rawValues,
       parentId: rawValues.parentId ? rawValues.parentId : null,
+      photoMediaId: rawValues.photoMediaId || null,
       sortOrder: Number(rawValues.sortOrder) || 1,
     };
 
@@ -150,14 +171,15 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
         subtitle: saved.subtitle,
         parentId: saved.parentId,
         category: saved.category,
+        photoMediaId: saved.photoMediaId,
         sortOrder: saved.sortOrder,
       });
       setFeedback({
         kind: "success",
         message:
           mode === "edit"
-            ? `Kotak "${saved.title}" berhasil diperbarui dan langsung aktif pada bagan publik.`
-            : `Kotak baru "${saved.title}" berhasil ditambahkan ke diagram alir struktur.`,
+            ? `Kotak "${saved.title}" berhasil diperbarui dan langsung tampil di halaman Pengurus & Struktur.`
+            : `Kotak baru "${saved.title}" berhasil ditambahkan ke diagram alir ${ACTIVE_PERIOD_LABEL}.`,
       });
     } catch (err) {
       setFeedback({
@@ -234,12 +256,12 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
           <div className="space-y-1">
             <p className="font-bold">Mode Baca Saja (Peran Staff)</p>
             <p className="text-xs leading-relaxed">
-              Pengeditan diagram alir struktur kepengurusan hanya tersedia untuk{" "}
-              <strong>Admin</strong> dan <strong>Superadmin</strong>.
+              Pengeditan diagram alir dan unggah foto pengurus hanya tersedia
+              untuk <strong>Admin</strong> dan <strong>Superadmin</strong>.
             </p>
           </div>
         </div>
-        <OrgFlowchart nodes={nodes} />
+        <OrgFlowchart nodes={nodes} mediaMap={mediaMap} />
       </div>
     );
   }
@@ -284,11 +306,12 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-heading text-lg font-bold text-[#1A232B]">
-              Pratinjau Diagram Alir Interaktif ({nodes.length} kotak)
+              Pratinjau Diagram Alir {ACTIVE_PERIOD_LABEL} ({nodes.length} kotak)
             </h2>
             <p className="text-xs text-[#5C6975]">
-              Klik kotak jabatan mana saja pada diagram untuk menyunting,
-              memindahkan posisi atasan, atau menghapusnya.
+              Klik kotak jabatan mana saja pada diagram untuk menyunting nama,
+              mengunggah foto pengurus, memindahkan posisi atasan, atau
+              menghapusnya.
             </p>
           </div>
           <button
@@ -306,6 +329,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
         ) : (
           <OrgFlowchart
             nodes={nodes}
+            mediaMap={mediaMap}
             selectedNodeId={selectedId}
             onSelectNode={handleSelectNode}
           />
@@ -461,6 +485,20 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             />
           </div>
 
+          {/* Officer Photo Upload / Picker */}
+          <Controller
+            name="photoMediaId"
+            control={control}
+            render={({ field }) => (
+              <MediaPicker
+                label="Foto pengurus pada kotak diagram (opsional)"
+                helperText="Unggah foto langsung (JPEG, PNG, atau WebP hingga 2 MB) atau pilih dari Pustaka Media."
+                selectedMediaId={field.value}
+                onSelect={field.onChange}
+              />
+            )}
+          />
+
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE6DD] pt-4">
             <div className="flex flex-wrap items-center gap-2">
               {mode === "edit" && selectedNode && (
@@ -519,7 +557,8 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
       {/* Reset Utility */}
       <section className="rounded border border-[#DDD9D0] bg-[#F3F1EB] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-[#42505C]">
-          Ingin mengembalikan susunan diagram alir struktur ke template awal?
+          Ingin mengembalikan susunan diagram alir {ACTIVE_PERIOD_LABEL} ke
+          template awal?
         </p>
         {confirmReset ? (
           <div className="inline-flex items-center gap-2">
@@ -557,16 +596,25 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
 export default function AdminOrganizationPage() {
   return (
     <AdminShell
-      title="Struktur Kepengurusan (Diagram Alir)"
-      subtitle="Susun dan perbarui bagan alir kepengurusan SMENET UNTIRTA. Dapat disunting oleh Admin dan Superadmin."
+      title={`Pengurus & Struktur (${ACTIVE_PERIOD_LABEL})`}
+      subtitle="Susun diagram alir kepengurusan aktif 2026/2027 dan unggah foto pengurus. Dapat disunting oleh Admin dan Superadmin."
       actions={
-        <Link
-          href="/about/organization"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-4 py-2 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
-        >
-          <span>Lihat halaman publik</span>
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        <>
+          <Link
+            href="/people"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+          >
+            <span>Lihat halaman Pengurus</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/about/organization"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-4 py-2 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+          >
+            <span>Lihat halaman Struktur</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </>
       }
     >
       {(session) => <OrgChartEditorContent session={session} />}

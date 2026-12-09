@@ -1,26 +1,32 @@
-export const DEMO_REFERENCE_ISO = "2026-12-08T10:00:00+07:00";
-export const DEMO_REFERENCE_LABEL = "8 Desember 2026, 10.00 WIB";
+export const WIB_TIME_ZONE = "Asia/Jakarta";
 
+export function getCurrentWibDate(): Date {
+  return new Date();
+}
+
+/**
+ * Alias kept for backward compatibility; now returns the live current time (WIB / Asia/Jakarta).
+ */
 export function getDemoReferenceDate(): Date {
-  return new Date(DEMO_REFERENCE_ISO);
+  return getCurrentWibDate();
 }
 
 const dateFormatter = new Intl.DateTimeFormat("id-ID", {
-  timeZone: "Asia/Jakarta",
+  timeZone: WIB_TIME_ZONE,
   day: "numeric",
   month: "long",
   year: "numeric",
 });
 
 const shortDateFormatter = new Intl.DateTimeFormat("id-ID", {
-  timeZone: "Asia/Jakarta",
+  timeZone: WIB_TIME_ZONE,
   day: "numeric",
   month: "short",
   year: "numeric",
 });
 
 const weekdayDateFormatter = new Intl.DateTimeFormat("id-ID", {
-  timeZone: "Asia/Jakarta",
+  timeZone: WIB_TIME_ZONE,
   weekday: "long",
   day: "numeric",
   month: "long",
@@ -28,11 +34,38 @@ const weekdayDateFormatter = new Intl.DateTimeFormat("id-ID", {
 });
 
 const timeFormatter = new Intl.DateTimeFormat("id-ID", {
-  timeZone: "Asia/Jakarta",
+  timeZone: WIB_TIME_ZONE,
   hour: "2-digit",
   minute: "2-digit",
-  hour12: false,
+  hourCycle: "h23",
 });
+
+const timeWithSecondsFormatter = new Intl.DateTimeFormat("id-ID", {
+  timeZone: WIB_TIME_ZONE,
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+
+function formatTimeParts(date: Date, includeSeconds: boolean): string {
+  const raw = includeSeconds
+    ? timeWithSecondsFormatter.format(date)
+    : timeFormatter.format(date);
+  return raw.replaceAll(":", ".");
+}
+
+export function formatLiveClockWib(date: Date = new Date()): string {
+  const datePart = weekdayDateFormatter.format(date);
+  const timePart = formatTimeParts(date, true);
+  return `${datePart}, ${timePart} WIB`;
+}
+
+export function formatCompactLiveClockWib(date: Date = new Date()): string {
+  const datePart = shortDateFormatter.format(date);
+  const timePart = formatTimeParts(date, true);
+  return `${datePart}, ${timePart} WIB`;
+}
 
 export function formatDateWib(isoString?: string | null): string {
   if (!isoString) return "Belum dijadwalkan";
@@ -53,7 +86,7 @@ export function formatDateTimeWib(isoString?: string | null): string {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return "Tanggal tidak valid";
   const datePart = weekdayDateFormatter.format(date);
-  const timePart = timeFormatter.format(date).replace(":", ".");
+  const timePart = formatTimeParts(date, false);
   return `${datePart}, ${timePart} WIB`;
 }
 
@@ -62,7 +95,7 @@ export function formatCompactDateTimeWib(isoString?: string | null): string {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return "Tanggal tidak valid";
   const datePart = dateFormatter.format(date);
-  const timePart = timeFormatter.format(date).replace(":", ".");
+  const timePart = formatTimeParts(date, false);
   return `${datePart} pukul ${timePart} WIB`;
 }
 
@@ -124,6 +157,5 @@ export function createUniqueSlug(baseText: string, existingSlugs: Set<string>): 
 
 export function createPublishTimestamp(existingPublishedAt?: string | null): string {
   if (existingPublishedAt) return existingPublishedAt;
-  const sec = String(new Date().getSeconds()).padStart(2, "0");
-  return `2026-12-08T10:00:${sec}+07:00`;
+  return new Date().toISOString();
 }

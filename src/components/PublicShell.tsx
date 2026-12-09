@@ -199,7 +199,7 @@ export function PublicShell({ children }: PublicShellProps) {
                 </li>
                 <li>
                   <Link href="/people" className="hover:text-[#006AA6] hover:underline">
-                    Pengurus &amp; Periode
+                    Pengurus 2026/2027
                   </Link>
                 </li>
                 <li>
