@@ -247,19 +247,18 @@ export function EventDetailView({
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1.5">
                     <p className="font-heading text-sm font-bold text-[#005282]">
-                      Panel Simulasi Pendaftaran Lokal
+                      Informasi Pendaftaran Peserta
                     </p>
                     <p className="leading-relaxed text-[#2E3A44]">
-                      Pada prototipe P0 ini tidak ada pengiriman data peserta
-                      sungguhan. Ketika pengurus mengisi tautan formulir
-                      penyelenggara (URL web resmi) di dashboard admin, tombol
-                      ini otomatis berubah menjadi tombol{" "}
-                      <strong>Daftar</strong> yang mengarah ke tautan tersebut.
+                      Tautan formulir pendaftaran resmi untuk kegiatan ini belum
+                      ditautkan. Setelah pengurus memasukkan tautan formulir
+                      penyelenggara melalui portal pengurus, tombol ini otomatis
+                      berubah menjadi tombol <strong>Daftar</strong> yang
+                      mengarah langsung ke formulir tersebut.
                     </p>
                     <p className="text-xs text-[#42505C]">
-                      Pengolahan data registrasi peserta internal di dalam
-                      aplikasi direncanakan pada tahap P1 bersama Supabase Auth
-                      dan PostgreSQL.
+                      Untuk informasi pembaruan pendaftaran terbaru, pantau
+                      pengumuman resmi melalui Instagram @smenet.untirtasc.
                     </p>
                   </div>
                   <button

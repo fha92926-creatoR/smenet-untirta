@@ -90,9 +90,9 @@ export default function PartnershipsPage() {
               Kanal Komunikasi Terverifikasi
             </h2>
             <p className="text-sm leading-relaxed text-[#42505C]">
-              Pada tahap prototipe P0 ini, komunikasi awal untuk penawaran
-              pembicara, kunjungan industri, atau kerja sama kegiatan diarahkan
-              melalui kanal resmi chapter yang sudah terverifikasi.
+              Komunikasi awal untuk penawaran pembicara tamu, kunjungan
+              industri, dukungan kegiatan, maupun kerja sama akademik dapat
+              disampaikan melalui kanal resmi SMENET UNTIRTA Student Chapter.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <a
@@ -117,16 +117,17 @@ export default function PartnershipsPage() {
           <aside className="md:col-span-5 rounded border border-[#DDD9D0] bg-[#F3F1EB] p-6 space-y-3">
             <div className="flex items-center gap-2 text-sm font-bold text-[#1A232B]">
               <Info className="h-4 w-4 text-[#006AA6]" aria-hidden="true" />
-              <span>Catatan Direktori Mitra &amp; Formulir P1</span>
+              <span>Kebijakan Publikasi Mitra</span>
             </div>
             <p className="text-sm leading-relaxed text-[#42505C]">
-              Nama maupun logo mitra resmi hanya akan ditampilkan setelah
-              mendapat persetujuan dan sumber resmi dari pengurus chapter.
-              Prototipe ini tidak menampilkan logo mitra rekaan.
+              Nama serta identitas visual mitra resmi hanya ditampilkan setelah
+              bentuk kolaborasi dan persetujuan publikasi dikonfirmasi oleh
+              pengurus SMENET UNTIRTA Student Chapter.
             </p>
             <p className="text-xs leading-relaxed text-[#5C6975]">
-              Formulir pengajuan kerja sama terstruktur dengan pencatatan basis
-              data direncanakan pada rilis tahap P1.
+              Untuk pengiriman proposal kerja sama atau permintaan surat resmi
+              chapter, silakan hubungi Divisi Hubungan Eksternal melalui kanal
+              resmi di samping.
             </p>
           </aside>
         </section>

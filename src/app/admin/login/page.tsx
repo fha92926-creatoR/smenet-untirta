@@ -21,7 +21,6 @@ import {
 } from "@/features/auth/service";
 import { getRoleDisplayLabel } from "@/features/auth/types";
 import { useAuthSession } from "@/features/auth/use-auth-session";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -38,8 +37,6 @@ function LoginFormContent() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isBannedError, setIsBannedError] = useState(false);
-
-  const supabaseActive = isSupabaseConfigured();
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -76,9 +73,6 @@ function LoginFormContent() {
     <section className="rounded border border-[#DDD9D0] border-t-4 border-t-[#006AA6] bg-white p-6 sm:p-8 space-y-6">
       <div className="flex items-start justify-between gap-3">
         <ChapterBrand href="/" />
-        <span className="rounded border border-[#DDD9D0] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-semibold text-[#42505C]">
-          {supabaseActive ? "Supabase Aktif" : "Mode Lokal (Siap Supabase)"}
-        </span>
       </div>
 
       <div className="space-y-1.5 border-t border-[#EAE6DD] pt-5">

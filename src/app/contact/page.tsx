@@ -88,13 +88,14 @@ export default function ContactPage() {
           />
           <div className="space-y-1 text-sm text-[#1A232B]">
             <p className="font-semibold text-[#005282]">
-              Mengapa belum ada formulir kirim pesan langsung?
+              Koordinasi Resmi &amp; Tindak Lanjut Pesan
             </p>
             <p className="leading-relaxed text-[#2E3A44]">
-              Sesuai kesepakatan prototipe P0, aplikasi berjalan lokal tanpa
-              layanan pengiriman pesan produksi dan tanpa alamat email rekaan.
-              Email resmi chapter serta formulir kontak berbasis basis data akan
-              diaktifkan setelah integrasi produksi (P1).
+              Seluruh pertanyaan kegiatan mahasiswa, informasi keanggotaan,
+              serta usulan kemitraan dipusatkan melalui kanal resmi Instagram{" "}
+              <strong className="text-[#1A232B]">@smenet.untirtasc</strong> agar
+              terpantau dan ditindaklanjuti langsung oleh pengurus aktif Periode
+              2026/2027.
             </p>
           </div>
         </aside>

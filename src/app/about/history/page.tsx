@@ -31,13 +31,12 @@ export default function AboutHistoryPage() {
           />
           <div className="space-y-1 text-sm text-[#1A232B]">
             <p className="font-semibold text-[#005282]">
-              Catatan kelengkapan arsip pada prototipe
+              Pemutakhiran Arsip Sejarah Chapter
             </p>
             <p className="leading-relaxed text-[#2E3A44]">
-              Kronologi resmi, tanggal pengesahan, serta daftar pendiri chapter
-              akan diisi langsung dari dokumen arsip pengurus sebelum rilis
-              produksi. Halaman ini sengaja tidak mencantumkan tahun pendirian
-              maupun angka capaian rekaan.
+              Kronologi pendirian, tanggal pengesahan resmi, serta catatan
+              tonggak sejarah SMENET UNTIRTA Student Chapter diperbarui secara
+              berkala merujuk pada dokumen arsip resmi pengurus.
             </p>
           </div>
         </div>

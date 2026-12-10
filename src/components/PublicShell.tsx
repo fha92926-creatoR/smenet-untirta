@@ -173,7 +173,7 @@ export function PublicShell({ children }: PublicShellProps) {
                 akademik, publikasi mahasiswa, dan kolaborasi keilmuan.
               </p>
               <p className="inline-block rounded border border-[#D6D1C7] bg-[#FAF9F6] px-2.5 py-1 text-xs text-[#5C6975]">
-                Prototipe demo lokal · Data contoh tersimpan pada browser ini
+                Kepengurusan Aktif · Periode 2026/2027
               </p>
             </div>
 
@@ -258,7 +258,7 @@ export function PublicShell({ children }: PublicShellProps) {
               SMENET UNTIRTA Student Chapter · Fakultas Teknik, Universitas Sultan
               Ageng Tirtayasa
             </p>
-            <p>Divisi IT SMENET UNTIRTA · Prototipe P0 Lokal</p>
+            <p>Dikelola oleh Divisi IT SMENET UNTIRTA</p>
           </div>
         </div>
       </footer>
