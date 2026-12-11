@@ -46,13 +46,13 @@ export default function PublicationsPage() {
     <PublicShell>
       <section className="border-b border-[#DDD9D0] bg-[#FAF9F6]">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-          <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#507B1B]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#507B1B]">
             Buletin &amp; Daftar Bacaan
           </p>
-          <h1 className="mt-1 font-heading text-3xl font-bold text-[#1A232B] sm:text-4xl">
+          <h1 className="mt-1.5 page-title text-[#1A232B]">
             Publikasi SMENET UNTIRTA
           </h1>
-          <p className="mt-2 max-w-2xl text-base text-[#42505C]">
+          <p className="mt-2.5 max-w-2xl text-base font-normal leading-[1.6] text-[#42505C]">
             Catatan praktikum, liputan kunjungan lapangan, dan kajian keilmuan
             pertambangan serta metalurgi dari mahasiswa dan tim redaksi chapter.
           </p>
@@ -153,7 +153,7 @@ export default function PublicationsPage() {
                         )}
                       </div>
 
-                      <h2 className="font-editorial text-2xl font-normal leading-snug text-[#1A232B] sm:text-[1.75rem]">
+                      <h2 className="font-editorial text-2xl font-normal leading-[1.18] text-[#1A232B] sm:text-[1.95rem]">
                         <Link
                           href={`/publications/${pub.slug}`}
                           className="hover:text-[#006AA6] hover:underline"
@@ -162,7 +162,7 @@ export default function PublicationsPage() {
                         </Link>
                       </h2>
 
-                      <p className="text-sm leading-relaxed text-[#42505C] sm:text-base">
+                      <p className="text-base font-normal leading-[1.6] text-[#42505C]">
                         {pub.excerpt}
                       </p>
 

@@ -37,7 +37,7 @@ export function ChapterBrand({ href = "/", compact = false }: ChapterBrandProps)
         </span>
       )}
       <span className="flex flex-col min-w-0">
-        <span className="font-heading text-base font-bold leading-tight tracking-tight text-[#1A232B] group-hover:text-[#006AA6] transition-colors truncate">
+        <span className="text-base font-semibold leading-tight tracking-tight text-[#1A232B] group-hover:text-[#006AA6] transition-colors truncate">
           SMENET UNTIRTA
         </span>
         {!compact && (

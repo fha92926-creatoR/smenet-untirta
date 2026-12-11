@@ -188,11 +188,13 @@ export function AdminShell({
       >
         <div className="mb-6 flex flex-col gap-3 border-b border-[#DDD9D0] pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
-            <h1 className="font-heading text-2xl font-bold text-[#1A232B] sm:text-3xl">
+            <h1 className="font-editorial text-3xl font-normal leading-[1.1] text-[#1A232B] sm:text-[2.5rem]">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-sm text-[#42505C]">{subtitle}</p>
+              <p className="text-base font-normal leading-[1.6] text-[#42505C]">
+                {subtitle}
+              </p>
             )}
           </div>
           {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

@@ -53,15 +53,15 @@ export default function OrganizationPage() {
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
                   Tentang · Struktur Kepengurusan
                 </p>
                 <StatusBadge label={ACTIVE_PERIOD_LABEL} tone="open" />
               </div>
-              <h1 className="font-heading text-3xl font-bold text-[#1A232B] sm:text-4xl">
+              <h1 className="page-title text-[#1A232B]">
                 Bagan Alir Struktur Kepengurusan
               </h1>
-              <p className="max-w-2xl text-base text-[#42505C]">
+              <p className="max-w-2xl text-base font-normal leading-[1.6] text-[#42505C]">
                 Diagram alir koordinasi Badan Pengurus Harian dan divisi
                 operasional SMENET UNTIRTA Student Chapter {ACTIVE_PERIOD_LABEL}.
               </p>
@@ -94,7 +94,7 @@ export default function OrganizationPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2
               id="judul-diagram-struktur"
-              className="font-heading text-2xl font-bold text-[#1A232B]"
+              className="section-title text-[#1A232B]"
             >
               Diagram Alir Koordinasi ({ACTIVE_PERIOD_LABEL})
             </h2>
@@ -118,7 +118,7 @@ export default function OrganizationPage() {
             <div className="border-b-2 border-[#1A232B] pb-2">
               <h2
                 id="judul-fokus-divisi"
-                className="font-heading text-2xl font-bold text-[#1A232B]"
+                className="section-title text-[#1A232B]"
               >
                 Ringkasan Ruang Lingkup Divisi
               </h2>
@@ -129,18 +129,18 @@ export default function OrganizationPage() {
                 <li key={dept.id} className="py-5">
                   <div className="grid gap-3 md:grid-cols-12 md:items-start">
                     <div className="md:col-span-4 space-y-0.5">
-                      <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
                         0{index + 1} · {dept.shortCode}
                       </span>
-                      <h3 className="font-heading text-lg font-bold text-[#1A232B]">
+                      <h3 className="text-lg font-semibold text-[#1A232B]">
                         {dept.name}
                       </h3>
                     </div>
                     <div className="md:col-span-8 space-y-2.5">
-                      <p className="text-sm leading-relaxed text-[#2E3A44]">
+                      <p className="text-base font-normal leading-[1.6] text-[#2E3A44]">
                         {dept.summary}
                       </p>
-                      <ul className="space-y-1 text-sm text-[#42505C]">
+                      <ul className="space-y-1.5 text-base font-normal leading-[1.6] text-[#42505C]">
                         {dept.focusAreas.map((area) => (
                           <li key={area} className="flex items-start gap-2">
                             <span
@@ -161,10 +161,10 @@ export default function OrganizationPage() {
 
         <div className="rounded border border-[#DDD9D0] bg-[#F3F1EB] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <h2 className="font-heading text-lg font-bold text-[#1A232B]">
+            <h2 className="text-lg font-semibold text-[#1A232B]">
               Kepengurusan Aktif {ACTIVE_PERIOD_LABEL}
             </h2>
-            <p className="text-sm text-[#42505C]">
+            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
               Buka halaman Pengurus untuk tampilan khusus bagan kepengurusan
               periode berjalan.
             </p>

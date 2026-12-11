@@ -56,7 +56,7 @@ export function PublicationDetailView({
 
       <header className="space-y-4 border-b border-[#DDD9D0] pb-6">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="font-heading uppercase tracking-wider text-[#006AA6]">
+          <span className="uppercase tracking-wider text-[#006AA6]">
             {publication.category}
           </span>
           {publication.status === "draft" && (
@@ -69,7 +69,7 @@ export function PublicationDetailView({
           )}
         </div>
 
-        <h1 className="font-editorial text-3xl font-normal leading-[1.12] tracking-tight text-[#1A232B] sm:text-5xl">
+        <h1 className="page-title text-[#1A232B]">
           {publication.title || "(Judul belum diisi)"}
         </h1>
 
@@ -95,7 +95,7 @@ export function PublicationDetailView({
         </div>
       )}
 
-      <div className="mt-8 space-y-5 text-base leading-7 text-[#25303A] sm:text-[1.0625rem] sm:leading-8">
+      <div className="mt-8 space-y-5 text-base font-normal leading-[1.65] text-[#25303A] sm:text-[1.0625rem]">
         {paragraphs.length > 0 ? (
           paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)
         ) : (
@@ -112,7 +112,7 @@ export function PublicationDetailView({
             <BookMarked className="h-4 w-4 text-[#006AA6]" aria-hidden="true" />
             <h2
               id="daftar-referensi"
-              className="font-heading text-sm font-bold uppercase tracking-wider text-[#1A232B]"
+              className="text-xs font-semibold uppercase tracking-wider text-[#1A232B]"
             >
               Referensi &amp; Bacaan Terkait
             </h2>

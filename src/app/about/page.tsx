@@ -7,13 +7,13 @@ export default function AboutPage() {
     <PublicShell>
       <section className="border-b border-[#DDD9D0] bg-[#FAF9F6]">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-          <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
             Tentang Chapter
           </p>
-          <h1 className="mt-1 font-heading text-3xl font-bold text-[#1A232B] sm:text-4xl">
+          <h1 className="mt-1.5 page-title text-[#1A232B]">
             SMENET UNTIRTA Student Chapter
           </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#42505C] sm:text-lg">
+          <p className="mt-3 max-w-3xl text-base font-normal leading-[1.6] text-[#42505C] sm:text-lg">
             Organisasi mahasiswa di lingkungan Universitas Sultan Ageng Tirtayasa
             yang berafiliasi dengan Society for Mining, Metallurgy &amp;
             Exploration (SME) untuk memperkuat wawasan keilmuan pertambangan,
@@ -47,8 +47,8 @@ export default function AboutPage() {
 
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-12">
         <section className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-7 space-y-4 text-base leading-relaxed text-[#2E3A44]">
-            <h2 className="font-heading text-2xl font-bold text-[#1A232B]">
+          <div className="md:col-span-7 space-y-4 text-base font-normal leading-[1.6] text-[#2E3A44]">
+            <h2 className="section-title text-[#1A232B]">
               Fokus Keilmuan dan Kegiatan Mahasiswa
             </h2>
             <p>
@@ -72,10 +72,10 @@ export default function AboutPage() {
           </div>
 
           <aside className="md:col-span-5 rounded border border-[#DDD9D0] bg-[#F3F1EB] p-6 space-y-4">
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-[#1A232B]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1A232B]">
               Tiga Bidang Utama
             </h2>
-            <ul className="space-y-3 text-sm leading-relaxed text-[#42505C]">
+            <ul className="space-y-3 text-base font-normal leading-[1.6] text-[#42505C]">
               <li className="border-b border-[#DDD9D0] pb-3">
                 <strong className="block text-[#1A232B]">Pertambangan</strong>
                 Pemahaman dasar operasi tambang, pengelolaan sumber daya, dan
@@ -101,10 +101,10 @@ export default function AboutPage() {
         >
           <div className="space-y-2 border-l-2 border-[#006AA6] pl-4">
             <Compass className="h-5 w-5 text-[#006AA6]" aria-hidden="true" />
-            <h3 className="font-heading text-lg font-bold text-[#1A232B]">
+            <h3 className="text-lg font-semibold text-[#1A232B]">
               Sejarah &amp; Afiliasi
             </h3>
-            <p className="text-sm leading-relaxed text-[#42505C]">
+            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
               Penjelasan posisi chapter dalam ekosistem SME dan catatan mengenai
               verifikasi kronologi pendirian.
             </p>
@@ -119,10 +119,10 @@ export default function AboutPage() {
 
           <div className="space-y-2 border-l-2 border-[#507B1B] pl-4">
             <Layers className="h-5 w-5 text-[#507B1B]" aria-hidden="true" />
-            <h3 className="font-heading text-lg font-bold text-[#1A232B]">
+            <h3 className="text-lg font-semibold text-[#1A232B]">
               Struktur Organisasi
             </h3>
-            <p className="text-sm leading-relaxed text-[#42505C]">
+            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
               Pembagian peran Badan Pengurus Harian dan divisi pelaksana program
               kerja SMENET UNTIRTA.
             </p>
@@ -137,10 +137,10 @@ export default function AboutPage() {
 
           <div className="space-y-2 border-l-2 border-[#1A232B] pl-4">
             <Users className="h-5 w-5 text-[#1A232B]" aria-hidden="true" />
-            <h3 className="font-heading text-lg font-bold text-[#1A232B]">
+            <h3 className="text-lg font-semibold text-[#1A232B]">
               Daftar Pengurus
             </h3>
-            <p className="text-sm leading-relaxed text-[#42505C]">
+            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
               Telusuri bagan alir kepengurusan aktif Periode 2026/2027 beserta
               foto dan peran tiap jabatan.
             </p>

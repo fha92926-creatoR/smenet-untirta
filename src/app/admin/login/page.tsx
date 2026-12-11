@@ -75,14 +75,14 @@ function LoginFormContent() {
         <ChapterBrand href="/" />
       </div>
 
-      <div className="space-y-1.5 border-t border-[#EAE6DD] pt-5">
-        <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+      <div className="space-y-2 border-t border-[#EAE6DD] pt-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
           Portal Pengurus Tertutup · 40 Akun Resmi
         </p>
-        <h1 className="font-heading text-2xl font-bold text-[#1A232B]">
+        <h1 className="font-editorial text-3xl font-normal leading-[1.1] text-[#1A232B] sm:text-[2.25rem]">
           Masuk ke Portal SMENET UNTIRTA
         </h1>
-        <p className="text-sm leading-relaxed text-[#42505C]">
+        <p className="text-base font-normal leading-[1.6] text-[#42505C]">
           Gunakan username dan password resmi yang dibagikan oleh Chairman
           Divisi IT (1 Superadmin, 4 Admin, 35 Staff). Pendaftaran akun baru
           ditutup permanen.

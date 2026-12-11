@@ -67,17 +67,17 @@ export function HomeClient() {
     <PublicShell>
       {/* Masthead / Chapter Identity */}
       <section className="border-b border-[#DDD9D0] bg-[#FAF9F6]">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-3xl space-y-1.5">
-              <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+        <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-3xl space-y-2.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
                 Society for Mining, Metallurgy &amp; Exploration · Sultan Ageng
                 Tirtayasa University
               </p>
-              <h1 className="font-editorial text-4xl font-normal leading-[1.08] tracking-tight text-[#1A232B] sm:text-5xl">
+              <h1 className="hero-title text-[#1A232B]">
                 SMENET UNTIRTA Student Chapter
               </h1>
-              <p className="text-base leading-relaxed text-[#42505C]">
+              <p className="text-base font-normal leading-[1.6] text-[#42505C]">
                 Buletin kegiatan akademik, kajian pertambangan, metalurgi, dan
                 eksplorasi mahasiswa Teknik UNTIRTA.
               </p>
@@ -125,7 +125,7 @@ export function HomeClient() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         id="judul-agenda-utama"
-                        className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]"
+                        className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]"
                       >
                         Agenda Terdekat
                       </span>
@@ -139,7 +139,7 @@ export function HomeClient() {
                         {featuredEvent.category}
                         {featuredEvent.isDemoFixture ? " · Data contoh" : ""}
                       </p>
-                      <h2 className="font-heading text-xl font-bold leading-snug text-[#1A232B] sm:text-2xl">
+                      <h2 className="text-xl font-semibold leading-snug text-[#1A232B] sm:text-2xl">
                         <Link
                           href={`/events/${featuredEvent.slug}`}
                           className="hover:text-[#006AA6] hover:underline"
@@ -211,14 +211,14 @@ export function HomeClient() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         id="judul-agenda-utama"
-                        className="font-heading text-xs font-bold uppercase tracking-wider text-[#5C6975]"
+                        className="text-xs font-semibold uppercase tracking-wider text-[#5C6975]"
                       >
                         Belum Ada Agenda Mendatang
                       </span>
                       <StatusBadge label="Arsip terbaru" tone="past" />
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[#42505C]">
+                    <p className="text-base font-normal leading-[1.6] text-[#42505C]">
                       Seluruh agenda terjadwal telah selesai dilaksanakan. Anda
                       dapat membaca ringkasan kegiatan terakhir di bawah ini.
                     </p>
@@ -227,7 +227,7 @@ export function HomeClient() {
                       <p className="text-xs font-semibold uppercase tracking-wide text-[#5C6975]">
                         {featuredEvent.category} · {formatDateWib(featuredEvent.startAt)}
                       </p>
-                      <h2 className="font-heading text-xl font-bold leading-snug text-[#1A232B]">
+                      <h2 className="text-xl font-semibold leading-snug text-[#1A232B]">
                         <Link
                           href={`/events/${featuredEvent.slug}`}
                           className="hover:text-[#006AA6] hover:underline"
@@ -258,14 +258,14 @@ export function HomeClient() {
                   <div className="space-y-3">
                     <span
                       id="judul-agenda-utama"
-                      className="font-heading text-xs font-bold uppercase tracking-wider text-[#5C6975]"
+                      className="text-xs font-semibold uppercase tracking-wider text-[#5C6975]"
                     >
                       Agenda Chapter
                     </span>
-                    <h2 className="font-heading text-xl font-bold text-[#1A232B]">
+                    <h2 className="text-xl font-semibold text-[#1A232B]">
                       Belum ada kegiatan terbit saat ini
                     </h2>
-                    <p className="text-sm leading-relaxed text-[#42505C]">
+                    <p className="text-base font-normal leading-[1.6] text-[#42505C]">
                       Pembaruan jadwal kuliah tamu, workshop, atau OPREC akan
                       ditampilkan segera setelah diterbitkan oleh pengurus.
                     </p>
@@ -300,12 +300,12 @@ export function HomeClient() {
       >
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-[#1A232B] pb-3">
           <div>
-            <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#507B1B]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#507B1B]">
               Buletin &amp; Catatan Keilmuan
             </p>
             <h2
               id="judul-publikasi-terbaru"
-              className="font-heading text-2xl font-bold text-[#1A232B]"
+              className="mt-1 section-title text-[#1A232B]"
             >
               Publikasi Terbaru
             </h2>
@@ -354,7 +354,7 @@ export function HomeClient() {
                           </>
                         )}
                       </div>
-                      <h3 className="font-editorial text-2xl font-normal leading-snug text-[#1A232B] sm:text-[1.65rem]">
+                      <h3 className="font-editorial text-2xl font-normal leading-[1.18] text-[#1A232B] sm:text-[1.85rem]">
                         <Link
                           href={`/publications/${pub.slug}`}
                           className="hover:text-[#006AA6] hover:underline"
@@ -362,7 +362,7 @@ export function HomeClient() {
                           {pub.title}
                         </Link>
                       </h3>
-                      <p className="text-sm leading-relaxed text-[#42505C] sm:text-base">
+                      <p className="text-base font-normal leading-[1.6] text-[#42505C]">
                         {pub.excerpt}
                       </p>
                       <p className="text-xs font-medium text-[#5C6975]">
@@ -398,16 +398,16 @@ export function HomeClient() {
         className="mx-auto mt-12 max-w-6xl px-4 sm:mt-14 sm:px-6"
       >
         <div className="grid gap-6 border-t border-[#DDD9D0] pt-10 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-7 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+          <div className="md:col-span-7 space-y-3.5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
               <span>Tentang Chapter &amp; Kepengurusan</span>
             </div>
-            <h2 className="font-heading text-2xl font-bold text-[#1A232B]">
+            <h2 className="section-title text-[#1A232B]">
               Ruang belajar mahasiswa di bidang pertambangan, metalurgi, dan
               eksplorasi
             </h2>
-            <p className="text-sm leading-relaxed text-[#42505C] sm:text-base">
+            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
               SMENET UNTIRTA Student Chapter menghubungkan mahasiswa Fakultas
               Teknik Universitas Sultan Ageng Tirtayasa dengan jejaring ilmiah
               Society for Mining, Metallurgy &amp; Exploration (SME) melalui
@@ -431,14 +431,14 @@ export function HomeClient() {
             </div>
           </div>
 
-          <div className="md:col-span-5 rounded border border-[#DDD9D0] bg-[#F3F1EB] p-5 sm:p-6 space-y-3">
-            <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#507B1B]">
+          <div className="md:col-span-5 rounded border border-[#DDD9D0] bg-[#F3F1EB] p-5 sm:p-6 space-y-3.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#507B1B]">
               Kemitraan &amp; Kolaborasi
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#1A232B]">
+            <h2 className="font-editorial text-[1.65rem] font-normal leading-[1.15] text-[#1A232B] sm:text-[1.85rem]">
               Undang atau berkolaborasi dengan SMENET UNTIRTA
             </h2>
-            <p className="text-sm leading-relaxed text-[#42505C]">
+            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
               Terbuka untuk kuliah tamu bersama dosen dan praktisi, kunjungan
               lapangan, workshop teknis, serta kegiatan lintas student chapter.
             </p>

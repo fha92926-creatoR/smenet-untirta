@@ -60,13 +60,13 @@ export default function EventsPage() {
     <PublicShell>
       <section className="border-b border-[#DDD9D0] bg-[#FAF9F6]">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-          <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
             Agenda &amp; Rekam Jejak
           </p>
-          <h1 className="mt-1 font-heading text-3xl font-bold text-[#1A232B] sm:text-4xl">
+          <h1 className="mt-1.5 page-title text-[#1A232B]">
             Kegiatan SMENET UNTIRTA
           </h1>
-          <p className="mt-2 max-w-2xl text-base text-[#42505C]">
+          <p className="mt-2.5 max-w-2xl text-base font-normal leading-[1.6] text-[#42505C]">
             Jadwal kuliah tamu, workshop laboratorium, kunjungan lapangan, dan
             rekrutmen chapter mengikuti waktu real-time WIB (
             <span className="font-semibold text-[#1A232B] tabular-nums">
@@ -156,7 +156,7 @@ export default function EventsPage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#1A232B] pb-2.5">
                 <h2
                   id="bagian-mendatang"
-                  className="font-heading text-2xl font-bold text-[#1A232B]"
+                  className="section-title text-[#1A232B]"
                 >
                   Mendatang ({upcoming.length})
                 </h2>
@@ -203,7 +203,7 @@ export default function EventsPage() {
                           </div>
                           <div className="md:col-span-8 space-y-2.5">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+                              <span className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
                                 {evt.category}
                               </span>
                               <StatusBadge label={badge.label} tone={badge.tone} />
@@ -214,7 +214,7 @@ export default function EventsPage() {
                               )}
                             </div>
 
-                            <h3 className="font-heading text-xl font-bold leading-snug text-[#1A232B] sm:text-2xl">
+                            <h3 className="text-xl font-semibold leading-snug text-[#1A232B] sm:text-2xl">
                               <Link
                                 href={`/events/${evt.slug}`}
                                 className="hover:text-[#006AA6] hover:underline"
@@ -240,7 +240,7 @@ export default function EventsPage() {
                               </p>
                             </div>
 
-                            <p className="line-clamp-2 text-sm leading-relaxed text-[#42505C]">
+                            <p className="line-clamp-2 text-base font-normal leading-[1.6] text-[#42505C]">
                               {evt.description}
                             </p>
 
@@ -267,7 +267,7 @@ export default function EventsPage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1A232B] pb-2.5">
                 <h2
                   id="bagian-arsip"
-                  className="font-heading text-2xl font-bold text-[#1A232B]"
+                  className="section-title text-[#1A232B]"
                 >
                   Arsip ({archive.length})
                 </h2>
@@ -292,12 +292,12 @@ export default function EventsPage() {
                         <article className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                           <div className="flex-1 min-w-0 space-y-2">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-heading text-xs font-bold uppercase tracking-wider text-[#5C6975]">
+                              <span className="text-xs font-semibold uppercase tracking-wider text-[#5C6975]">
                                 {evt.category}
                               </span>
                               <StatusBadge label="Selesai" tone="past" />
                             </div>
-                            <h3 className="font-heading text-xl font-bold text-[#1A232B]">
+                            <h3 className="text-xl font-semibold text-[#1A232B]">
                               <Link
                                 href={`/events/${evt.slug}`}
                                 className="hover:text-[#006AA6] hover:underline"

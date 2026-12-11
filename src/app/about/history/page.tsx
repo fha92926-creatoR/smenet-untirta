@@ -14,10 +14,10 @@ export default function AboutHistoryPage() {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Kembali ke profil chapter</span>
           </Link>
-          <p className="mt-4 font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
             Tentang · Sejarah &amp; Afiliasi
           </p>
-          <h1 className="mt-1 font-heading text-3xl font-bold text-[#1A232B] sm:text-4xl">
+          <h1 className="mt-1.5 page-title text-[#1A232B]">
             Sejarah Chapter dan Hubungan dengan SME
           </h1>
         </div>
@@ -41,8 +41,8 @@ export default function AboutHistoryPage() {
           </div>
         </div>
 
-        <section className="space-y-4 text-base leading-relaxed text-[#2E3A44]">
-          <h2 className="font-heading text-2xl font-bold text-[#1A232B]">
+        <section className="space-y-4 text-base font-normal leading-[1.6] text-[#2E3A44]">
+          <h2 className="section-title text-[#1A232B]">
             Afiliasi dengan Society for Mining, Metallurgy &amp; Exploration (SME)
           </h2>
           <p>
@@ -60,8 +60,8 @@ export default function AboutHistoryPage() {
           </p>
         </section>
 
-        <section className="space-y-4 border-t border-[#DDD9D0] pt-8 text-base leading-relaxed text-[#2E3A44]">
-          <h2 className="font-heading text-2xl font-bold text-[#1A232B]">
+        <section className="space-y-4 border-t border-[#DDD9D0] pt-8 text-base font-normal leading-[1.6] text-[#2E3A44]">
+          <h2 className="section-title text-[#1A232B]">
             Kesinambungan Regenerasi dan Dokumentasi
           </h2>
           <p>

@@ -167,7 +167,7 @@ export function PublicShell({ children }: PublicShellProps) {
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-5 space-y-3">
               <ChapterBrand href="/" />
-              <p className="text-sm leading-relaxed text-[#42505C]">
+              <p className="text-base font-normal leading-[1.6] text-[#42505C]">
                 Society for Mining, Metallurgy &amp; Exploration (SME) Sultan Ageng
                 Tirtayasa University Student Chapter. Media informasi kegiatan
                 akademik, publikasi mahasiswa, dan kolaborasi keilmuan.
@@ -178,7 +178,7 @@ export function PublicShell({ children }: PublicShellProps) {
             </div>
 
             <div className="md:col-span-3 space-y-2.5">
-              <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#1A232B]">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1A232B]">
                 Navigasi Chapter
               </h2>
               <ul className="space-y-1.5 text-sm">
@@ -216,7 +216,7 @@ export function PublicShell({ children }: PublicShellProps) {
             </div>
 
             <div className="md:col-span-4 space-y-2.5">
-              <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#1A232B]">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1A232B]">
                 Kontak &amp; Pengelolaan
               </h2>
               <ul className="space-y-1.5 text-sm">

@@ -41,15 +41,15 @@ export default function PeoplePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
                   Kepengurusan Aktif · {ACTIVE_PERIOD_LABEL}
                 </p>
                 <StatusBadge label="Aktif 2026/2027" tone="open" />
               </div>
-              <h1 className="font-heading text-3xl font-bold text-[#1A232B] sm:text-4xl">
+              <h1 className="page-title text-[#1A232B]">
                 Pengurus SMENET UNTIRTA
               </h1>
-              <p className="max-w-2xl text-base text-[#42505C]">
+              <p className="max-w-2xl text-base font-normal leading-[1.6] text-[#42505C]">
                 Bagan alir susunan kepengurusan aktif {ACTIVE_PERIOD_LABEL} SMENET
                 UNTIRTA Student Chapter beserta foto dan peran tiap jabatan.
               </p>
@@ -81,12 +81,12 @@ export default function PeoplePage() {
         <div className="flex flex-col gap-2 rounded border border-[#DDD9D0] bg-[#F3F1EB] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-heading text-lg font-bold text-[#1A232B]">
+              <h2 className="text-lg font-semibold text-[#1A232B]">
                 {ACTIVE_PERIOD_LABEL}
               </h2>
               <StatusBadge label="Kepengurusan berjalan" tone="open" />
             </div>
-            <p className="text-sm text-[#42505C]">
+            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
               Menampilkan struktur kepengurusan aktif secara langsung. Nama,
               jabatan, dan foto pengurus dapat diperbarui dari portal pengurus.
             </p>
