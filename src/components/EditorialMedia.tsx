@@ -35,7 +35,7 @@ export function EditorialMedia({
   return (
     <figure className={`w-full ${className}`}>
       <div
-        className={`relative w-full overflow-hidden rounded border border-[#DDD9D0] bg-[#F3F1EB] ${aspectClass}`}
+        className={`relative w-full overflow-hidden rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] ${aspectClass}`}
       >
         {!isFailed && asset ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -48,19 +48,19 @@ export function EditorialMedia({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center text-[#5C6975]">
-            <ImageOff className="h-6 w-6 text-[#7D8892]" aria-hidden="true" />
-            <p className="font-heading text-sm font-semibold text-[#42505C]">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center text-[var(--ink-muted)]">
+            <ImageOff className="h-6 w-6 text-[var(--ink-muted)]" aria-hidden="true" />
+            <p className="font-heading text-sm font-semibold text-[var(--ink-secondary)]">
               {asset ? "Gambar tidak dapat dimuat" : fallbackTitle}
             </p>
             {asset?.alt && (
-              <p className="max-w-md text-xs text-[#5C6975]">{asset.alt}</p>
+              <p className="max-w-md text-xs text-[var(--ink-muted)]">{asset.alt}</p>
             )}
           </div>
         )}
       </div>
       {showCaption && captionText && !isFailed && (
-        <figcaption className="mt-2 text-xs leading-relaxed text-[#5C6975]">
+        <figcaption className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
           {captionText}
         </figcaption>
       )}

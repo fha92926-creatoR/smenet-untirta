@@ -70,19 +70,19 @@ function LoginFormContent() {
   };
 
   return (
-    <section className="rounded border border-[#DDD9D0] border-t-4 border-t-[#006AA6] bg-white p-6 sm:p-8 space-y-6">
+    <section className="rounded border border-[var(--border-hairline)] border-t-4 border-t-[var(--sme-blue)] bg-white p-6 sm:p-8 space-y-6">
       <div className="flex items-start justify-between gap-3">
         <ChapterBrand href="/" />
       </div>
 
       <div className="space-y-2 border-t border-[#EAE6DD] pt-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
           Portal Pengurus Tertutup · 40 Akun Resmi
         </p>
-        <h1 className="font-editorial text-3xl font-normal leading-[1.1] text-[#1A232B] sm:text-[2.25rem]">
+        <h1 className="font-editorial text-3xl font-normal leading-[1.1] text-[var(--ink)] sm:text-[2.25rem]">
           Masuk ke Portal SMENET UNTIRTA
         </h1>
-        <p className="text-base font-normal leading-[1.6] text-[#42505C]">
+        <p className="text-base font-normal leading-[1.6] text-[var(--ink-secondary)]">
           Gunakan username dan password resmi yang dibagikan oleh Chairman
           Divisi IT (1 Superadmin, 4 Admin, 35 Staff). Pendaftaran akun baru
           ditutup permanen.
@@ -106,13 +106,13 @@ function LoginFormContent() {
       )}
 
       {!sessionLoading && existingSession ? (
-        <div className="space-y-4 rounded border border-[#BCDCEE] bg-[#EAF4FA] p-4">
-          <div className="space-y-1 text-sm text-[#1A232B]">
-            <p className="font-semibold text-[#005282]">
+        <div className="space-y-4 rounded border border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)] p-4">
+          <div className="space-y-1 text-sm text-[var(--ink)]">
+            <p className="font-semibold text-[var(--sme-blue-dark)]">
               Anda sudah masuk sebagai{" "}
               <code className="font-mono">@{existingSession.username}</code>
             </p>
-            <p className="text-xs text-[#2E3A44]">
+            <p className="text-xs text-[var(--ink)]">
               {existingSession.displayName} ·{" "}
               {getRoleDisplayLabel(existingSession.role)}
             </p>
@@ -120,7 +120,7 @@ function LoginFormContent() {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/admin/dashboard"
-              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+              className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded bg-[var(--sme-blue)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
             >
               <span>Buka dashboard</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -128,7 +128,7 @@ function LoginFormContent() {
             <button
               type="button"
               onClick={() => void handleSwitchAccount()}
-              className="inline-flex min-h-[42px] items-center justify-center rounded border border-[#C8C3B8] bg-white px-4 py-2 text-sm font-semibold text-[#1A232B] hover:border-[#7A2020] hover:text-[#7A2020]"
+              className="inline-flex min-h-[42px] items-center justify-center rounded border border-[var(--border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[#7A2020] hover:text-[#7A2020]"
             >
               Ganti akun
             </button>
@@ -139,7 +139,7 @@ function LoginFormContent() {
           <div className="space-y-1.5">
             <label
               htmlFor="login-username"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Username akun resmi
             </label>
@@ -153,14 +153,14 @@ function LoginFormContent() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Contoh: chairman.it, admin.01, atau staff.01"
-              className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1A232B]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="login-password"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Password
             </label>
@@ -173,7 +173,7 @@ function LoginFormContent() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Masukkan password dari dokumen kredensial"
-                className="w-full rounded border border-[#C8C3B8] bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-[var(--ink)]"
               />
               <button
                 type="button"
@@ -181,7 +181,7 @@ function LoginFormContent() {
                 aria-label={
                   showPassword ? "Sembunyikan password" : "Tampilkan password"
                 }
-                className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded text-[#5C6975] hover:bg-[#F3F1EB] hover:text-[#1A232B]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded text-[var(--ink-muted)] hover:bg-[var(--paper-muted)] hover:text-[var(--ink)]"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -211,7 +211,7 @@ function LoginFormContent() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded bg-[#006AA6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#005282] disabled:opacity-60 transition-colors"
+            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded bg-[var(--sme-blue)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)] disabled:opacity-60 transition-colors"
           >
             <Lock className="h-4 w-4" aria-hidden="true" />
             <span>{submitting ? "Memverifikasi..." : "Masuk ke Portal"}</span>
@@ -219,9 +219,9 @@ function LoginFormContent() {
         </form>
       )}
 
-      <div className="flex items-start gap-2.5 border-t border-[#EAE6DD] pt-4 text-xs text-[#5C6975]">
+      <div className="flex items-start gap-2.5 border-t border-[#EAE6DD] pt-4 text-xs text-[var(--ink-muted)]">
         <ShieldAlert
-          className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6975]"
+          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-muted)]"
           aria-hidden="true"
         />
         <p className="leading-relaxed">
@@ -236,9 +236,9 @@ function LoginFormContent() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#1A232B]">
+    <div className="flex min-h-screen flex-col bg-[var(--paper)] text-[var(--ink)]">
       <div className="flex h-1 w-full" aria-hidden="true">
-        <div className="h-full w-4/5 bg-[#006AA6]" />
+        <div className="h-full w-4/5 bg-[var(--sme-blue)]" />
         <div className="h-full w-1/5 bg-[#96C239]" />
       </div>
 
@@ -246,7 +246,7 @@ export default function AdminLoginPage() {
         <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006AA6] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sme-blue)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Kembali ke halaman publik</span>
@@ -255,7 +255,7 @@ export default function AdminLoginPage() {
 
         <Suspense
           fallback={
-            <div className="rounded border border-[#DDD9D0] bg-white p-8 text-sm text-[#5C6975]">
+            <div className="rounded border border-[var(--border-hairline)] bg-white p-8 text-sm text-[var(--ink-muted)]">
               Memuat halaman masuk portal...
             </div>
           }

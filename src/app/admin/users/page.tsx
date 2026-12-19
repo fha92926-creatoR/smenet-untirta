@@ -45,14 +45,14 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
             Akses Dibatasi Khusus Superadmin
           </h2>
         </div>
-        <p className="text-sm text-[#42505C]">
+        <p className="text-sm text-[var(--ink-secondary)]">
           Daftar 40 akun resmi hanya dapat diakses oleh{" "}
           <strong>Superadmin (Chairman Divisi IT)</strong>. Akun Admin dan Staff
           tidak memiliki izin melihat maupun mengelola daftar 40 akun ini.
         </p>
         <Link
           href="/admin/dashboard"
-          className="inline-flex min-h-[40px] items-center rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+          className="inline-flex min-h-[40px] items-center rounded bg-[var(--sme-blue)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
         >
           Kembali ke dashboard
         </Link>
@@ -103,17 +103,17 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
   return (
     <div className="space-y-6">
       {/* Closed 40-Account Policy Summary */}
-      <section className="rounded border border-[#BCDCEE] bg-[#EAF4FA] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <section className="rounded border border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-2.5">
           <Lock
-            className="mt-0.5 h-5 w-5 shrink-0 text-[#006AA6]"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sme-blue)]"
             aria-hidden="true"
           />
           <div className="space-y-0.5 text-sm">
-            <p className="font-bold text-[#005282]">
+            <p className="font-bold text-[var(--sme-blue-dark)]">
               Kapasitas Terkunci: {all.length} / 40 Akun Tetap
             </p>
-            <p className="text-xs text-[#2E3A44]">
+            <p className="text-xs text-[var(--ink)]">
               Terdiri dari 1 Superadmin, 4 Admin, dan 35 Staff. Tidak ada
               penambahan akun baru. Akun yang mengubah username/password lebih
               dari 3x otomatis hangus (diblokir).
@@ -121,7 +121,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
           </div>
         </div>
         <div className="flex flex-wrap gap-2 shrink-0 text-xs font-semibold">
-          <span className="rounded border border-[#C6DDA7] bg-[#EEF6E4] px-2.5 py-1 text-[#2F5B12]">
+          <span className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-2.5 py-1 text-[#2F5B12]">
             Aktif: {activeCount}
           </span>
           <span className="rounded border border-[#E0B4B4] bg-[#FDF2F2] px-2.5 py-1 text-[#7A2020]">
@@ -142,7 +142,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
       {actionMessage && (
         <div
           role="status"
-          className="rounded border border-[#BCDCEE] bg-[#EAF4FA] p-3.5 text-sm text-[#005282]"
+          className="rounded border border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)] p-3.5 text-sm text-[var(--sme-blue-dark)]"
         >
           {actionMessage}
         </div>
@@ -152,7 +152,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5C6975]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
             aria-hidden="true"
           />
           <input
@@ -161,7 +161,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari username atau kode SMN-..."
             aria-label="Cari akun resmi"
-            className="w-full rounded border border-[#C8C3B8] bg-white py-2 pl-9 pr-3 text-sm text-[#1A232B]"
+            className="w-full rounded border border-[var(--border-strong)] bg-white py-2 pl-9 pr-3 text-sm text-[var(--ink)]"
           />
         </div>
 
@@ -170,7 +170,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
             aria-label="Filter peran akun"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value as RoleFilter)}
-            className="min-h-[38px] rounded border border-[#C8C3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A232B]"
+            className="min-h-[38px] rounded border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink)]"
           >
             <option value="all">Semua peran (40)</option>
             <option value="superadmin">Superadmin (1)</option>
@@ -182,7 +182,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
             aria-label="Filter status akun"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
-            className="min-h-[38px] rounded border border-[#C8C3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A232B]"
+            className="min-h-[38px] rounded border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink)]"
           >
             <option value="all">Semua status</option>
             <option value="active">Aktif</option>
@@ -192,19 +192,19 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
       </div>
 
       {/* 40-Account Table */}
-      <div className="overflow-x-auto rounded border border-[#DDD9D0] bg-white">
+      <div className="overflow-x-auto rounded border border-[var(--border-hairline)] bg-white">
         {loading ? (
-          <p className="p-6 text-sm text-[#5C6975]">
+          <p className="p-6 text-sm text-[var(--ink-muted)]">
             Memuat daftar 40 akun resmi...
           </p>
         ) : filtered.length === 0 ? (
-          <p className="p-6 text-sm text-[#5C6975]">
+          <p className="p-6 text-sm text-[var(--ink-muted)]">
             Tidak ada akun yang cocok dengan filter pencarian.
           </p>
         ) : (
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#DDD9D0] bg-[#FAF9F6] text-xs font-semibold uppercase tracking-wide text-[#5C6975]">
+              <tr className="border-b border-[var(--border-hairline)] bg-[var(--paper)] text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                 <th scope="col" className="px-4 py-3">
                   Kode
                 </th>
@@ -234,15 +234,15 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                       ? "open"
                       : "past";
                 return (
-                  <tr key={acc.id} className="hover:bg-[#FAF9F6]/70">
-                    <td className="px-4 py-3 font-mono text-xs font-semibold text-[#42505C] whitespace-nowrap">
+                  <tr key={acc.id} className="hover:bg-[var(--paper)]/70">
+                    <td className="px-4 py-3 font-mono text-xs font-semibold text-[var(--ink-secondary)] whitespace-nowrap">
                       {acc.accountCode}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-mono text-sm font-semibold text-[#1A232B]">
+                      <p className="font-mono text-sm font-semibold text-[var(--ink)]">
                         @{acc.username}
                       </p>
-                      <p className="text-xs text-[#5C6975]">{acc.displayName}</p>
+                      <p className="text-xs text-[var(--ink-muted)]">{acc.displayName}</p>
                       {acc.bannedReason && (
                         <p className="mt-0.5 text-[11px] text-[#9A1B1B]">
                           Alasan: {acc.bannedReason}
@@ -260,7 +260,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                         className={
                           acc.credentialChangesCount >= acc.maxCredentialChanges
                             ? "font-bold text-[#9A1B1B]"
-                            : "text-[#1A232B]"
+                            : "text-[var(--ink)]"
                         }
                       >
                         {acc.credentialChangesCount} / {acc.maxCredentialChanges}
@@ -275,7 +275,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap">
                       {acc.role === "superadmin" ? (
-                        <span className="text-xs font-medium text-[#5C6975]">
+                        <span className="text-xs font-medium text-[var(--ink-muted)]">
                           Superadmin (Anda)
                         </span>
                       ) : acc.status === "banned" ? (
@@ -295,7 +295,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                           <button
                             type="button"
                             onClick={() => setConfirmBlockId(null)}
-                            className="text-xs text-[#42505C] hover:underline"
+                            className="text-xs text-[var(--ink-secondary)] hover:underline"
                           >
                             Batal
                           </button>

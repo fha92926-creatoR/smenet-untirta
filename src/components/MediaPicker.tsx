@@ -101,12 +101,12 @@ export function MediaPicker({
   };
 
   return (
-    <div className="space-y-3 rounded border border-[#DDD9D0] bg-[#FAF9F6] p-4">
+    <div className="space-y-3 rounded border border-[var(--border-hairline)] bg-[var(--paper)] p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="text-sm font-semibold text-[#1A232B]">{label}</p>
+          <p className="text-sm font-semibold text-[var(--ink)]">{label}</p>
           {helperText && (
-            <p className="text-xs text-[#5C6975]">{helperText}</p>
+            <p className="text-xs text-[var(--ink-muted)]">{helperText}</p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
@@ -116,7 +116,7 @@ export function MediaPicker({
               setLibraryOpen((prev) => !prev);
               setUploadOpen(false);
             }}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
           >
             <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{libraryOpen ? "Tutup pustaka" : "Pilih dari media"}</span>
@@ -129,7 +129,7 @@ export function MediaPicker({
               setUploadError(null);
               setUploadSuccess(null);
             }}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[#006AA6] bg-[#EAF4FA] px-3 py-1.5 text-xs font-semibold text-[#005282] hover:bg-[#dceef8]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--sme-blue)] bg-[var(--sme-blue-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--sme-blue-dark)] hover:bg-[#dceef8]"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{uploadOpen ? "Tutup unggah" : "Unggah baru"}</span>
@@ -150,7 +150,7 @@ export function MediaPicker({
       {uploadSuccess && (
         <p
           role="status"
-          className="rounded border border-[#C6DDA7] bg-[#EEF6E4] px-3 py-2 text-xs font-medium text-[#2F5B12]"
+          className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-3 py-2 text-xs font-medium text-[#2F5B12]"
         >
           {uploadSuccess}
         </p>
@@ -158,7 +158,7 @@ export function MediaPicker({
 
       {/* Selected media preview */}
       {selectedAsset ? (
-        <div className="flex flex-col gap-3 rounded border border-[#DDD9D0] bg-white p-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 rounded border border-[var(--border-hairline)] bg-white p-3 sm:flex-row sm:items-center">
           <div className="w-full sm:w-40 shrink-0">
             <EditorialMedia
               asset={selectedAsset}
@@ -167,20 +167,20 @@ export function MediaPicker({
             />
           </div>
           <div className="min-w-0 flex-1 space-y-1">
-            <p className="truncate text-sm font-semibold text-[#1A232B]">
+            <p className="truncate text-sm font-semibold text-[var(--ink)]">
               {selectedAsset.name}
             </p>
-            <p className="text-xs text-[#42505C]">
+            <p className="text-xs text-[var(--ink-secondary)]">
               Teks alternatif: {selectedAsset.alt}
             </p>
-            <p className="text-xs text-[#5C6975]">
+            <p className="text-xs text-[var(--ink-muted)]">
               {formatFileSize(selectedAsset.sizeBytes)} ·{" "}
               {selectedAsset.isIllustration ? "Foto ilustrasi demo" : "Unggahan lokal"}
             </p>
           </div>
         </div>
       ) : (
-        <p className="text-xs text-[#5C6975]">
+        <p className="text-xs text-[var(--ink-muted)]">
           Belum ada gambar dipilih. Konten tetap dapat disimpan dan tampil rapi
           dengan tata letak tipografi.
         </p>
@@ -188,18 +188,18 @@ export function MediaPicker({
 
       {/* Inline Upload Panel */}
       {uploadOpen && (
-        <div className="space-y-3 rounded border border-[#BCDCEE] bg-white p-4">
-          <p className="font-heading text-sm font-bold text-[#1A232B]">
+        <div className="space-y-3 rounded border border-[var(--sme-blue-border)] bg-white p-4">
+          <p className="font-heading text-sm font-bold text-[var(--ink)]">
             Unggah Gambar ke Pustaka Lokal
           </p>
-          <p className="text-xs text-[#5C6975]">
+          <p className="text-xs text-[var(--ink-muted)]">
             Format yang diterima: JPEG, PNG, atau WebP dengan ukuran maksimal 2 MB.
           </p>
 
           <div className="space-y-1">
             <label
               htmlFor="picker-upload-file"
-              className="block text-xs font-semibold text-[#1A232B]"
+              className="block text-xs font-semibold text-[var(--ink)]"
             >
               Berkas gambar
             </label>
@@ -208,7 +208,7 @@ export function MediaPicker({
               id="picker-upload-file"
               type="file"
               onChange={handleFileChange}
-              className="block w-full rounded border border-[#C8C3B8] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1A232B] file:mr-3 file:rounded file:border-0 file:bg-[#006AA6] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+              className="block w-full rounded border border-[var(--border-strong)] bg-[var(--paper)] px-3 py-2 text-xs text-[var(--ink)] file:mr-3 file:rounded file:border-0 file:bg-[var(--sme-blue)] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
             />
           </div>
 
@@ -216,7 +216,7 @@ export function MediaPicker({
             <div className="space-y-1">
               <label
                 htmlFor="picker-upload-alt"
-                className="block text-xs font-semibold text-[#1A232B]"
+                className="block text-xs font-semibold text-[var(--ink)]"
               >
                 Teks alternatif (wajib)
               </label>
@@ -226,14 +226,14 @@ export function MediaPicker({
                 value={altText}
                 onChange={(e) => setAltText(e.target.value)}
                 placeholder="Contoh: Poster kuliah tamu metalurgi ekstraktif"
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3 py-2 text-sm text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)]"
               />
             </div>
 
             <div className="space-y-1">
               <label
                 htmlFor="picker-upload-caption"
-                className="block text-xs font-semibold text-[#1A232B]"
+                className="block text-xs font-semibold text-[var(--ink)]"
               >
                 Keterangan gambar (opsional)
               </label>
@@ -243,7 +243,7 @@ export function MediaPicker({
                 value={captionText}
                 onChange={(e) => setCaptionText(e.target.value)}
                 placeholder="Contoh: Dokumentasi panitia kegiatan"
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3 py-2 text-sm text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)]"
               />
             </div>
           </div>
@@ -262,7 +262,7 @@ export function MediaPicker({
               type="button"
               disabled={uploading}
               onClick={handleUpload}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[#006AA6] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#005282] disabled:opacity-60"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[var(--sme-blue)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--sme-blue-dark)] disabled:opacity-60"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{uploading ? "Menyimpan..." : "Simpan & pilih gambar"}</span>
@@ -273,14 +273,14 @@ export function MediaPicker({
 
       {/* Existing Media Selector */}
       {libraryOpen && (
-        <div className="space-y-2 rounded border border-[#DDD9D0] bg-white p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#5C6975]">
+        <div className="space-y-2 rounded border border-[var(--border-hairline)] bg-white p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
             Pilih dari pustaka tersimpan ({assets?.length ?? 0} gambar)
           </p>
           {loading ? (
-            <p className="text-xs text-[#5C6975]">Memuat daftar media...</p>
+            <p className="text-xs text-[var(--ink-muted)]">Memuat daftar media...</p>
           ) : !assets || assets.length === 0 ? (
-            <p className="text-xs text-[#5C6975]">
+            <p className="text-xs text-[var(--ink-muted)]">
               Belum ada media tersimpan. Gunakan tombol Unggah baru.
             </p>
           ) : (
@@ -297,11 +297,11 @@ export function MediaPicker({
                     }}
                     className={`group flex flex-col overflow-hidden rounded border text-left transition-colors ${
                       isSelected
-                        ? "border-[#006AA6] ring-2 ring-[#006AA6]/30 bg-[#EAF4FA]"
-                        : "border-[#DDD9D0] bg-white hover:border-[#006AA6]"
+                        ? "border-[var(--sme-blue)] ring-2 ring-[var(--sme-blue)]/30 bg-[var(--sme-blue-soft)]"
+                        : "border-[var(--border-hairline)] bg-white hover:border-[var(--sme-blue)]"
                     }`}
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3F1EB]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--paper-muted)]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={asset.src}
@@ -309,17 +309,17 @@ export function MediaPicker({
                         className="h-full w-full object-cover"
                       />
                       {isSelected && (
-                        <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-[#006AA6] px-2 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-[var(--sme-blue)] px-2 py-0.5 text-[11px] font-semibold text-white">
                           <Check className="h-3 w-3" aria-hidden="true" />
                           Dipilih
                         </span>
                       )}
                     </div>
                     <div className="p-2.5 space-y-0.5">
-                      <p className="truncate text-xs font-semibold text-[#1A232B]">
+                      <p className="truncate text-xs font-semibold text-[var(--ink)]">
                         {asset.name}
                       </p>
-                      <p className="line-clamp-2 text-[11px] text-[#5C6975]">
+                      <p className="line-clamp-2 text-[11px] text-[var(--ink-muted)]">
                         {asset.alt}
                       </p>
                     </div>

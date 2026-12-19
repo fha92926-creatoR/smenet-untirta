@@ -75,7 +75,7 @@ export default function AdminEventsPage() {
       actions={
         <Link
           href="/admin/events/new"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[var(--sme-blue)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Buat kegiatan</span>
@@ -96,7 +96,7 @@ export default function AdminEventsPage() {
         {actionMessage && (
           <div
             role="status"
-            className="rounded border border-[#BCDCEE] bg-[#EAF4FA] p-3.5 text-sm text-[#005282]"
+            className="rounded border border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)] p-3.5 text-sm text-[var(--sme-blue-dark)]"
           >
             {actionMessage}
           </div>
@@ -130,8 +130,8 @@ export default function AdminEventsPage() {
                 aria-pressed={active}
                 className={`min-h-[38px] rounded border px-3.5 py-1.5 text-xs font-semibold ${
                   active
-                    ? "border-[#006AA6] bg-[#006AA6] text-white"
-                    : "border-[#C8C3B8] bg-white text-[#1A232B] hover:border-[#006AA6]"
+                    ? "border-[var(--sme-blue)] bg-[var(--sme-blue)] text-white"
+                    : "border-[var(--border-strong)] bg-white text-[var(--ink)] hover:border-[var(--sme-blue)]"
                 }`}
               >
                 {item.label}
@@ -144,16 +144,16 @@ export default function AdminEventsPage() {
         {previewEvent && (
           <section
             aria-label="Panel pratinjau kegiatan"
-            className="rounded border-2 border-[#006AA6] bg-[#FAF9F6]"
+            className="rounded border-2 border-[var(--sme-blue)] bg-[var(--paper)]"
           >
-            <div className="flex items-center justify-between border-b border-[#BCDCEE] bg-[#EAF4FA] px-4 py-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#005282]">
+            <div className="flex items-center justify-between border-b border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)] px-4 py-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--sme-blue-dark)]">
                 Pratinjau: {previewEvent.title}
               </p>
               <button
                 type="button"
                 onClick={() => setPreviewEvent(null)}
-                className="inline-flex items-center gap-1 rounded border border-[#BCDCEE] bg-white px-2.5 py-1 text-xs font-semibold text-[#005282] hover:bg-[#FAF9F6]"
+                className="inline-flex items-center gap-1 rounded border border-[var(--sme-blue-border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--sme-blue-dark)] hover:bg-[var(--paper)]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Tutup</span>
@@ -174,20 +174,20 @@ export default function AdminEventsPage() {
         {/* Compact Events List */}
         {loading ? (
           <div className="space-y-3">
-            <div className="h-20 rounded bg-[#F3F1EB]" />
-            <div className="h-20 rounded bg-[#F3F1EB]" />
+            <div className="h-20 rounded bg-[var(--paper-muted)]" />
+            <div className="h-20 rounded bg-[var(--paper-muted)]" />
           </div>
         ) : events.length === 0 ? (
-          <div className="rounded border border-[#DDD9D0] bg-white p-8 text-center space-y-2">
-            <p className="font-heading text-lg font-bold text-[#1A232B]">
+          <div className="rounded border border-[var(--border-hairline)] bg-white p-8 text-center space-y-2">
+            <p className="font-heading text-lg font-bold text-[var(--ink)]">
               Belum ada kegiatan pada filter ini
             </p>
-            <p className="text-sm text-[#5C6975]">
+            <p className="text-sm text-[var(--ink-muted)]">
               Buat kegiatan baru atau ubah filter status di atas.
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-[#DDD9D0] rounded border border-[#DDD9D0] bg-white">
+          <ul className="divide-y divide-[var(--border-hairline)] rounded border border-[var(--border-hairline)] bg-white">
             {events.map((evt) => {
               const badge = getEventStatusLabel(evt, referenceNow);
               return (
@@ -198,30 +198,30 @@ export default function AdminEventsPage() {
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge label={badge.label} tone={badge.tone} />
-                      <span className="text-xs font-semibold uppercase tracking-wide text-[#006AA6]">
+                      <span className="text-xs font-semibold uppercase tracking-wide text-[var(--sme-blue)]">
                         {evt.category}
                       </span>
                       {evt.isDemoFixture && (
-                        <span className="text-xs text-[#5C6975]">
+                        <span className="text-xs text-[var(--ink-muted)]">
                           · Fixture demo
                         </span>
                       )}
                     </div>
-                    <h2 className="font-heading text-lg font-bold text-[#1A232B]">
+                    <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
                       <Link
                         href={`/admin/events/${evt.id}`}
-                        className="hover:text-[#006AA6] hover:underline"
+                        className="hover:text-[var(--sme-blue)] hover:underline"
                       >
                         {evt.title}
                       </Link>
                     </h2>
-                    <p className="text-xs text-[#42505C]">
+                    <p className="text-xs text-[var(--ink-secondary)]">
                       {formatCompactDateTimeWib(evt.startAt)} ·{" "}
                       {evt.location || "Lokasi belum diisi"}
                     </p>
-                    <p className="text-xs text-[#5C6975] break-all">
+                    <p className="text-xs text-[var(--ink-muted)] break-all">
                       Slug:{" "}
-                      <code className="font-mono text-[#1A232B]">
+                      <code className="font-mono text-[var(--ink)]">
                         /events/{evt.slug}
                       </code>
                     </p>
@@ -230,7 +230,7 @@ export default function AdminEventsPage() {
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <Link
                       href={`/admin/events/${evt.id}`}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#C8C3B8] bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--border-strong)] bg-[var(--paper)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
                     >
                       <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Sunting</span>
@@ -239,7 +239,7 @@ export default function AdminEventsPage() {
                     <button
                       type="button"
                       onClick={() => setPreviewEvent(evt)}
-                      className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#C8C3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Pratinjau</span>
@@ -248,7 +248,7 @@ export default function AdminEventsPage() {
                     {evt.status === "published" && (
                       <Link
                         href={`/events/${evt.slug}`}
-                        className="inline-flex min-h-[36px] items-center gap-1 rounded bg-[#006AA6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#005282]"
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded bg-[var(--sme-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
                       >
                         <span>Lihat publik</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -268,7 +268,7 @@ export default function AdminEventsPage() {
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="text-xs font-medium text-[#42505C] hover:underline px-1"
+                            className="text-xs font-medium text-[var(--ink-secondary)] hover:underline px-1"
                           >
                             Batal
                           </button>

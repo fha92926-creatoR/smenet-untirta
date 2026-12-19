@@ -3,21 +3,21 @@ import React from "react";
 export type BadgeTone = "open" | "closed" | "draft" | "info" | "past" | "blue";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  open: "bg-[#EEF6E4] text-[#2F5B12] border-[#C6DDA7]",
-  closed: "bg-[#FDF3E3] text-[#7A4906] border-[#E7CB97]",
-  draft: "bg-[#EEF0F2] text-[#3F4D59] border-[#CFD6DD]",
-  info: "bg-[#EAF4FA] text-[#005282] border-[#BCDCEE]",
-  past: "bg-[#F3F1EB] text-[#42505C] border-[#D6D1C7]",
-  blue: "bg-[#EAF4FA] text-[#005282] border-[#BCDCEE]",
+  open: "bg-[var(--sme-green-soft)] text-[var(--sme-green)] border-[var(--sme-green-border)]",
+  closed: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border-[var(--border-strong)]",
+  draft: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border-[var(--border-hairline)]",
+  info: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)] border-[var(--sme-blue-border)]",
+  past: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border-[var(--border-strong)]",
+  blue: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)] border-[var(--sme-blue-border)]",
 };
 
 const DOT_CLASSES: Record<BadgeTone, string> = {
-  open: "bg-[#507B1B]",
-  closed: "bg-[#B26B09]",
-  draft: "bg-[#5C6975]",
-  info: "bg-[#006AA6]",
-  past: "bg-[#6C7781]",
-  blue: "bg-[#006AA6]",
+  open: "bg-[var(--sme-green)]",
+  closed: "bg-[var(--sme-blue-dark)]",
+  draft: "bg-[var(--ink-muted)]",
+  info: "bg-[var(--sme-blue)]",
+  past: "bg-[var(--ink-secondary)]",
+  blue: "bg-[var(--sme-blue)]",
 };
 
 interface StatusBadgeProps {

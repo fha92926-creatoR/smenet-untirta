@@ -17,7 +17,7 @@ export function ChapterBrand({ href = "/", compact = false }: ChapterBrandProps)
       className="group inline-flex items-center gap-3 min-w-0 rounded-sm"
     >
       {!logoError ? (
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded border border-[#DDD9D0] bg-white p-0.5">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-0.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/smenet-untirta-logo.png"
@@ -31,17 +31,17 @@ export function ChapterBrand({ href = "/", compact = false }: ChapterBrandProps)
       ) : (
         <span
           aria-hidden="true"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-[#006AA6] bg-[#006AA6] font-heading text-sm font-bold tracking-tight text-white"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-[var(--sme-blue)] bg-[var(--sme-blue)] font-heading text-sm font-bold tracking-tight text-white"
         >
           SME
         </span>
       )}
       <span className="flex flex-col min-w-0">
-        <span className="text-base font-semibold leading-tight tracking-tight text-[#1A232B] group-hover:text-[#006AA6] transition-colors truncate">
+        <span className="text-base font-semibold leading-tight tracking-tight text-[var(--ink)] group-hover:text-[var(--sme-blue)] transition-colors truncate">
           SMENET UNTIRTA
         </span>
         {!compact && (
-          <span className="text-xs leading-tight text-[#5C6975] truncate">
+          <span className="text-xs leading-tight text-[var(--ink-muted)] truncate">
             Student Chapter · FT UNTIRTA
           </span>
         )}

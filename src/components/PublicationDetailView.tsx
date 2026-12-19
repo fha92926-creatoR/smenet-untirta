@@ -34,7 +34,7 @@ export function PublicationDetailView({
         <div className="mb-6">
           <Link
             href={backHref}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006AA6] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sme-blue)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{backLabel}</span>
@@ -43,7 +43,7 @@ export function PublicationDetailView({
       )}
 
       {isPreview && (
-        <div className="mb-6 rounded border border-[#BCDCEE] bg-[#EAF4FA] px-4 py-3 text-sm text-[#005282]">
+        <div className="mb-6 rounded border border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)] px-4 py-3 text-sm text-[var(--sme-blue-dark)]">
           <p className="font-semibold">Mode Pratinjau Admin</p>
           <p className="mt-0.5 text-xs">
             Pratinjau tampilan baca artikel. Artikel berstatus draf tidak tampil
@@ -54,29 +54,29 @@ export function PublicationDetailView({
         </div>
       )}
 
-      <header className="space-y-4 border-b border-[#DDD9D0] pb-6">
+      <header className="space-y-4 border-b border-[var(--border-hairline)] pb-6">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="uppercase tracking-wider text-[#006AA6]">
+          <span className="uppercase tracking-wider text-[var(--sme-blue)]">
             {publication.category}
           </span>
           {publication.status === "draft" && (
             <StatusBadge label="Draf" tone="draft" />
           )}
           {publication.isDemoFixture && (
-            <span className="rounded border border-[#D6D1C7] bg-[#F3F1EB] px-2 py-0.5 text-[#5C6975]">
+            <span className="rounded border border-[var(--border-strong)] bg-[var(--paper-muted)] px-2 py-0.5 text-[var(--ink-muted)]">
               Data contoh demo
             </span>
           )}
         </div>
 
-        <h1 className="page-title text-[#1A232B]">
+        <h1 className="page-title text-[var(--ink)]">
           {publication.title || "(Judul belum diisi)"}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#5C6975]">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--ink-muted)]">
           <span>
             Penulis:{" "}
-            <strong className="font-semibold text-[#1A232B]">
+            <strong className="font-semibold text-[var(--ink)]">
               {publication.author || "Belum diisi"}
             </strong>
           </span>
@@ -99,25 +99,25 @@ export function PublicationDetailView({
         {paragraphs.length > 0 ? (
           paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)
         ) : (
-          <p className="italic text-[#5C6975]">Isi publikasi belum ditulis.</p>
+          <p className="italic text-[var(--ink-muted)]">Isi publikasi belum ditulis.</p>
         )}
       </div>
 
       {publication.references.length > 0 && (
         <section
           aria-labelledby="daftar-referensi"
-          className="mt-10 rounded border border-[#DDD9D0] bg-[#F3F1EB] p-5"
+          className="mt-10 rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-5"
         >
           <div className="flex items-center gap-2">
-            <BookMarked className="h-4 w-4 text-[#006AA6]" aria-hidden="true" />
+            <BookMarked className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
             <h2
               id="daftar-referensi"
-              className="text-xs font-semibold uppercase tracking-wider text-[#1A232B]"
+              className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]"
             >
               Referensi &amp; Bacaan Terkait
             </h2>
           </div>
-          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#42505C]">
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
             {publication.references.map((ref, idx) => (
               <li key={idx} className="break-words">
                 {ref}

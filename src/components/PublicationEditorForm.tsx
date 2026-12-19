@@ -225,7 +225,7 @@ export function PublicationEditorForm({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/admin/publications"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006AA6] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sme-blue)] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Kembali ke daftar publikasi</span>
@@ -241,7 +241,7 @@ export function PublicationEditorForm({
           <button
             type="button"
             onClick={() => setShowPreview((prev) => !prev)}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
           >
             {showPreview ? (
               <>
@@ -259,7 +259,7 @@ export function PublicationEditorForm({
           {currentPub?.status === "published" && (
             <Link
               href={`/publications/${currentPub.slug}`}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[#507B1B] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#3f6215]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[var(--sme-green)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#3f6215]"
             >
               <span>Lihat halaman publik</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -274,9 +274,9 @@ export function PublicationEditorForm({
           role={feedback.kind === "error" ? "alert" : "status"}
           className={`rounded border p-4 text-sm ${
             feedback.kind === "published"
-              ? "border-[#C6DDA7] bg-[#EEF6E4] text-[#2F5B12]"
+              ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[#2F5B12]"
               : feedback.kind === "draft"
-                ? "border-[#CFD6DD] bg-[#EEF0F2] text-[#2B3742]"
+                ? "border-[var(--border-hairline)] bg-[var(--paper-muted)] text-[#2B3742]"
                 : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
           }`}
         >
@@ -284,7 +284,7 @@ export function PublicationEditorForm({
             <div className="flex items-start gap-2.5">
               {feedback.kind === "published" ? (
                 <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#507B1B]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sme-green)]"
                   aria-hidden="true"
                 />
               ) : feedback.kind === "draft" ? (
@@ -308,7 +308,7 @@ export function PublicationEditorForm({
             {feedback.kind === "published" && currentPub && (
               <Link
                 href={`/publications/${currentPub.slug}`}
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded bg-[#006AA6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#005282]"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded bg-[var(--sme-blue)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
               >
                 <span>Lihat halaman publik</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -319,7 +319,7 @@ export function PublicationEditorForm({
               <button
                 type="button"
                 onClick={() => setShowPreview(true)}
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded border border-[#9AA6B2] bg-white px-4 py-2 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded border border-[#9AA6B2] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
               >
                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Pratinjau draf</span>
@@ -332,7 +332,7 @@ export function PublicationEditorForm({
       {showPreview && (
         <section
           aria-label="Pratinjau artikel publikasi"
-          className="rounded border-2 border-[#006AA6] bg-[#FAF9F6]"
+          className="rounded border-2 border-[var(--sme-blue)] bg-[var(--paper)]"
         >
           <PublicationDetailView
             publication={previewPubObject}
@@ -348,20 +348,20 @@ export function PublicationEditorForm({
           e.preventDefault();
           void runAction("publish");
         }}
-        className="space-y-6 rounded border border-[#DDD9D0] bg-white p-5 sm:p-6"
+        className="space-y-6 rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6"
       >
         {/* Slug Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#EAE6DD] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#42505C]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#EAE6DD] bg-[var(--paper)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
           <div className="flex items-center gap-2 min-w-0">
-            <Lock className="h-3.5 w-3.5 shrink-0 text-[#5C6975]" aria-hidden="true" />
+            <Lock className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
             <span className="truncate">
               Alamat artikel:{" "}
-              <code className="font-mono font-semibold text-[#1A232B]">
+              <code className="font-mono font-semibold text-[var(--ink)]">
                 /publications/{previewSlug}
               </code>
             </span>
           </div>
-          <span className="text-[#5C6975]">
+          <span className="text-[var(--ink-muted)]">
             {currentPub
               ? "Slug tetap dipertahankan saat judul diperbarui."
               : "Slug unik dibentuk otomatis saat pertama disimpan."}
@@ -372,7 +372,7 @@ export function PublicationEditorForm({
         <div className="space-y-1.5">
           <label
             htmlFor="pub-title"
-            className="block text-sm font-semibold text-[#1A232B]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Judul publikasi <span className="text-[#7A2020]">*</span>
           </label>
@@ -383,10 +383,10 @@ export function PublicationEditorForm({
             aria-invalid={Boolean(errors.title)}
             aria-describedby={errors.title ? "pub-title-err" : undefined}
             placeholder="Contoh: Ringkasan Proses Pelindian Nikel Laterit pada Skala Laboratorium"
-            className={`w-full rounded border px-3.5 py-2.5 text-sm text-[#1A232B] ${
+            className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
               errors.title
                 ? "border-[#B42318] bg-[#FDF2F2]"
-                : "border-[#C8C3B8] bg-white"
+                : "border-[var(--border-strong)] bg-white"
             }`}
           />
           {errors.title && (
@@ -405,14 +405,14 @@ export function PublicationEditorForm({
           <div className="space-y-1.5">
             <label
               htmlFor="pub-category"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Kategori
             </label>
             <select
               id="pub-category"
               {...register("category")}
-              className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm text-[#1A232B]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
             >
               {PUBLICATION_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -425,10 +425,10 @@ export function PublicationEditorForm({
           <div className="space-y-1.5">
             <label
               htmlFor="pub-author"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Penulis atau tim redaksi{" "}
-              <span className="text-xs font-normal text-[#5C6975]">
+              <span className="text-xs font-normal text-[var(--ink-muted)]">
                 (wajib saat terbit)
               </span>
             </label>
@@ -439,10 +439,10 @@ export function PublicationEditorForm({
               aria-invalid={Boolean(errors.author)}
               aria-describedby={errors.author ? "pub-author-err" : undefined}
               placeholder="Contoh: Tim Redaksi Keilmuan SMENET"
-              className={`w-full rounded border px-3.5 py-2.5 text-sm text-[#1A232B] ${
+              className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
                 errors.author
                   ? "border-[#B42318] bg-[#FDF2F2]"
-                  : "border-[#C8C3B8] bg-white"
+                  : "border-[var(--border-strong)] bg-white"
               }`}
             />
             {errors.author && (
@@ -461,7 +461,7 @@ export function PublicationEditorForm({
         <div className="space-y-1.5">
           <label
             htmlFor="pub-excerpt"
-            className="block text-sm font-semibold text-[#1A232B]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Ringkasan singkat (opsional)
           </label>
@@ -470,7 +470,7 @@ export function PublicationEditorForm({
             type="text"
             {...register("excerpt")}
             placeholder="Jika dikosongkan, ringkasan akan diambil otomatis dari paragraf pembuka."
-            className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm text-[#1A232B]"
+            className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
           />
         </div>
 
@@ -478,10 +478,10 @@ export function PublicationEditorForm({
         <div className="space-y-1.5">
           <label
             htmlFor="pub-content"
-            className="block text-sm font-semibold text-[#1A232B]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Isi publikasi{" "}
-            <span className="text-xs font-normal text-[#5C6975]">
+            <span className="text-xs font-normal text-[var(--ink-muted)]">
               (wajib saat terbit; pisahkan paragraf dengan baris kosong)
             </span>
           </label>
@@ -492,10 +492,10 @@ export function PublicationEditorForm({
             aria-invalid={Boolean(errors.content)}
             aria-describedby={errors.content ? "pub-content-err" : undefined}
             placeholder="Tulis isi catatan praktikum, liputan kegiatan, atau kajian teknis di sini..."
-            className={`w-full rounded border px-3.5 py-2.5 text-sm leading-relaxed text-[#1A232B] ${
+            className={`w-full rounded border px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink)] ${
               errors.content
                 ? "border-[#B42318] bg-[#FDF2F2]"
-                : "border-[#C8C3B8] bg-white"
+                : "border-[var(--border-strong)] bg-white"
             }`}
           />
           {errors.content && (
@@ -527,7 +527,7 @@ export function PublicationEditorForm({
         <div className="space-y-1.5">
           <label
             htmlFor="pub-references"
-            className="block text-sm font-semibold text-[#1A232B]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Referensi (opsional, tulis satu referensi per baris)
           </label>
@@ -536,13 +536,13 @@ export function PublicationEditorForm({
             rows={3}
             {...register("referencesText")}
             placeholder="Contoh: Wills, B. A., & Finch, J. A. (2016). Mineral Processing Technology."
-            className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm text-[#1A232B]"
+            className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
           />
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-col gap-3 border-t border-[#DDD9D0] pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[#5C6975]">
+        <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-[var(--ink-muted)]">
             {canPublish ? (
               <>
                 <strong>Simpan draf</strong> cukup dengan judul.{" "}
@@ -562,7 +562,7 @@ export function PublicationEditorForm({
               type="button"
               disabled={submittingAction !== null}
               onClick={() => void runAction("draft")}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-[#5C6975] bg-[#EEF0F2] px-4 py-2 text-sm font-semibold text-[#1A232B] hover:bg-[#dfe4e8] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-[var(--ink-muted)] bg-[var(--paper-muted)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[#dfe4e8] disabled:opacity-60"
             >
               <Save className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -576,7 +576,7 @@ export function PublicationEditorForm({
               <button
                 type="submit"
                 disabled={submittingAction !== null}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-[#006AA6] px-5 py-2 text-sm font-semibold text-white hover:bg-[#005282] disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-[var(--sme-blue)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)] disabled:opacity-60"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>

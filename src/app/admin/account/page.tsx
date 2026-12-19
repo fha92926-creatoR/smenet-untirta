@@ -98,18 +98,18 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
   return (
     <div className="max-w-3xl space-y-6">
       {/* Account Profile & Quota Card */}
-      <section className="rounded border border-[#DDD9D0] bg-white p-5 sm:p-6 space-y-4">
+      <section className="rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
               Identitas Akun Tetap · {session.accountCode}
             </p>
-            <h2 className="font-heading text-xl font-bold text-[#1A232B]">
+            <h2 className="font-heading text-xl font-bold text-[var(--ink)]">
               {session.displayName}
             </h2>
-            <p className="text-sm text-[#42505C]">
+            <p className="text-sm text-[var(--ink-secondary)]">
               Username aktif:{" "}
-              <code className="rounded bg-[#F3F1EB] px-1.5 py-0.5 font-mono font-semibold text-[#1A232B]">
+              <code className="rounded bg-[var(--paper-muted)] px-1.5 py-0.5 font-mono font-semibold text-[var(--ink)]">
                 @{session.username}
               </code>{" "}
               · {getRoleDisplayLabel(session.role)}
@@ -124,19 +124,19 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
             quotaExhausted
               ? "border-[#B42318] bg-[#FDF2F2]"
               : remaining === 1
-                ? "border-[#E7CB97] bg-[#FDF3E3]"
-                : "border-[#BCDCEE] bg-[#EAF4FA]"
+                ? "border-[var(--border-strong)] bg-[var(--paper-muted)]"
+                : "border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)]"
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-bold text-[#1A232B]">
+            <p className="text-sm font-bold text-[var(--ink)]">
               Kuota Perubahan Username / Password: {used} dari {max} terpakai
             </p>
             <span
               className={`rounded px-2 py-0.5 text-xs font-bold ${
                 quotaExhausted
                   ? "bg-[#7A2020] text-white"
-                  : "bg-white text-[#005282]"
+                  : "bg-white text-[var(--sme-blue-dark)]"
               }`}
             >
               Sisa {remaining} kali
@@ -151,8 +151,8 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
                   slot <= used
                     ? quotaExhausted
                       ? "bg-[#B42318]"
-                      : "bg-[#006AA6]"
-                    : "bg-white border border-[#C8C3B8]"
+                      : "bg-[var(--sme-blue)]"
+                    : "bg-white border border-[var(--border-strong)]"
                 }`}
               />
             ))}
@@ -172,7 +172,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               </p>
             </div>
           ) : (
-            <p className="text-xs leading-relaxed text-[#2E3A44]">
+            <p className="text-xs leading-relaxed text-[var(--ink)]">
               Setiap penyimpanan perubahan username dan/atau password mengurangi
               1 kuota. Jika Anda mencoba mengubah melebihi 3 kali, akun akan
               otomatis diblokir/hangus.
@@ -182,18 +182,18 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
       </section>
 
       {/* Change Username / Password Form */}
-      <section className="rounded border border-[#DDD9D0] bg-white p-5 sm:p-6 space-y-5">
+      <section className="rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6 space-y-5">
         <div className="flex items-center justify-between gap-2 border-b border-[#EAE6DD] pb-3">
           <div className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-[#006AA6]" aria-hidden="true" />
-            <h2 className="font-heading text-lg font-bold text-[#1A232B]">
+            <KeyRound className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
+            <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
               Ubah Username atau Password
             </h2>
           </div>
           <button
             type="button"
             onClick={() => setShowPasswords((prev) => !prev)}
-            className="inline-flex items-center gap-1 rounded border border-[#C8C3B8] bg-[#FAF9F6] px-2.5 py-1 text-xs font-semibold text-[#42505C] hover:text-[#1A232B]"
+            className="inline-flex items-center gap-1 rounded border border-[var(--border-strong)] bg-[var(--paper)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink)]"
           >
             {showPasswords ? (
               <>
@@ -214,13 +214,13 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
             role={feedback.kind === "error" ? "alert" : "status"}
             className={`rounded border p-4 flex items-start gap-2.5 text-sm ${
               feedback.kind === "success"
-                ? "border-[#C6DDA7] bg-[#EEF6E4] text-[#2F5B12]"
+                ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[#2F5B12]"
                 : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
             }`}
           >
             {feedback.kind === "success" ? (
               <CheckCircle2
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#507B1B]"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sme-green)]"
                 aria-hidden="true"
               />
             ) : (
@@ -237,7 +237,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
           <div className="space-y-1.5">
             <label
               htmlFor="acc-current-password"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Password saat ini <span className="text-[#7A2020]">*</span>
             </label>
@@ -248,14 +248,14 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Wajib diisi untuk verifikasi pemilik akun"
-              className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1A232B]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="acc-new-username"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Username (biarkan sama jika tidak ingin mengganti username)
             </label>
@@ -266,9 +266,9 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               spellCheck={false}
               value={newUsername}
               onChange={(e) => setNewUsername(e.target.value)}
-              className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1A232B]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
             />
-            <p className="text-xs text-[#5C6975]">
+            <p className="text-xs text-[var(--ink-muted)]">
               3 sampai 32 karakter huruf kecil, angka, titik (.), garis bawah
               (_), atau tanda hubung (-).
             </p>
@@ -278,7 +278,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
             <div className="space-y-1.5">
               <label
                 htmlFor="acc-new-password"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Password baru (opsional)
               </label>
@@ -289,14 +289,14 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimal 8 karakter"
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label
                 htmlFor="acc-confirm-password"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Konfirmasi password baru
               </label>
@@ -307,13 +307,13 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Ulangi password baru"
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-3 border-t border-[#EAE6DD] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[#5C6975]">
+            <p className="text-xs text-[var(--ink-muted)]">
               {quotaExhausted
                 ? "Kuota 3x sudah habis. Menyimpan perubahan lagi akan memblokir akun ini."
                 : "Mengganti username dan password bersamaan dalam satu kali klik dihitung sebagai 1 perubahan."}
@@ -324,7 +324,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded px-5 py-2 text-sm font-semibold text-white disabled:opacity-60 ${
                 quotaExhausted
                   ? "bg-[#9A1B1B] hover:bg-[#7A1515]"
-                  : "bg-[#006AA6] hover:bg-[#005282]"
+                  : "bg-[var(--sme-blue)] hover:bg-[var(--sme-blue-dark)]"
               }`}
             >
               {submitting

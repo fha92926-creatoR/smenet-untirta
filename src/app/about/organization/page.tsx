@@ -40,11 +40,11 @@ export default function OrganizationPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-[#DDD9D0] bg-[#FAF9F6]">
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--paper)]">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
           <Link
             href="/about"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006AA6] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sme-blue)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Kembali ke profil chapter</span>
@@ -53,15 +53,15 @@ export default function OrganizationPage() {
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
                   Tentang · Struktur Kepengurusan
                 </p>
                 <StatusBadge label={ACTIVE_PERIOD_LABEL} tone="open" />
               </div>
-              <h1 className="page-title text-[#1A232B]">
+              <h1 className="page-title text-[var(--ink)]">
                 Bagan Alir Struktur Kepengurusan
               </h1>
-              <p className="max-w-2xl text-base font-normal leading-[1.6] text-[#42505C]">
+              <p className="max-w-2xl text-base font-normal leading-[1.6] text-[var(--ink-secondary)]">
                 Diagram alir koordinasi Badan Pengurus Harian dan divisi
                 operasional SMENET UNTIRTA Student Chapter {ACTIVE_PERIOD_LABEL}.
               </p>
@@ -70,7 +70,7 @@ export default function OrganizationPage() {
             {canEditChart && (
               <Link
                 href="/admin/organization"
-                className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+                className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded bg-[var(--sme-blue)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
               >
                 <Pencil className="h-4 w-4" aria-hidden="true" />
                 <span>Sunting bagan &amp; foto</span>
@@ -94,17 +94,17 @@ export default function OrganizationPage() {
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2
               id="judul-diagram-struktur"
-              className="section-title text-[#1A232B]"
+              className="section-title text-[var(--ink)]"
             >
               Diagram Alir Koordinasi ({ACTIVE_PERIOD_LABEL})
             </h2>
-            <span className="text-xs text-[#5C6975]">
+            <span className="text-xs text-[var(--ink-muted)]">
               Bagan dan foto dapat diperbarui langsung oleh Admin dan Superadmin
             </span>
           </div>
 
           {loading ? (
-            <div className="h-72 rounded border border-[#DDD9D0] bg-[#F3F1EB]" />
+            <div className="h-72 rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)]" />
           ) : (
             <OrgFlowchart
               nodes={data?.nodes ?? []}
@@ -115,37 +115,37 @@ export default function OrganizationPage() {
 
         {!loading && data && data.departments.length > 0 && (
           <section aria-labelledby="judul-fokus-divisi" className="space-y-4">
-            <div className="border-b-2 border-[#1A232B] pb-2">
+            <div className="border-b-2 border-[var(--ink)] pb-2">
               <h2
                 id="judul-fokus-divisi"
-                className="section-title text-[#1A232B]"
+                className="section-title text-[var(--ink)]"
               >
                 Ringkasan Ruang Lingkup Divisi
               </h2>
             </div>
 
-            <ol className="divide-y divide-[#DDD9D0] border-b border-[#DDD9D0]">
+            <ol className="divide-y divide-[var(--border-hairline)] border-b border-[var(--border-hairline)]">
               {data.departments.map((dept, index) => (
                 <li key={dept.id} className="py-5">
                   <div className="grid gap-3 md:grid-cols-12 md:items-start">
                     <div className="md:col-span-4 space-y-0.5">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#006AA6]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
                         0{index + 1} · {dept.shortCode}
                       </span>
-                      <h3 className="text-lg font-semibold text-[#1A232B]">
+                      <h3 className="text-lg font-semibold text-[var(--ink)]">
                         {dept.name}
                       </h3>
                     </div>
                     <div className="md:col-span-8 space-y-2.5">
-                      <p className="text-base font-normal leading-[1.6] text-[#2E3A44]">
+                      <p className="text-base font-normal leading-[1.6] text-[var(--ink)]">
                         {dept.summary}
                       </p>
-                      <ul className="space-y-1.5 text-base font-normal leading-[1.6] text-[#42505C]">
+                      <ul className="space-y-1.5 text-base font-normal leading-[1.6] text-[var(--ink-secondary)]">
                         {dept.focusAreas.map((area) => (
                           <li key={area} className="flex items-start gap-2">
                             <span
                               aria-hidden="true"
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#507B1B]"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--sme-green)]"
                             />
                             <span>{area}</span>
                           </li>
@@ -159,19 +159,19 @@ export default function OrganizationPage() {
           </section>
         )}
 
-        <div className="rounded border border-[#DDD9D0] bg-[#F3F1EB] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold text-[#1A232B]">
+            <h2 className="text-lg font-semibold text-[var(--ink)]">
               Kepengurusan Aktif {ACTIVE_PERIOD_LABEL}
             </h2>
-            <p className="text-base font-normal leading-[1.6] text-[#42505C]">
+            <p className="text-base font-normal leading-[1.6] text-[var(--ink-secondary)]">
               Buka halaman Pengurus untuk tampilan khusus bagan kepengurusan
               periode berjalan.
             </p>
           </div>
           <Link
             href="/people"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded bg-[#006AA6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#005282]"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded bg-[var(--sme-blue)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
           >
             <span>Buka halaman pengurus</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -251,7 +251,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
   if (!canEdit) {
     return (
       <div className="space-y-6">
-        <div className="rounded border border-[#E7CB97] bg-[#FDF3E3] p-4 flex items-start gap-2.5 text-sm text-[#7A4906]">
+        <div className="rounded border border-[var(--border-strong)] bg-[var(--paper-muted)] p-4 flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <div className="space-y-1">
             <p className="font-bold">Mode Baca Saja (Peran Staff)</p>
@@ -282,13 +282,13 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
           role={feedback.kind === "error" ? "alert" : "status"}
           className={`rounded border p-4 flex items-start gap-2.5 text-sm ${
             feedback.kind === "success"
-              ? "border-[#C6DDA7] bg-[#EEF6E4] text-[#2F5B12]"
+              ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[#2F5B12]"
               : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
           }`}
         >
           {feedback.kind === "success" ? (
             <CheckCircle2
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#507B1B]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sme-green)]"
               aria-hidden="true"
             />
           ) : (
@@ -305,10 +305,10 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-heading text-lg font-bold text-[#1A232B]">
+            <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
               Pratinjau Diagram Alir {ACTIVE_PERIOD_LABEL} ({nodes.length} kotak)
             </h2>
-            <p className="text-xs text-[#5C6975]">
+            <p className="text-xs text-[var(--ink-muted)]">
               Klik kotak jabatan mana saja pada diagram untuk menyunting nama,
               mengunggah foto pengurus, memindahkan posisi atasan, atau
               menghapusnya.
@@ -317,7 +317,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
           <button
             type="button"
             onClick={handleStartCreate}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[#006AA6] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#005282]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[var(--sme-blue)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Tambah kotak baru</span>
@@ -325,7 +325,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
         </div>
 
         {loading ? (
-          <div className="h-64 rounded border border-[#DDD9D0] bg-[#F3F1EB]" />
+          <div className="h-64 rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)]" />
         ) : (
           <OrgFlowchart
             nodes={nodes}
@@ -337,11 +337,11 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
       </section>
 
       {/* Node Editor Form */}
-      <section className="rounded border border-[#DDD9D0] bg-white p-5 sm:p-6 space-y-5">
+      <section className="rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6DD] pb-3">
           <div className="flex items-center gap-2">
-            <GitBranch className="h-4 w-4 text-[#006AA6]" aria-hidden="true" />
-            <h2 className="font-heading text-lg font-bold text-[#1A232B]">
+            <GitBranch className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
+            <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
               {mode === "edit" && selectedNode
                 ? `Sunting Kotak: ${selectedNode.title}`
                 : "Tambah Kotak Jabatan Baru"}
@@ -352,7 +352,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <button
               type="button"
               onClick={handleStartCreate}
-              className="text-xs font-semibold text-[#006AA6] hover:underline"
+              className="text-xs font-semibold text-[var(--sme-blue)] hover:underline"
             >
               + Beralih ke tambah kotak baru
             </button>
@@ -368,7 +368,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <div className="space-y-1.5">
               <label
                 htmlFor="org-title"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Nama jabatan atau unit <span className="text-[#7A2020]">*</span>
               </label>
@@ -378,10 +378,10 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
                 {...register("title")}
                 aria-invalid={Boolean(errors.title)}
                 placeholder="Contoh: Divisi Riset & Kompetisi"
-                className={`w-full rounded border px-3.5 py-2 text-sm text-[#1A232B] ${
+                className={`w-full rounded border px-3.5 py-2 text-sm text-[var(--ink)] ${
                   errors.title
                     ? "border-[#B42318] bg-[#FDF2F2]"
-                    : "border-[#C8C3B8] bg-white"
+                    : "border-[var(--border-strong)] bg-white"
                 }`}
               />
               {errors.title && (
@@ -394,7 +394,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <div className="space-y-1.5">
               <label
                 htmlFor="org-holder"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Nama pemegang jabatan (opsional)
               </label>
@@ -403,7 +403,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
                 type="text"
                 {...register("holderName")}
                 placeholder="Contoh: Fatur Humaidy Aprianto"
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2 text-sm text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2 text-sm text-[var(--ink)]"
               />
             </div>
           </div>
@@ -412,14 +412,14 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <div className="space-y-1.5">
               <label
                 htmlFor="org-parent"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Garis koordinasi dari (atasan)
               </label>
               <select
                 id="org-parent"
                 {...register("parentId")}
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3 py-2 text-sm text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)]"
               >
                 <option value="">Puncak Bagan (Tanpa Atasan)</option>
                 {parentOptions.map((opt) => (
@@ -434,14 +434,14 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <div className="space-y-1.5">
               <label
                 htmlFor="org-category"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Tingkat / warna kotak
               </label>
               <select
                 id="org-category"
                 {...register("category")}
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3 py-2 text-sm text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)]"
               >
                 {ORG_NODE_CATEGORIES.map((cat) => (
                   <option key={cat.value} value={cat.value}>
@@ -454,7 +454,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <div className="space-y-1.5">
               <label
                 htmlFor="org-order"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Urutan cabang (kiri ke kanan)
               </label>
@@ -464,7 +464,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
                 min={1}
                 max={99}
                 {...register("sortOrder", { valueAsNumber: true })}
-                className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2 text-sm text-[#1A232B]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2 text-sm text-[var(--ink)]"
               />
             </div>
           </div>
@@ -472,7 +472,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
           <div className="space-y-1.5">
             <label
               htmlFor="org-subtitle"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Ringkasan tugas atau keterangan (opsional)
             </label>
@@ -481,7 +481,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
               type="text"
               {...register("subtitle")}
               placeholder="Contoh: Mengelola situs web chapter, dokumentasi, dan publikasi digital"
-              className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2 text-sm text-[#1A232B]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2 text-sm text-[var(--ink)]"
             />
           </div>
 
@@ -518,7 +518,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
                     <button
                       type="button"
                       onClick={() => setConfirmDelete(false)}
-                      className="text-[#42505C] hover:underline"
+                      className="text-[var(--ink-secondary)] hover:underline"
                     >
                       Batal
                     </button>
@@ -539,7 +539,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded bg-[#006AA6] px-5 py-2 text-sm font-semibold text-white hover:bg-[#005282] disabled:opacity-60"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded bg-[var(--sme-blue)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)] disabled:opacity-60"
             >
               <Save className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -555,8 +555,8 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
       </section>
 
       {/* Reset Utility */}
-      <section className="rounded border border-[#DDD9D0] bg-[#F3F1EB] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-[#42505C]">
+      <section className="rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-[var(--ink-secondary)]">
           Ingin mengembalikan susunan diagram alir {ACTIVE_PERIOD_LABEL} ke
           template awal?
         </p>
@@ -573,7 +573,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             <button
               type="button"
               onClick={() => setConfirmReset(false)}
-              className="rounded border border-[#C8C3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A232B]"
+              className="rounded border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink)]"
             >
               Batal
             </button>
@@ -582,7 +582,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Pulihkan bagan awal</span>
@@ -602,14 +602,14 @@ export default function AdminOrganizationPage() {
         <>
           <Link
             href="/people"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[var(--sme-blue)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
           >
             <span>Lihat halaman Pengurus</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             href="/about/organization"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-4 py-2 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
           >
             <span>Lihat halaman Struktur</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

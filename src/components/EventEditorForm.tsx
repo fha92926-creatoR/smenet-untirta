@@ -233,7 +233,7 @@ export function EventEditorForm({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/admin/events"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#006AA6] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--sme-blue)] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Kembali ke daftar kegiatan</span>
@@ -248,7 +248,7 @@ export function EventEditorForm({
           <button
             type="button"
             onClick={() => setShowPreview((prev) => !prev)}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
           >
             {showPreview ? (
               <>
@@ -266,7 +266,7 @@ export function EventEditorForm({
           {currentEvent?.status === "published" && (
             <Link
               href={`/events/${currentEvent.slug}`}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[#507B1B] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#3f6215]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[var(--sme-green)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#3f6215]"
             >
               <span>Lihat halaman publik</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -281,9 +281,9 @@ export function EventEditorForm({
           role={feedback.kind === "error" ? "alert" : "status"}
           className={`rounded border p-4 text-sm ${
             feedback.kind === "published"
-              ? "border-[#C6DDA7] bg-[#EEF6E4] text-[#2F5B12]"
+              ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[#2F5B12]"
               : feedback.kind === "draft"
-                ? "border-[#CFD6DD] bg-[#EEF0F2] text-[#2B3742]"
+                ? "border-[var(--border-hairline)] bg-[var(--paper-muted)] text-[#2B3742]"
                 : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
           }`}
         >
@@ -291,7 +291,7 @@ export function EventEditorForm({
             <div className="flex items-start gap-2.5">
               {feedback.kind === "published" ? (
                 <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#507B1B]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sme-green)]"
                   aria-hidden="true"
                 />
               ) : feedback.kind === "draft" ? (
@@ -315,7 +315,7 @@ export function EventEditorForm({
             {feedback.kind === "published" && currentEvent && (
               <Link
                 href={`/events/${currentEvent.slug}`}
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded bg-[#006AA6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#005282]"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded bg-[var(--sme-blue)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
               >
                 <span>Lihat halaman publik</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -326,7 +326,7 @@ export function EventEditorForm({
               <button
                 type="button"
                 onClick={() => setShowPreview(true)}
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded border border-[#9AA6B2] bg-white px-4 py-2 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded border border-[#9AA6B2] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
               >
                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Pratinjau draf</span>
@@ -340,7 +340,7 @@ export function EventEditorForm({
       {showPreview && (
         <section
           aria-label="Pratinjau halaman kegiatan"
-          className="rounded border-2 border-[#006AA6] bg-[#FAF9F6]"
+          className="rounded border-2 border-[var(--sme-blue)] bg-[var(--paper)]"
         >
           <EventDetailView
             event={previewEventObject}
@@ -357,20 +357,20 @@ export function EventEditorForm({
           e.preventDefault();
           void runAction("publish");
         }}
-        className="space-y-6 rounded border border-[#DDD9D0] bg-white p-5 sm:p-6"
+        className="space-y-6 rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6"
       >
         {/* Slug Status Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#EAE6DD] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#42505C]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#EAE6DD] bg-[var(--paper)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
           <div className="flex items-center gap-2 min-w-0">
-            <Lock className="h-3.5 w-3.5 shrink-0 text-[#5C6975]" aria-hidden="true" />
+            <Lock className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
             <span className="truncate">
               Alamat detail:{" "}
-              <code className="font-mono font-semibold text-[#1A232B]">
+              <code className="font-mono font-semibold text-[var(--ink)]">
                 /events/{previewSlug}
               </code>
             </span>
           </div>
-          <span className="text-[#5C6975]">
+          <span className="text-[var(--ink-muted)]">
             {currentEvent
               ? "Slug permanen tidak berubah saat judul disunting."
               : "Slug unik dibentuk otomatis saat pertama kali disimpan."}
@@ -382,7 +382,7 @@ export function EventEditorForm({
           <div className="md:col-span-8 space-y-1.5">
             <label
               htmlFor="evt-title"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Judul kegiatan <span className="text-[#7A2020]">*</span>
             </label>
@@ -393,10 +393,10 @@ export function EventEditorForm({
               aria-invalid={Boolean(errors.title)}
               aria-describedby={errors.title ? "evt-title-err" : undefined}
               placeholder="Contoh: Kuliah Tamu Metalurgi Ekstraktif"
-              className={`w-full rounded border px-3.5 py-2.5 text-sm text-[#1A232B] ${
+              className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
                 errors.title
                   ? "border-[#B42318] bg-[#FDF2F2]"
-                  : "border-[#C8C3B8] bg-white"
+                  : "border-[var(--border-strong)] bg-white"
               }`}
             />
             {errors.title && (
@@ -413,14 +413,14 @@ export function EventEditorForm({
           <div className="md:col-span-4 space-y-1.5">
             <label
               htmlFor="evt-category"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Kategori
             </label>
             <select
               id="evt-category"
               {...register("category")}
-              className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm text-[#1A232B]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
             >
               {EVENT_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -433,9 +433,9 @@ export function EventEditorForm({
 
         {/* Schedule WIB & Registration Deadline WIB */}
         <div className="space-y-2">
-          <p className="text-xs text-[#5C6975]">
+          <p className="text-xs text-[var(--ink-muted)]">
             Waktu real-time WIB saat ini:{" "}
-            <strong className="text-[#1A232B] tabular-nums">
+            <strong className="text-[var(--ink)] tabular-nums">
               {clock.fullLabel}
             </strong>
             . Jadwal sesudah waktu sekarang masuk bagian{" "}
@@ -446,10 +446,10 @@ export function EventEditorForm({
             <div className="space-y-1.5">
               <label
                 htmlFor="evt-start"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Jadwal pelaksanaan (WIB){" "}
-                <span className="text-xs font-normal text-[#5C6975]">
+                <span className="text-xs font-normal text-[var(--ink-muted)]">
                   (wajib saat terbit)
                 </span>
               </label>
@@ -461,10 +461,10 @@ export function EventEditorForm({
                 aria-describedby={
                   errors.startAtInput ? "evt-start-err" : undefined
                 }
-                className={`w-full rounded border px-3.5 py-2.5 text-sm text-[#1A232B] ${
+                className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
                   errors.startAtInput
                     ? "border-[#B42318] bg-[#FDF2F2]"
-                    : "border-[#C8C3B8] bg-white"
+                    : "border-[var(--border-strong)] bg-white"
                 }`}
               />
               {errors.startAtInput && (
@@ -481,10 +481,10 @@ export function EventEditorForm({
             <div className="space-y-1.5">
               <label
                 htmlFor="evt-deadline"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Tenggat pendaftaran (WIB){" "}
-                <span className="text-xs font-normal text-[#5C6975]">
+                <span className="text-xs font-normal text-[var(--ink-muted)]">
                   (opsional)
                 </span>
               </label>
@@ -498,10 +498,10 @@ export function EventEditorForm({
                     ? "evt-deadline-err"
                     : "evt-deadline-hint"
                 }
-                className={`w-full rounded border px-3.5 py-2.5 text-sm text-[#1A232B] ${
+                className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
                   errors.registrationDeadlineInput
                     ? "border-[#B42318] bg-[#FDF2F2]"
-                    : "border-[#C8C3B8] bg-white"
+                    : "border-[var(--border-strong)] bg-white"
                 }`}
               />
               {errors.registrationDeadlineInput ? (
@@ -513,7 +513,7 @@ export function EventEditorForm({
                   {errors.registrationDeadlineInput.message}
                 </p>
               ) : (
-                <p id="evt-deadline-hint" className="text-xs text-[#5C6975]">
+                <p id="evt-deadline-hint" className="text-xs text-[var(--ink-muted)]">
                   Tidak boleh melewati waktu pelaksanaan acara.
                 </p>
               )}
@@ -525,10 +525,10 @@ export function EventEditorForm({
         <div className="space-y-1.5">
           <label
             htmlFor="evt-location"
-            className="block text-sm font-semibold text-[#1A232B]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Lokasi atau format pelaksanaan{" "}
-            <span className="text-xs font-normal text-[#5C6975]">
+            <span className="text-xs font-normal text-[var(--ink-muted)]">
               (wajib saat terbit)
             </span>
           </label>
@@ -539,10 +539,10 @@ export function EventEditorForm({
             aria-invalid={Boolean(errors.location)}
             aria-describedby={errors.location ? "evt-location-err" : undefined}
             placeholder="Contoh: Ruang Seminar Teknik Metalurgi FT UNTIRTA (Luring) atau Zoom Meeting (Daring)"
-            className={`w-full rounded border px-3.5 py-2.5 text-sm text-[#1A232B] ${
+            className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
               errors.location
                 ? "border-[#B42318] bg-[#FDF2F2]"
-                : "border-[#C8C3B8] bg-white"
+                : "border-[var(--border-strong)] bg-white"
             }`}
           />
           {errors.location && (
@@ -560,10 +560,10 @@ export function EventEditorForm({
         <div className="space-y-1.5">
           <label
             htmlFor="evt-description"
-            className="block text-sm font-semibold text-[#1A232B]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Deskripsi kegiatan{" "}
-            <span className="text-xs font-normal text-[#5C6975]">
+            <span className="text-xs font-normal text-[var(--ink-muted)]">
               (wajib saat terbit)
             </span>
           </label>
@@ -576,10 +576,10 @@ export function EventEditorForm({
               errors.description ? "evt-description-err" : undefined
             }
             placeholder="Tuliskan topik utama, sasaran peserta, dan informasi penting bagi mahasiswa..."
-            className={`w-full rounded border px-3.5 py-2.5 text-sm leading-relaxed text-[#1A232B] ${
+            className={`w-full rounded border px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink)] ${
               errors.description
                 ? "border-[#B42318] bg-[#FDF2F2]"
-                : "border-[#C8C3B8] bg-white"
+                : "border-[var(--border-strong)] bg-white"
             }`}
           />
           {errors.description && (
@@ -608,17 +608,17 @@ export function EventEditorForm({
         />
 
         {/* Registration Configuration */}
-        <fieldset className="space-y-4 rounded border border-[#DDD9D0] bg-[#FAF9F6] p-4 sm:p-5">
+        <fieldset className="space-y-4 rounded border border-[var(--border-hairline)] bg-[var(--paper)] p-4 sm:p-5">
           <legend className="sr-only">Pengaturan Pendaftaran Peserta</legend>
           <p
             aria-hidden="true"
-            className="text-sm font-semibold text-[#1A232B]"
+            className="text-sm font-semibold text-[var(--ink)]"
           >
             Pengaturan Pendaftaran Peserta
           </p>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="flex cursor-pointer items-start gap-2.5 rounded border border-[#C8C3B8] bg-white p-3.5 text-xs transition-colors has-[:checked]:border-[#006AA6] has-[:checked]:bg-[#EAF4FA]/50">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded border border-[var(--border-strong)] bg-white p-3.5 text-xs transition-colors has-[:checked]:border-[var(--sme-blue)] has-[:checked]:bg-[var(--sme-blue-soft)]/50">
               <input
                 type="radio"
                 value="info_only"
@@ -626,16 +626,16 @@ export function EventEditorForm({
                 className="mt-0.5 shrink-0"
               />
               <span className="space-y-0.5">
-                <strong className="block text-[#1A232B]">
+                <strong className="block text-[var(--ink)]">
                   Informasional (tanpa tombol)
                 </strong>
-                <span className="block leading-relaxed text-[#5C6975]">
+                <span className="block leading-relaxed text-[var(--ink-muted)]">
                   Menampilkan keterangan kehadiran tanpa tautan daftar.
                 </span>
               </span>
             </label>
 
-            <label className="flex cursor-pointer items-start gap-2.5 rounded border border-[#C8C3B8] bg-white p-3.5 text-xs transition-colors has-[:checked]:border-[#006AA6] has-[:checked]:bg-[#EAF4FA]/50">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded border border-[var(--border-strong)] bg-white p-3.5 text-xs transition-colors has-[:checked]:border-[var(--sme-blue)] has-[:checked]:bg-[var(--sme-blue-soft)]/50">
               <input
                 type="radio"
                 value="external_url"
@@ -643,16 +643,16 @@ export function EventEditorForm({
                 className="mt-0.5 shrink-0"
               />
               <span className="space-y-0.5">
-                <strong className="block text-[#1A232B]">
+                <strong className="block text-[var(--ink)]">
                   Tautan penyelenggara (URL)
                 </strong>
-                <span className="block leading-relaxed text-[#5C6975]">
+                <span className="block leading-relaxed text-[var(--ink-muted)]">
                   Tombol Daftar aktif menuju URL web selama pendaftaran buka.
                 </span>
               </span>
             </label>
 
-            <label className="flex cursor-pointer items-start gap-2.5 rounded border border-[#C8C3B8] bg-white p-3.5 text-xs transition-colors has-[:checked]:border-[#006AA6] has-[:checked]:bg-[#EAF4FA]/50">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded border border-[var(--border-strong)] bg-white p-3.5 text-xs transition-colors has-[:checked]:border-[var(--sme-blue)] has-[:checked]:bg-[var(--sme-blue-soft)]/50">
               <input
                 type="radio"
                 value="demo_preview"
@@ -660,10 +660,10 @@ export function EventEditorForm({
                 className="mt-0.5 shrink-0"
               />
               <span className="space-y-0.5">
-                <strong className="block text-[#1A232B]">
+                <strong className="block text-[var(--ink)]">
                   Pratinjau demo lokal
                 </strong>
-                <span className="block leading-relaxed text-[#5C6975]">
+                <span className="block leading-relaxed text-[var(--ink-muted)]">
                   Membuka panel simulasi pendaftaran lokal tanpa formulir asli.
                 </span>
               </span>
@@ -674,7 +674,7 @@ export function EventEditorForm({
             <div className="space-y-1.5">
               <label
                 htmlFor="evt-reg-url"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Tautan pendaftaran eksternal{" "}
                 <span className="text-[#7A2020]">*</span>
@@ -688,10 +688,10 @@ export function EventEditorForm({
                   errors.registrationUrl ? "evt-reg-url-err" : undefined
                 }
                 placeholder="https://contoh-penyelenggara.ac.id/pendaftaran"
-                className={`w-full rounded border px-3.5 py-2.5 text-sm text-[#1A232B] ${
+                className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
                   errors.registrationUrl
                     ? "border-[#B42318] bg-[#FDF2F2]"
-                    : "border-[#C8C3B8] bg-white"
+                    : "border-[var(--border-strong)] bg-white"
                 }`}
               />
               {errors.registrationUrl && (
@@ -709,7 +709,7 @@ export function EventEditorForm({
           <div className="space-y-1.5">
             <label
               htmlFor="evt-reg-note"
-              className="block text-sm font-semibold text-[#1A232B]"
+              className="block text-sm font-semibold text-[var(--ink)]"
             >
               Keterangan pendaftaran atau kehadiran (opsional)
             </label>
@@ -718,7 +718,7 @@ export function EventEditorForm({
               type="text"
               {...register("registrationNote")}
               placeholder="Contoh: Terbuka untuk seluruh mahasiswa Teknik Metalurgi dan umum"
-              className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2 text-sm text-[#1A232B]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2 text-sm text-[var(--ink)]"
             />
           </div>
         </fieldset>
@@ -727,7 +727,7 @@ export function EventEditorForm({
         <div className="space-y-1.5">
           <label
             htmlFor="evt-doc"
-            className="block text-sm font-semibold text-[#1A232B]"
+            className="block text-sm font-semibold text-[var(--ink)]"
           >
             Ringkasan dokumentasi (opsional, tampil saat acara selesai)
           </label>
@@ -736,13 +736,13 @@ export function EventEditorForm({
             rows={3}
             {...register("documentationSummary")}
             placeholder="Catatan hasil kegiatan, poin penting pemateri, atau ringkasan pasca acara..."
-            className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm text-[#1A232B]"
+            className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
           />
         </div>
 
         {/* Distinct Action Bar: Save Draft vs Publish */}
-        <div className="flex flex-col gap-3 border-t border-[#DDD9D0] pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-[#5C6975]">
+        <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-[var(--ink-muted)]">
             {canPublish ? (
               <>
                 <strong>Simpan draf</strong> cukup dengan judul.{" "}
@@ -762,7 +762,7 @@ export function EventEditorForm({
               type="button"
               disabled={submittingAction !== null}
               onClick={() => void runAction("draft")}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-[#5C6975] bg-[#EEF0F2] px-4 py-2 text-sm font-semibold text-[#1A232B] hover:bg-[#dfe4e8] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-[var(--ink-muted)] bg-[var(--paper-muted)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[#dfe4e8] disabled:opacity-60"
             >
               <Save className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -776,7 +776,7 @@ export function EventEditorForm({
               <button
                 type="submit"
                 disabled={submittingAction !== null}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-[#006AA6] px-5 py-2 text-sm font-semibold text-white hover:bg-[#005282] disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded bg-[var(--sme-blue)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)] disabled:opacity-60"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>

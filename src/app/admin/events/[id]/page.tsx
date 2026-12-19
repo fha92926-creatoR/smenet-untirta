@@ -42,20 +42,20 @@ export default function AdminEditEventPage() {
           )}
 
           {loading ? (
-            <div className="h-64 rounded border border-[#DDD9D0] bg-white p-6 text-sm text-[#5C6975]">
+            <div className="h-64 rounded border border-[var(--border-hairline)] bg-white p-6 text-sm text-[var(--ink-muted)]">
               Memuat formulir kegiatan...
             </div>
           ) : !event ? (
-            <div className="rounded border border-[#DDD9D0] bg-white p-8 text-center space-y-3">
-              <p className="font-heading text-lg font-bold text-[#1A232B]">
+            <div className="rounded border border-[var(--border-hairline)] bg-white p-8 text-center space-y-3">
+              <p className="font-heading text-lg font-bold text-[var(--ink)]">
                 Kegiatan tidak ditemukan
               </p>
-              <p className="text-sm text-[#5C6975]">
+              <p className="text-sm text-[var(--ink-muted)]">
                 Data kegiatan mungkin sudah dihapus dari penyimpanan lokal.
               </p>
               <Link
                 href="/admin/events"
-                className="inline-flex min-h-[40px] items-center rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+                className="inline-flex min-h-[40px] items-center rounded bg-[var(--sme-blue)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
               >
                 Kembali ke daftar kegiatan
               </Link>

@@ -160,16 +160,16 @@ export default function AdminMediaPage() {
         {/* Upload Form */}
         <section
           aria-labelledby="judul-unggah-media"
-          className="rounded border border-[#DDD9D0] bg-white p-5 sm:p-6 space-y-4"
+          className="rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6 space-y-4"
         >
           <div className="space-y-1">
             <h2
               id="judul-unggah-media"
-              className="font-heading text-lg font-bold text-[#1A232B]"
+              className="font-heading text-lg font-bold text-[var(--ink)]"
             >
               Unggah Gambar Baru
             </h2>
-            <p className="text-xs text-[#5C6975]">
+            <p className="text-xs text-[var(--ink-muted)]">
               Format yang diterima: JPEG, PNG, atau WebP. Batas ukuran maksimal
               2 MB per gambar. Gambar disimpan secara lokal di IndexedDB browser.
             </p>
@@ -179,7 +179,7 @@ export default function AdminMediaPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="media-file-input"
-                className="block text-sm font-semibold text-[#1A232B]"
+                className="block text-sm font-semibold text-[var(--ink)]"
               >
                 Pilih berkas gambar <span className="text-[#7A2020]">*</span>
               </label>
@@ -188,7 +188,7 @@ export default function AdminMediaPage() {
                 id="media-file-input"
                 type="file"
                 onChange={handleFileChange}
-                className="block w-full rounded border border-[#C8C3B8] bg-[#FAF9F6] px-3 py-2 text-sm text-[#1A232B] file:mr-4 file:rounded file:border-0 file:bg-[#006AA6] file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#005282]"
+                className="block w-full rounded border border-[var(--border-strong)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)] file:mr-4 file:rounded file:border-0 file:bg-[var(--sme-blue)] file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[var(--sme-blue-dark)]"
               />
               {selectedFile && (
                 <p className="text-xs text-[#2F5B12]">
@@ -202,7 +202,7 @@ export default function AdminMediaPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="media-alt-input"
-                  className="block text-sm font-semibold text-[#1A232B]"
+                  className="block text-sm font-semibold text-[var(--ink)]"
                 >
                   Teks alternatif (alt text){" "}
                   <span className="text-[#7A2020]">*</span>
@@ -213,14 +213,14 @@ export default function AdminMediaPage() {
                   value={altText}
                   onChange={(e) => setAltText(e.target.value)}
                   placeholder="Jelaskan isi gambar secara singkat untuk pembaca layar"
-                  className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm text-[#1A232B]"
+                  className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="media-caption-input"
-                  className="block text-sm font-semibold text-[#1A232B]"
+                  className="block text-sm font-semibold text-[var(--ink)]"
                 >
                   Keterangan gambar (opsional)
                 </label>
@@ -230,7 +230,7 @@ export default function AdminMediaPage() {
                   value={captionText}
                   onChange={(e) => setCaptionText(e.target.value)}
                   placeholder="Contoh: Poster resmi Kuliah Tamu Metalurgi"
-                  className="w-full rounded border border-[#C8C3B8] bg-white px-3.5 py-2.5 text-sm text-[#1A232B]"
+                  className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
                 />
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function AdminMediaPage() {
             {uploadSuccess && (
               <div
                 role="status"
-                className="rounded border border-[#C6DDA7] bg-[#EEF6E4] px-4 py-3 text-sm font-medium text-[#2F5B12]"
+                className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-4 py-3 text-sm font-medium text-[#2F5B12]"
               >
                 {uploadSuccess}
               </div>
@@ -257,7 +257,7 @@ export default function AdminMediaPage() {
               <button
                 type="submit"
                 disabled={uploading}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[#006AA6] px-5 py-2 text-sm font-semibold text-white hover:bg-[#005282] disabled:opacity-60"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[var(--sme-blue)] px-5 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)] disabled:opacity-60"
               >
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 <span>{uploading ? "Mengunggah..." : "Unggah ke pustaka"}</span>
@@ -268,14 +268,14 @@ export default function AdminMediaPage() {
 
         {/* Media Assets Grid */}
         <section aria-labelledby="judul-daftar-media" className="space-y-4">
-          <div className="flex items-baseline justify-between gap-2 border-b border-[#DDD9D0] pb-2">
+          <div className="flex items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2">
             <h2
               id="judul-daftar-media"
-              className="font-heading text-xl font-bold text-[#1A232B]"
+              className="font-heading text-xl font-bold text-[var(--ink)]"
             >
               Media Tersimpan ({data?.assets.length ?? 0})
             </h2>
-            <span className="text-xs text-[#5C6975]">
+            <span className="text-xs text-[var(--ink-muted)]">
               Semua gambar di sini dapat dipilih di editor Kegiatan dan Publikasi
             </span>
           </div>
@@ -291,12 +291,12 @@ export default function AdminMediaPage() {
 
           {loading ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="h-56 rounded bg-[#F3F1EB]" />
-              <div className="h-56 rounded bg-[#F3F1EB]" />
-              <div className="h-56 rounded bg-[#F3F1EB]" />
+              <div className="h-56 rounded bg-[var(--paper-muted)]" />
+              <div className="h-56 rounded bg-[var(--paper-muted)]" />
+              <div className="h-56 rounded bg-[var(--paper-muted)]" />
             </div>
           ) : !data?.assets.length ? (
-            <p className="rounded border border-[#DDD9D0] bg-white p-6 text-sm text-[#5C6975]">
+            <p className="rounded border border-[var(--border-hairline)] bg-white p-6 text-sm text-[var(--ink-muted)]">
               Belum ada media tersimpan.
             </p>
           ) : (
@@ -307,7 +307,7 @@ export default function AdminMediaPage() {
                 return (
                   <li
                     key={asset.id}
-                    className="flex flex-col rounded border border-[#DDD9D0] bg-white overflow-hidden"
+                    className="flex flex-col rounded border border-[var(--border-hairline)] bg-white overflow-hidden"
                   >
                     <div className="p-3 pb-0">
                       <EditorialMedia
@@ -323,7 +323,7 @@ export default function AdminMediaPage() {
                           <div className="space-y-1">
                             <label
                               htmlFor={`edit-alt-${asset.id}`}
-                              className="block text-xs font-semibold text-[#1A232B]"
+                              className="block text-xs font-semibold text-[var(--ink)]"
                             >
                               Teks alternatif
                             </label>
@@ -332,13 +332,13 @@ export default function AdminMediaPage() {
                               type="text"
                               value={editAlt}
                               onChange={(e) => setEditAlt(e.target.value)}
-                              className="w-full rounded border border-[#C8C3B8] bg-white px-2.5 py-1.5 text-xs text-[#1A232B]"
+                              className="w-full rounded border border-[var(--border-strong)] bg-white px-2.5 py-1.5 text-xs text-[var(--ink)]"
                             />
                           </div>
                           <div className="space-y-1">
                             <label
                               htmlFor={`edit-cap-${asset.id}`}
-                              className="block text-xs font-semibold text-[#1A232B]"
+                              className="block text-xs font-semibold text-[var(--ink)]"
                             >
                               Keterangan
                             </label>
@@ -347,7 +347,7 @@ export default function AdminMediaPage() {
                               type="text"
                               value={editCaption}
                               onChange={(e) => setEditCaption(e.target.value)}
-                              className="w-full rounded border border-[#C8C3B8] bg-white px-2.5 py-1.5 text-xs text-[#1A232B]"
+                              className="w-full rounded border border-[var(--border-strong)] bg-white px-2.5 py-1.5 text-xs text-[var(--ink)]"
                             />
                           </div>
                           {editError && (
@@ -359,7 +359,7 @@ export default function AdminMediaPage() {
                             <button
                               type="button"
                               onClick={() => void saveEdit(asset.id)}
-                              className="inline-flex items-center gap-1 rounded bg-[#006AA6] px-3 py-1.5 text-xs font-semibold text-white"
+                              className="inline-flex items-center gap-1 rounded bg-[var(--sme-blue)] px-3 py-1.5 text-xs font-semibold text-white"
                             >
                               <Check className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Simpan</span>
@@ -367,7 +367,7 @@ export default function AdminMediaPage() {
                             <button
                               type="button"
                               onClick={() => setEditingId(null)}
-                              className="inline-flex items-center gap-1 rounded border border-[#C8C3B8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#1A232B]"
+                              className="inline-flex items-center gap-1 rounded border border-[var(--border-strong)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)]"
                             >
                               <X className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Batal</span>
@@ -385,25 +385,25 @@ export default function AdminMediaPage() {
                               }
                               tone={asset.isIllustration ? "past" : "open"}
                             />
-                            <span className="text-xs text-[#5C6975]">
+                            <span className="text-xs text-[var(--ink-muted)]">
                               {usage > 0
                                 ? `Dipakai di ${usage} konten`
                                 : "Belum dipakai"}
                             </span>
                           </div>
-                          <p className="truncate text-sm font-semibold text-[#1A232B]">
+                          <p className="truncate text-sm font-semibold text-[var(--ink)]">
                             {asset.name}
                           </p>
-                          <p className="text-xs leading-relaxed text-[#42505C]">
-                            <strong className="text-[#1A232B]">Alt:</strong>{" "}
+                          <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                            <strong className="text-[var(--ink)]">Alt:</strong>{" "}
                             {asset.alt}
                           </p>
                           {asset.caption && (
-                            <p className="text-xs text-[#5C6975]">
+                            <p className="text-xs text-[var(--ink-muted)]">
                               {asset.caption}
                             </p>
                           )}
-                          <p className="text-[11px] text-[#5C6975]">
+                          <p className="text-[11px] text-[var(--ink-muted)]">
                             {asset.mimeType.replace("image/", "").toUpperCase()} ·{" "}
                             {formatFileSize(asset.sizeBytes)}
                             {asset.width && asset.height
@@ -418,7 +418,7 @@ export default function AdminMediaPage() {
                           <button
                             type="button"
                             onClick={() => startEdit(asset)}
-                            className="inline-flex min-h-[34px] items-center gap-1 rounded border border-[#C8C3B8] bg-[#FAF9F6] px-2.5 py-1 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+                            className="inline-flex min-h-[34px] items-center gap-1 rounded border border-[var(--border-strong)] bg-[var(--paper)] px-2.5 py-1 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
                           >
                             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Ubah alt</span>
@@ -437,7 +437,7 @@ export default function AdminMediaPage() {
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteId(null)}
-                                  className="text-xs text-[#42505C] hover:underline px-1"
+                                  className="text-xs text-[var(--ink-secondary)] hover:underline px-1"
                                 >
                                   Batal
                                 </button>

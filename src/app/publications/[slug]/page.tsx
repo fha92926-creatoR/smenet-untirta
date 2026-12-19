@@ -45,37 +45,37 @@ export default function PublicationDetailPage() {
 
       {loading ? (
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 space-y-4">
-          <div className="h-8 w-3/4 rounded bg-[#F3F1EB]" />
-          <div className="h-56 rounded bg-[#F3F1EB]" />
+          <div className="h-8 w-3/4 rounded bg-[var(--paper-muted)]" />
+          <div className="h-56 rounded bg-[var(--paper-muted)]" />
         </div>
       ) : !data?.publication ? (
         <section
           aria-labelledby="publikasi-tidak-ditemukan"
           className="mx-auto max-w-2xl px-4 py-16 sm:px-6 text-center space-y-4"
         >
-          <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#5C6975]">
+          <p className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
             404 · Halaman Tidak Tersedia
           </p>
           <h1
             id="publikasi-tidak-ditemukan"
-            className="font-heading text-3xl font-bold text-[#1A232B]"
+            className="font-heading text-3xl font-bold text-[var(--ink)]"
           >
             Publikasi tidak ditemukan
           </h1>
-          <p className="text-base leading-relaxed text-[#42505C]">
+          <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
             Artikel yang Anda cari belum diterbitkan, telah dihapus, atau alamat
             tautannya tidak sesuai.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               href="/publications"
-              className="inline-flex min-h-[44px] items-center justify-center rounded bg-[#006AA6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#005282]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded bg-[var(--sme-blue)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
             >
               Lihat semua publikasi
             </Link>
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center justify-center rounded border border-[#C8C3B8] bg-white px-5 py-2.5 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded border border-[var(--border-strong)] bg-white px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
             >
               Kembali ke beranda
             </Link>

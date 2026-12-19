@@ -18,7 +18,7 @@ export default function AdminIndexRedirect() {
   }, [loading, session, router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6] text-sm text-[#5C6975]">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--paper)] text-sm text-[var(--ink-muted)]">
       Mengarahkan ke portal pengurus...
     </div>
   );

@@ -28,30 +28,30 @@ const CATEGORY_META: Record<
 > = {
   pimpinan: {
     label: "Pimpinan",
-    cardClass: "border-2 border-[#006AA6] bg-[#EAF4FA] text-[#1A232B]",
-    badgeClass: "bg-[#006AA6] text-white",
-    avatarBg: "bg-[#006AA6] text-white",
+    cardClass: "border-2 border-[var(--sme-blue)] bg-[var(--sme-blue-soft)] text-[var(--ink)]",
+    badgeClass: "bg-[var(--sme-blue)] text-white",
+    avatarBg: "bg-[var(--sme-blue)] text-white",
   },
   bph: {
     label: "BPH",
     cardClass:
-      "border border-[#BCDCEE] border-t-[3px] border-t-[#006AA6] bg-white text-[#1A232B]",
-    badgeClass: "bg-[#EAF4FA] text-[#005282] border border-[#BCDCEE]",
-    avatarBg: "bg-[#EAF4FA] text-[#005282]",
+      "border border-[var(--sme-blue-border)] border-t-[3px] border-t-[var(--sme-blue)] bg-white text-[var(--ink)]",
+    badgeClass: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)] border border-[var(--sme-blue-border)]",
+    avatarBg: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)]",
   },
   divisi: {
     label: "Divisi",
     cardClass:
-      "border border-[#C6DDA7] border-t-[3px] border-t-[#507B1B] bg-white text-[#1A232B]",
-    badgeClass: "bg-[#EEF6E4] text-[#2F5B12] border border-[#C6DDA7]",
-    avatarBg: "bg-[#EEF6E4] text-[#2F5B12]",
+      "border border-[var(--sme-green-border)] border-t-[3px] border-t-[var(--sme-green)] bg-white text-[var(--ink)]",
+    badgeClass: "bg-[var(--sme-green-soft)] text-[#2F5B12] border border-[var(--sme-green-border)]",
+    avatarBg: "bg-[var(--sme-green-soft)] text-[#2F5B12]",
   },
   staf: {
     label: "Sub-Tim / Staf",
     cardClass:
-      "border border-[#D6D1C7] border-t-[3px] border-t-[#5C6975] bg-[#FAF9F6] text-[#1A232B]",
-    badgeClass: "bg-[#F3F1EB] text-[#42505C] border border-[#D6D1C7]",
-    avatarBg: "bg-[#EAE6DD] text-[#42505C]",
+      "border border-[var(--border-strong)] border-t-[3px] border-t-[var(--ink-muted)] bg-[var(--paper)] text-[var(--ink)]",
+    badgeClass: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border border-[var(--border-strong)]",
+    avatarBg: "bg-[#EAE6DD] text-[var(--ink-secondary)]",
   },
 };
 
@@ -79,7 +79,7 @@ function NodeAvatar({
 
   if (canShowImg && photo) {
     return (
-      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#C8C3B8] bg-white">
+      <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={photo.src}
@@ -97,7 +97,7 @@ function NodeAvatar({
   return (
     <div
       aria-hidden="true"
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#DDD9D0] font-heading text-xs font-bold ${meta.avatarBg}`}
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] font-heading text-xs font-bold ${meta.avatarBg}`}
     >
       {initials || <User className="h-4 w-4" />}
     </div>
@@ -122,10 +122,10 @@ function FlowNodeCard({
   const baseClass = `relative rounded text-left transition-colors ${
     compact ? "w-full p-3.5" : "w-[180px] p-3"
   } ${meta.cardClass} ${
-    selected ? "ring-2 ring-[#006AA6] ring-offset-2 ring-offset-[#F5F3EE]" : ""
+    selected ? "ring-2 ring-[var(--sme-blue)] ring-offset-2 ring-offset-[#F5F3EE]" : ""
   } ${
     interactive
-      ? "cursor-pointer hover:border-[#006AA6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006AA6]"
+      ? "cursor-pointer hover:border-[var(--sme-blue)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sme-blue)]"
       : ""
   }`;
 
@@ -138,7 +138,7 @@ function FlowNodeCard({
           {meta.label}
         </span>
         {interactive && (
-          <span className="text-[11px] font-semibold text-[#006AA6]">
+          <span className="text-[11px] font-semibold text-[var(--sme-blue)]">
             {selected ? "Dipilih" : "Sunting"}
           </span>
         )}
@@ -151,11 +151,11 @@ function FlowNodeCard({
           category={node.category}
         />
         <div className="min-w-0 flex-1">
-          <h3 className="font-heading text-sm font-bold leading-snug text-[#1A232B]">
+          <h3 className="font-heading text-sm font-bold leading-snug text-[var(--ink)]">
             {node.title}
           </h3>
           {node.holderName && (
-            <p className="mt-0.5 truncate text-xs font-semibold text-[#005282]">
+            <p className="mt-0.5 truncate text-xs font-semibold text-[var(--sme-blue-dark)]">
               {node.holderName}
             </p>
           )}
@@ -163,7 +163,7 @@ function FlowNodeCard({
       </div>
 
       {node.subtitle && (
-        <p className="text-xs leading-relaxed text-[#42505C]">
+        <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
           {node.subtitle}
         </p>
       )}
@@ -215,7 +215,7 @@ function DesktopFlowBranch({
 
       {hasChildren && (
         <>
-          <div aria-hidden="true" className="h-6 w-[2px] bg-[#006AA6]/55" />
+          <div aria-hidden="true" className="h-6 w-[2px] bg-[var(--sme-blue)]/55" />
 
           <div className="flex items-start justify-center">
             {node.children.map((child, idx) => {
@@ -231,13 +231,13 @@ function DesktopFlowBranch({
                       {!isFirst && (
                         <div
                           aria-hidden="true"
-                          className="absolute left-0 right-1/2 top-0 h-[2px] bg-[#006AA6]/55"
+                          className="absolute left-0 right-1/2 top-0 h-[2px] bg-[var(--sme-blue)]/55"
                         />
                       )}
                       {!isLast && (
                         <div
                           aria-hidden="true"
-                          className="absolute left-1/2 right-0 top-0 h-[2px] bg-[#006AA6]/55"
+                          className="absolute left-1/2 right-0 top-0 h-[2px] bg-[var(--sme-blue)]/55"
                         />
                       )}
                     </>
@@ -245,11 +245,11 @@ function DesktopFlowBranch({
 
                   <div
                     aria-hidden="true"
-                    className="h-5 w-[2px] bg-[#006AA6]/55"
+                    className="h-5 w-[2px] bg-[var(--sme-blue)]/55"
                   />
                   <div
                     aria-hidden="true"
-                    className="h-0 w-0 border-x-[5px] border-x-transparent border-t-[6px] border-t-[#006AA6]"
+                    className="h-0 w-0 border-x-[5px] border-x-transparent border-t-[6px] border-t-[var(--sme-blue)]"
                   />
 
                   <DesktopFlowBranch
@@ -291,8 +291,8 @@ function MobileFlowBranch({
       <div className="relative flex items-center">
         {depth > 0 && (
           <div aria-hidden="true" className="mr-1.5 flex items-center shrink-0">
-            <span className="h-[2px] w-3 bg-[#006AA6]/55" />
-            <span className="h-0 w-0 border-y-[4px] border-y-transparent border-l-[6px] border-l-[#006AA6]" />
+            <span className="h-[2px] w-3 bg-[var(--sme-blue)]/55" />
+            <span className="h-0 w-0 border-y-[4px] border-y-transparent border-l-[6px] border-l-[var(--sme-blue)]" />
           </div>
         )}
         <FlowNodeCard
@@ -305,7 +305,7 @@ function MobileFlowBranch({
       </div>
 
       {node.children.length > 0 && (
-        <div className="ml-4 border-l-2 border-[#006AA6]/40 pl-3 space-y-3">
+        <div className="ml-4 border-l-2 border-[var(--sme-blue)]/40 pl-3 space-y-3">
           {node.children.map((child) => (
             <MobileFlowBranch
               key={child.id}
@@ -332,7 +332,7 @@ export function OrgFlowchart({
 
   if (forest.length === 0) {
     return (
-      <div className="rounded border border-[#DDD9D0] bg-white p-8 text-center text-sm text-[#5C6975]">
+      <div className="rounded border border-[var(--border-hairline)] bg-white p-8 text-center text-sm text-[var(--ink-muted)]">
         Belum ada kotak jabatan pada bagan struktur kepengurusan.
       </div>
     );
@@ -340,8 +340,8 @@ export function OrgFlowchart({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3 text-xs text-[#42505C]">
-        <span className="font-semibold text-[#1A232B]">Keterangan tingkat:</span>
+      <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-secondary)]">
+        <span className="font-semibold text-[var(--ink)]">Keterangan tingkat:</span>
         {(["pimpinan", "bph", "divisi", "staf"] as OrgNodeCategory[]).map(
           (cat) => (
             <span
@@ -355,7 +355,7 @@ export function OrgFlowchart({
       </div>
 
       {/* Desktop Flowchart Canvas */}
-      <div className="hidden md:block overflow-x-auto rounded border border-[#DDD9D0] bg-[#F5F3EE] p-6">
+      <div className="hidden md:block overflow-x-auto rounded border border-[var(--border-hairline)] bg-[#F5F3EE] p-6">
         <div className="inline-flex min-w-full flex-col items-center gap-8">
           {forest.map((root) => (
             <DesktopFlowBranch
@@ -370,7 +370,7 @@ export function OrgFlowchart({
       </div>
 
       {/* Mobile Vertical Flowchart */}
-      <div className="md:hidden rounded border border-[#DDD9D0] bg-[#F5F3EE] p-4 space-y-6">
+      <div className="md:hidden rounded border border-[var(--border-hairline)] bg-[#F5F3EE] p-4 space-y-6">
         {forest.map((root) => (
           <MobileFlowBranch
             key={root.id}
