@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
+import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -43,8 +44,8 @@ export default function RootLayout({
       lang="id"
       className={`${instrumentSerif.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#1A232B]">
-        {children}
+      <body className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--ink)]">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

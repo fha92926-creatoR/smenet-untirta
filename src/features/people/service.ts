@@ -3,6 +3,8 @@ import type {
   Department,
   Period,
   ResolvedAssignment,
+  Assignment,
+  Person,
 } from "./types";
 
 export async function listPeriods(): Promise<Period[]> {
@@ -15,6 +17,18 @@ export async function listDepartments(): Promise<Department[]> {
   const db = await getDb();
   const departments = await db.getAll("departments");
   return departments.sort((a, b) => a.order - b.order);
+}
+
+export async function listAllPeople(): Promise<Person[]> {
+  const db = await getDb();
+  const people = await db.getAll("people");
+  return people;
+}
+
+export async function listAllAssignments(): Promise<Assignment[]> {
+  const db = await getDb();
+  const assignments = await db.getAll("assignments");
+  return assignments;
 }
 
 export async function listAssignmentsByPeriod(

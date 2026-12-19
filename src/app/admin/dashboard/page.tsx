@@ -12,9 +12,11 @@ import {
   Plus,
   RotateCcw,
   Users,
+  Download,
+  FileType,
 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useCallback, useState, useRef, useEffect } from "react";
 import { AdminShell } from "@/components/AdminShell";
 import { StatusBadge } from "@/components/StatusBadge";
 import {
@@ -49,6 +51,18 @@ export default function AdminDashboardPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetMessage, setResetMessage] = useState<string | null>(null);
   const [resetting, setResetting] = useState(false);
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(event.target as Node)) {
+        setExportMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const fetcher = useCallback(async (): Promise<DashboardPayload> => {
     const [events, publications, media] = await Promise.all([
@@ -100,35 +114,87 @@ export default function AdminDashboardPage() {
         <>
           <Link
             href="/admin/events/new"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[#006AA6] px-4 py-2 text-sm font-semibold text-white hover:bg-[#005282]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded bg-[var(--sme-blue)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Buat kegiatan</span>
           </Link>
           <Link
             href="/admin/publications/new"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[#1A232B] bg-white px-4 py-2 text-sm font-semibold text-[#1A232B] hover:bg-[#1A232B] hover:text-white"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[var(--ink)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Buat publikasi</span>
           </Link>
+          <div className="relative" aria-label="Ekspor laporan PDF" ref={exportMenuRef}>
+            <button
+              type="button"
+              onClick={() => setExportMenuOpen(!exportMenuOpen)}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
+              aria-haspopup="true"
+              aria-expanded={exportMenuOpen}
+              aria-label="Menu ekspor laporan"
+            >
+              <FileType className="h-4 w-4" aria-hidden="true" />
+              <span>Ekspor PDF</span>
+            </button>
+            {exportMenuOpen && (
+              <div
+                className="absolute right-0 mt-2 w-56 rounded border border-[var(--border-strong)] bg-[var(--surface)] shadow-lg py-1 z-50"
+                role="menu"
+              >
+                <a
+                  href="/api/export/events?format=pdf"
+                  role="menuitem"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper-muted)]"
+                >
+                  <FileText className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
+                  <span>Laporan Kegiatan</span>
+                </a>
+                <a
+                  href="/api/export/publications?format=pdf"
+                  role="menuitem"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper-muted)]"
+                >
+                  <FileText className="h-4 w-4 text-[var(--sme-green)]" aria-hidden="true" />
+                  <span>Daftar Publikasi</span>
+                </a>
+                <a
+                  href="/api/export/people?format=pdf"
+                  role="menuitem"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper-muted)]"
+                >
+                  <Users className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
+                  <span>Struktur Pengurus</span>
+                </a>
+                <a
+                  href="/api/export/org-chart?format=pdf"
+                  role="menuitem"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-[var(--ink)] hover:bg-[var(--paper-muted)]"
+                >
+                  <GitBranch className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
+                  <span>Diagram Struktur</span>
+                </a>
+              </div>
+            )}
+          </div>
         </>
       }
     >
       {(session: AuthSession) => (
       <div className="space-y-6">
         {/* Active Account & Role Shortcuts */}
-        <section className="rounded border border-[#DDD9D0] bg-white p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <section className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5 text-sm">
-            <p className="font-semibold text-[#1A232B]">
+            <p className="font-semibold text-[var(--ink)]">
               {session.displayName}{" "}
-              <code className="rounded bg-[#F3F1EB] px-1.5 py-0.5 font-mono text-xs text-[#005282]">
+              <code className="rounded bg-[var(--paper-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--sme-blue-dark)]">
                 @{session.username}
               </code>
             </p>
-            <p className="text-xs text-[#5C6975]">
+            <p className="text-xs text-[var(--ink-muted)]">
               {getRoleDisplayLabel(session.role)} · Kuota ubah kredensial:{" "}
-              <strong className="text-[#1A232B]">
+              <strong className="text-[var(--ink)]">
                 {session.credentialChangesCount}/{session.maxCredentialChanges}
               </strong>{" "}
               (sisa{" "}
@@ -143,7 +209,7 @@ export default function AdminDashboardPage() {
             {canPublishOrDelete(session.role) && (
               <Link
                 href="/admin/organization"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[#006AA6] bg-[#EAF4FA] px-3.5 py-1.5 text-xs font-semibold text-[#005282] hover:bg-[#dceef8]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--sme-blue)] bg-[var(--sme-blue-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sme-blue-dark)] hover:bg-[var(--sme-blue-border)]"
               >
                 <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Sunting Struktur</span>
@@ -152,7 +218,7 @@ export default function AdminDashboardPage() {
             {isSuperadminRole(session.role) && (
               <Link
                 href="/admin/users"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded bg-[#006AA6] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#005282]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded bg-[var(--sme-blue)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
               >
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Pantau 40 Akun</span>
@@ -160,7 +226,7 @@ export default function AdminDashboardPage() {
             )}
             <Link
               href="/admin/account"
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[#C8C3B8] bg-[#FAF9F6] px-3.5 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--paper-muted)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
             >
               <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Pengaturan Akun</span>
@@ -170,7 +236,7 @@ export default function AdminDashboardPage() {
         {error && (
           <div
             role="alert"
-            className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+            className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] p-4 text-sm text-[var(--sme-green)]"
           >
             {error}
           </div>
@@ -179,7 +245,7 @@ export default function AdminDashboardPage() {
         {resetMessage && (
           <div
             role="status"
-            className="rounded border border-[#C6DDA7] bg-[#EEF6E4] p-3.5 text-sm text-[#2F5B12]"
+            className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] p-3.5 text-sm text-[var(--sme-green)]"
           >
             {resetMessage}
           </div>
@@ -188,25 +254,25 @@ export default function AdminDashboardPage() {
         {/* Real-Time WIB Clock & Storage Info Banner */}
         <section
           aria-label="Waktu real-time WIB"
-          className="rounded border border-[#BCDCEE] bg-[#EAF4FA] p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+          className="rounded border border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)] p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-3">
             <Clock
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#006AA6]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sme-blue)]"
               aria-hidden="true"
             />
             <div className="space-y-0.5">
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#005282]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--sme-blue-dark)]">
                 <span
-                  className="h-2 w-2 rounded-full bg-[#507B1B]"
+                  className="h-2 w-2 rounded-full bg-[var(--sme-green)]"
                   aria-hidden="true"
                 />
                 <span>Waktu Real-Time (WIB · Asia/Jakarta)</span>
               </p>
-              <p className="font-heading text-lg font-bold text-[#1A232B] tabular-nums">
+              <p className="font-heading text-lg font-bold text-[var(--ink)] tabular-nums">
                 {clock.fullLabel}
               </p>
-              <p className="text-xs text-[#2E3A44]">
+              <p className="text-xs text-[var(--ink-secondary)]">
                 Berjalan real-time mengikuti Waktu Indonesia Barat (WIB) untuk
                 menentukan agenda terdekat di beranda, kelompok Mendatang/Arsip,
                 dan status tenggat pendaftaran.
@@ -215,7 +281,7 @@ export default function AdminDashboardPage() {
           </div>
           <Link
             href="/"
-            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded border border-[#006AA6] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#006AA6] hover:bg-[#FAF9F6]"
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded border border-[var(--sme-blue)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sme-blue)] hover:bg-[var(--paper-muted)]"
           >
             <span>Lihat beranda publik</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -227,52 +293,52 @@ export default function AdminDashboardPage() {
           aria-label="Ringkasan jumlah konten"
           className="grid gap-3 grid-cols-2 lg:grid-cols-5"
         >
-          <div className="rounded border border-[#DDD9D0] bg-white p-4">
-            <p className="text-xs font-semibold text-[#5C6975]">
+          <div className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">
               Kegiatan Mendatang
             </p>
-            <p className="mt-1 font-heading text-2xl font-bold text-[#006AA6]">
+            <p className="mt-1 font-heading text-2xl font-bold text-[var(--sme-blue)]">
               {loading ? "..." : upcoming.length}
             </p>
-            <p className="text-xs text-[#5C6975]">{archive.length} arsip selesai</p>
+            <p className="text-xs text-[var(--ink-muted)]">{archive.length} arsip selesai</p>
           </div>
 
-          <div className="rounded border border-[#DDD9D0] bg-white p-4">
-            <p className="text-xs font-semibold text-[#5C6975]">Draf Kegiatan</p>
-            <p className="mt-1 font-heading text-2xl font-bold text-[#1A232B]">
+          <div className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Draf Kegiatan</p>
+            <p className="mt-1 font-heading text-2xl font-bold text-[var(--ink)]">
               {loading ? "..." : draftEvents.length}
             </p>
-            <p className="text-xs text-[#5C6975]">Hanya tampil di admin</p>
+            <p className="text-xs text-[var(--ink-muted)]">Hanya tampil di admin</p>
           </div>
 
-          <div className="rounded border border-[#DDD9D0] bg-white p-4">
-            <p className="text-xs font-semibold text-[#5C6975]">
+          <div className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">
               Publikasi Terbit
             </p>
-            <p className="mt-1 font-heading text-2xl font-bold text-[#507B1B]">
+            <p className="mt-1 font-heading text-2xl font-bold text-[var(--sme-green)]">
               {loading ? "..." : publishedPubs.length}
             </p>
-            <p className="text-xs text-[#5C6975]">Tampil di daftar bacaan</p>
+            <p className="text-xs text-[var(--ink-muted)]">Tampil di daftar bacaan</p>
           </div>
 
-          <div className="rounded border border-[#DDD9D0] bg-white p-4">
-            <p className="text-xs font-semibold text-[#5C6975]">
+          <div className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">
               Draf Publikasi
             </p>
-            <p className="mt-1 font-heading text-2xl font-bold text-[#1A232B]">
+            <p className="mt-1 font-heading text-2xl font-bold text-[var(--ink)]">
               {loading ? "..." : draftPubs.length}
             </p>
-            <p className="text-xs text-[#5C6975]">Menunggu peninjauan</p>
+            <p className="text-xs text-[var(--ink-muted)]">Menunggu peninjauan</p>
           </div>
 
-          <div className="col-span-2 lg:col-span-1 rounded border border-[#DDD9D0] bg-white p-4">
-            <p className="text-xs font-semibold text-[#5C6975]">Aset Media</p>
-            <p className="mt-1 font-heading text-2xl font-bold text-[#1A232B]">
+          <div className="col-span-2 lg:col-span-1 rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-4">
+            <p className="text-xs font-semibold text-[var(--ink-muted)]">Aset Media</p>
+            <p className="mt-1 font-heading text-2xl font-bold text-[var(--ink)]">
               {loading ? "..." : media.length}
             </p>
             <Link
               href="/admin/media"
-              className="text-xs font-semibold text-[#006AA6] hover:underline"
+              className="text-xs font-semibold text-[var(--sme-blue)] hover:underline"
             >
               Kelola pustaka media
             </Link>
@@ -280,13 +346,13 @@ export default function AdminDashboardPage() {
         </section>
 
         {/* Active Home Featured Event Monitor */}
-        <section className="rounded border border-[#DDD9D0] bg-white p-5 space-y-3">
+        <section className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#006AA6]">
+              <p className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--sme-blue)]">
                 Panel Agenda Utama di Beranda (/)
               </p>
-              <h2 className="font-heading text-lg font-bold text-[#1A232B]">
+              <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
                 {homeAgenda.kind === "upcoming"
                   ? homeAgenda.event.title
                   : homeAgenda.kind === "latest_archive"
@@ -302,25 +368,25 @@ export default function AdminDashboardPage() {
           </div>
 
           {homeAgenda.event ? (
-            <div className="flex flex-col gap-3 border-t border-[#EAE6DD] pt-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="text-sm text-[#42505C]">
-                <p className="font-semibold text-[#1A232B]">
+            <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="text-sm text-[var(--ink-secondary)]">
+                <p className="font-semibold text-[var(--ink)]">
                   {formatDateTimeWib(homeAgenda.event.startAt)}
                 </p>
-                <p className="text-xs text-[#5C6975]">
+                <p className="text-xs text-[var(--ink-muted)]">
                   Slug publik: <code className="font-mono">/events/{homeAgenda.event.slug}</code>
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Link
                   href={`/admin/events/${homeAgenda.event.id}`}
-                  className="inline-flex min-h-[36px] items-center rounded border border-[#C8C3B8] bg-[#FAF9F6] px-3 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+                  className="inline-flex min-h-[36px] items-center rounded border border-[var(--border-strong)] bg-[var(--paper-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
                 >
                   Sunting kegiatan
                 </Link>
                 <Link
                   href={`/events/${homeAgenda.event.slug}`}
-                  className="inline-flex min-h-[36px] items-center gap-1 rounded bg-[#006AA6] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#005282]"
+                  className="inline-flex min-h-[36px] items-center gap-1 rounded bg-[var(--sme-blue)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--sme-blue-dark)]"
                 >
                   <span>Lihat halaman publik</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -328,7 +394,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
           ) : (
-            <p className="text-sm text-[#5C6975]">
+            <p className="text-sm text-[var(--ink-muted)]">
               Terbitkan kegiatan baru untuk menampilkannya di beranda.
             </p>
           )}
@@ -336,15 +402,15 @@ export default function AdminDashboardPage() {
 
         {/* Two-column Compact Admin Tables: Kegiatan & Publikasi */}
         <div className="grid gap-6 lg:grid-cols-2">
-          <section className="rounded border border-[#DDD9D0] bg-white p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2 border-b border-[#EAE6DD] pb-2.5">
-              <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-[#1A232B]">
-                <Calendar className="h-4 w-4 text-[#006AA6]" aria-hidden="true" />
+          <section className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+              <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-[var(--ink)]">
+                <Calendar className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
                 <span>Daftar Kegiatan ({events.length})</span>
               </h2>
               <Link
                 href="/admin/events"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#006AA6] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sme-blue)] hover:underline"
               >
                 <span>Kelola semua</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -353,7 +419,7 @@ export default function AdminDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full table-fixed border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#EAE6DD] text-xs font-semibold uppercase tracking-wide text-[#5C6975]">
+                  <tr className="border-b border-[var(--border-hairline)] text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                     <th scope="col" className="pb-2 pr-3 font-semibold">
                       Judul &amp; Jadwal
                     </th>
@@ -362,17 +428,17 @@ export default function AdminDashboardPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EAE6DD]">
+                <tbody className="divide-y divide-[var(--border-hairline)]">
                   {events.slice(0, 5).map((evt) => (
                     <tr key={evt.id}>
                       <td className="py-2.5 pr-3 align-top">
                         <Link
                           href={`/admin/events/${evt.id}`}
-                          className="block truncate text-sm font-semibold text-[#1A232B] hover:text-[#006AA6] hover:underline"
+                          className="block truncate text-sm font-semibold text-[var(--ink)] hover:text-[var(--sme-blue)] hover:underline"
                         >
                           {evt.title}
                         </Link>
-                        <p className="truncate text-xs text-[#5C6975]">
+                        <p className="truncate text-xs text-[var(--ink-muted)]">
                           {evt.category} · {formatShortDateWib(evt.startAt)}
                         </p>
                       </td>
@@ -388,15 +454,15 @@ export default function AdminDashboardPage() {
             </div>
           </section>
 
-          <section className="rounded border border-[#DDD9D0] bg-white p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2 border-b border-[#EAE6DD] pb-2.5">
-              <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-[#1A232B]">
-                <FileText className="h-4 w-4 text-[#507B1B]" aria-hidden="true" />
+          <section className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+              <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-[var(--ink)]">
+                <FileText className="h-4 w-4 text-[var(--sme-green)]" aria-hidden="true" />
                 <span>Daftar Publikasi ({publications.length})</span>
               </h2>
               <Link
                 href="/admin/publications"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#006AA6] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sme-blue)] hover:underline"
               >
                 <span>Kelola semua</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -405,7 +471,7 @@ export default function AdminDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full table-fixed border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#EAE6DD] text-xs font-semibold uppercase tracking-wide text-[#5C6975]">
+                  <tr className="border-b border-[var(--border-hairline)] text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                     <th scope="col" className="pb-2 pr-3 font-semibold">
                       Judul &amp; Penulis
                     </th>
@@ -414,17 +480,17 @@ export default function AdminDashboardPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EAE6DD]">
+                <tbody className="divide-y divide-[var(--border-hairline)]">
                   {publications.slice(0, 5).map((pub) => (
                     <tr key={pub.id}>
                       <td className="py-2.5 pr-3 align-top">
                         <Link
                           href={`/admin/publications/${pub.id}`}
-                          className="block truncate text-sm font-semibold text-[#1A232B] hover:text-[#006AA6] hover:underline"
+                          className="block truncate text-sm font-semibold text-[var(--ink)] hover:text-[var(--sme-blue)] hover:underline"
                         >
                           {pub.title}
                         </Link>
-                        <p className="truncate text-xs text-[#5C6975]">
+                        <p className="truncate text-xs text-[var(--ink-muted)]">
                           {pub.category} · {pub.author || "Tanpa penulis"}
                         </p>
                       </td>
@@ -444,14 +510,14 @@ export default function AdminDashboardPage() {
 
         {/* Superadmin Content Reset Utility */}
         {isSuperadminRole(session.role) && (
-          <section className="rounded border border-[#DDD9D0] bg-[#F3F1EB] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <section className="rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2.5">
               <ImageIcon
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#5C6975]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-muted)]"
                 aria-hidden="true"
               />
-              <div className="text-xs text-[#42505C]">
-                <p className="font-semibold text-[#1A232B]">
+              <div className="text-xs text-[var(--ink-secondary)]">
+                <p className="font-semibold text-[var(--ink)]">
                   Pemeliharaan Konten Contoh Lokal (Khusus Superadmin)
                 </p>
                 <p>
@@ -465,28 +531,28 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#7A2020] hover:text-[#7A2020]"
+                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-green)] hover:text-[var(--sme-green)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Atur ulang konten contoh</span>
               </button>
             ) : (
               <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <span className="text-xs font-semibold text-[#7A2020]">
+                <span className="text-xs font-semibold text-[var(--sme-green)]">
                   Kembalikan konten awal?
                 </span>
                 <button
                   type="button"
                   disabled={resetting}
                   onClick={handleResetDemo}
-                  className="inline-flex min-h-[36px] items-center rounded bg-[#7A2020] px-3 py-1 text-xs font-semibold text-white hover:bg-[#5f1818]"
+                  className="inline-flex min-h-[36px] items-center rounded bg-[var(--sme-green)] px-3 py-1 text-xs font-semibold text-white hover:bg-[var(--sme-green-accent)]"
                 >
                   {resetting ? "Memulihkan..." : "Ya, atur ulang"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="inline-flex min-h-[36px] items-center rounded border border-[#C8C3B8] bg-white px-3 py-1 text-xs font-semibold text-[#1A232B]"
+                  className="inline-flex min-h-[36px] items-center rounded border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--ink)]"
                 >
                   Batal
                 </button>

@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X, Sun, Moon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChapterBrand } from "./ChapterBrand";
+import { useTheme } from "@/lib/theme-provider";
 
 export const OFFICIAL_INSTAGRAM_URL = "https://www.instagram.com/smenet.untirtasc/";
 
@@ -31,6 +32,7 @@ export function PublicShell({ children }: PublicShellProps) {
   const mobileMenuOpen = openedPath === pathname;
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -47,18 +49,18 @@ export function PublicShell({ children }: PublicShellProps) {
   }, [mobileMenuOpen]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#1A232B]">
+    <div className="flex min-h-screen flex-col bg-[var(--paper)] text-[var(--ink)]">
       <a href="#konten-utama" className="skip-link">
         Lewati ke konten utama
       </a>
 
       {/* Restrained 3px SME brand accent bar (blue + leaf green segment) */}
       <div className="flex h-1 w-full" aria-hidden="true">
-        <div className="h-full w-4/5 bg-[#006AA6]" />
-        <div className="h-full w-1/5 bg-[#96C239]" />
+        <div className="h-full w-4/5 bg-[var(--sme-blue)]" />
+        <div className="h-full w-1/5 bg-[var(--sme-green-accent)]" />
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-[#DDD9D0] bg-[#FAF9F6]">
+      <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--paper)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <ChapterBrand href="/" />
 
@@ -73,8 +75,8 @@ export function PublicShell({ children }: PublicShellProps) {
                   aria-current={active ? "page" : undefined}
                   className={`rounded px-3 py-2 text-sm font-semibold transition-colors ${
                     active
-                      ? "bg-[#EAF4FA] text-[#005282]"
-                      : "text-[#2E3A44] hover:bg-[#F3F1EB] hover:text-[#006AA6]"
+                      ? "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)]"
+                      : "text-[var(--ink)] hover:bg-[var(--paper-muted)] hover:text-[var(--sme-blue)]"
                   }`}
                 >
                   {item.label}
@@ -83,30 +85,44 @@ export function PublicShell({ children }: PublicShellProps) {
             })}
           </nav>
 
-          {/* Mobile menu toggle button */}
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() =>
-              setOpenedPath((prev) => (prev === pathname ? null : pathname))
-            }
-            aria-expanded={mobileMenuOpen}
-            aria-controls="navigasi-seluler"
-            aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded border border-[#C8C3B8] bg-white px-3 text-sm font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6] md:hidden"
-          >
-            {mobileMenuOpen ? (
-              <>
-                <X className="h-5 w-5" aria-hidden="true" />
-                <span>Tutup</span>
-              </>
-            ) : (
-              <>
-                <Menu className="h-5 w-5" aria-hidden="true" />
-                <span>Menu</span>
-              </>
-            )}
-          </button>
+          {/* Desktop Theme Toggle + Mobile menu toggle button */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "light" ? "Aktifkan mode gelap" : "Aktifkan mode terang"}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)] md:inline-flex"
+            >
+              {theme === "light" ? (
+                <Moon className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Sun className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() =>
+                setOpenedPath((prev) => (prev === pathname ? null : pathname))
+              }
+              aria-expanded={mobileMenuOpen}
+              aria-controls="navigasi-seluler"
+              aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)] md:hidden"
+            >
+              {mobileMenuOpen ? (
+                <>
+                  <X className="h-5 w-5" aria-hidden="true" />
+                  <span>Tutup</span>
+                </>
+              ) : (
+                <>
+                  <Menu className="h-5 w-5" aria-hidden="true" />
+                  <span>Menu</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile navigation drawer */}
@@ -114,7 +130,7 @@ export function PublicShell({ children }: PublicShellProps) {
           <nav
             id="navigasi-seluler"
             aria-label="Navigasi utama seluler"
-            className="border-t border-[#DDD9D0] bg-white px-4 py-3 md:hidden"
+            className="border-t border-[var(--border-hairline)] bg-[var(--surface)] px-4 py-3 md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {PRIMARY_NAV_ITEMS.map((item, idx) => {
@@ -128,8 +144,8 @@ export function PublicShell({ children }: PublicShellProps) {
                       aria-current={active ? "page" : undefined}
                       className={`flex min-h-[44px] items-center rounded px-3 py-2.5 text-base font-semibold ${
                         active
-                          ? "bg-[#EAF4FA] text-[#005282]"
-                          : "text-[#1A232B] hover:bg-[#F3F1EB]"
+                          ? "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)]"
+                          : "text-[var(--ink)] hover:bg-[var(--paper-muted)]"
                       }`}
                     >
                       {item.label}
@@ -138,18 +154,18 @@ export function PublicShell({ children }: PublicShellProps) {
                 );
               })}
             </ul>
-            <div className="mt-3 border-t border-[#EAE6DD] pt-3 flex items-center justify-between text-sm">
+            <div className="mt-3 border-t border-[var(--border-hairline)] pt-3 flex items-center justify-between text-sm">
               <Link
                 href="/contact"
                 onClick={() => setOpenedPath(null)}
-                className="font-semibold text-[#006AA6] hover:underline py-1"
+                className="font-semibold text-[var(--sme-blue)] hover:underline py-1"
               >
                 Kontak Chapter
               </Link>
               <Link
                 href="/admin/login"
                 onClick={() => setOpenedPath(null)}
-                className="font-medium text-[#5C6975] hover:text-[#1A232B] py-1"
+                className="font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] py-1"
               >
                 Portal Pengurus
               </Link>
@@ -162,53 +178,53 @@ export function PublicShell({ children }: PublicShellProps) {
         {children}
       </main>
 
-      <footer className="mt-16 border-t border-[#DDD9D0] bg-[#F3F1EB] text-[#42505C]">
+      <footer className="mt-16 border-t border-[var(--border-hairline)] bg-[var(--paper-muted)] text-[var(--ink-secondary)]">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-5 space-y-3">
               <ChapterBrand href="/" />
-              <p className="text-base font-normal leading-[1.6] text-[#42505C]">
+              <p className="text-base font-normal leading-[1.6] text-[var(--ink-secondary)]">
                 Society for Mining, Metallurgy &amp; Exploration (SME) Sultan Ageng
                 Tirtayasa University Student Chapter. Media informasi kegiatan
                 akademik, publikasi mahasiswa, dan kolaborasi keilmuan.
               </p>
-              <p className="inline-block rounded border border-[#D6D1C7] bg-[#FAF9F6] px-2.5 py-1 text-xs text-[#5C6975]">
+              <p className="inline-block rounded border border-[var(--border-strong)] bg-[var(--paper)] px-2.5 py-1 text-xs text-[var(--ink-muted)]">
                 Kepengurusan Aktif · Periode 2026/2027
               </p>
             </div>
 
             <div className="md:col-span-3 space-y-2.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1A232B]">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                 Navigasi Chapter
               </h2>
               <ul className="space-y-1.5 text-sm">
                 <li>
-                  <Link href="/about" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/about" className="hover:text-[var(--sme-blue)] hover:underline">
                     Tentang Chapter
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about/history" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/about/history" className="hover:text-[var(--sme-blue)] hover:underline">
                     Sejarah &amp; Afiliasi SME
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about/organization" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/about/organization" className="hover:text-[var(--sme-blue)] hover:underline">
                     Struktur Organisasi
                   </Link>
                 </li>
                 <li>
-                  <Link href="/people" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/people" className="hover:text-[var(--sme-blue)] hover:underline">
                     Pengurus 2026/2027
                   </Link>
                 </li>
                 <li>
-                  <Link href="/events" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/events" className="hover:text-[var(--sme-blue)] hover:underline">
                     Kegiatan &amp; Arsip
                   </Link>
                 </li>
                 <li>
-                  <Link href="/publications" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/publications" className="hover:text-[var(--sme-blue)] hover:underline">
                     Publikasi Teknis
                   </Link>
                 </li>
@@ -216,17 +232,17 @@ export function PublicShell({ children }: PublicShellProps) {
             </div>
 
             <div className="md:col-span-4 space-y-2.5">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1A232B]">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
                 Kontak &amp; Pengelolaan
               </h2>
               <ul className="space-y-1.5 text-sm">
                 <li>
-                  <Link href="/partnerships" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/partnerships" className="hover:text-[var(--sme-blue)] hover:underline">
                     Kemitraan &amp; Kolaborasi
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-[#006AA6] hover:underline">
+                  <Link href="/contact" className="hover:text-[var(--sme-blue)] hover:underline">
                     Kontak Chapter
                   </Link>
                 </li>
@@ -235,7 +251,7 @@ export function PublicShell({ children }: PublicShellProps) {
                     href={OFFICIAL_INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#006AA6] hover:underline"
+                    className="inline-flex items-center gap-1 font-medium text-[var(--sme-blue)] hover:underline"
                   >
                     <span>Instagram @smenet.untirtasc</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,7 +260,7 @@ export function PublicShell({ children }: PublicShellProps) {
                 <li className="pt-2">
                   <Link
                     href="/admin/login"
-                    className="inline-flex items-center rounded border border-[#C8C3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1A232B] hover:border-[#006AA6] hover:text-[#006AA6]"
+                    className="inline-flex items-center rounded border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
                   >
                     Masuk Portal Pengurus SMENET
                   </Link>
@@ -253,7 +269,7 @@ export function PublicShell({ children }: PublicShellProps) {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[#DDD9D0] pt-5 flex flex-col gap-2 text-xs text-[#5C6975] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 border-t border-[var(--border-hairline)] pt-5 flex flex-col gap-2 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
             <p>
               SMENET UNTIRTA Student Chapter · Fakultas Teknik, Universitas Sultan
               Ageng Tirtayasa

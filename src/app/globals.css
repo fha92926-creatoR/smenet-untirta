@@ -19,6 +19,25 @@
   --sme-green-border: #c6dda7;
 }
 
+.dark {
+  --paper: #1a1e22;
+  --paper-muted: #131619;
+  --surface: #22282e;
+  --ink: #f3f1eb;
+  --ink-secondary: #b8c0cc;
+  --ink-muted: #8b97a5;
+  --border-hairline: #2d343c;
+  --border-strong: #3d4752;
+  --sme-blue: #4da3db;
+  --sme-blue-dark: #2d8cc7;
+  --sme-blue-soft: #1a3a5c;
+  --sme-blue-border: #2d5a7a;
+  --sme-green: #a8d95d;
+  --sme-green-accent: #b8e66a;
+  --sme-green-soft: #2d3d1a;
+  --sme-green-border: #4a6b1f;
+}
+
 @theme inline {
   --color-background: var(--paper);
   --color-foreground: var(--ink);
