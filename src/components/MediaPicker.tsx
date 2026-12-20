@@ -129,7 +129,7 @@ export function MediaPicker({
               setUploadError(null);
               setUploadSuccess(null);
             }}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--sme-blue)] bg-[var(--sme-blue-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--sme-blue-dark)] hover:bg-[#dceef8]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded border border-[var(--sme-blue)] bg-[var(--sme-blue-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--sme-blue-dark)] hover:bg-[var(--sme-blue-soft)]"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{uploadOpen ? "Tutup unggah" : "Unggah baru"}</span>
@@ -138,7 +138,7 @@ export function MediaPicker({
             <button
               type="button"
               onClick={() => onSelect(null)}
-              className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#E0B4B4] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#7A2020] hover:bg-[#FDF2F2]"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--danger-border)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Lepas</span>
@@ -150,7 +150,7 @@ export function MediaPicker({
       {uploadSuccess && (
         <p
           role="status"
-          className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-3 py-2 text-xs font-medium text-[#2F5B12]"
+          className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-3 py-2 text-xs font-medium text-[var(--sme-green-text)]"
         >
           {uploadSuccess}
         </p>
@@ -174,7 +174,7 @@ export function MediaPicker({
               Teks alternatif: {selectedAsset.alt}
             </p>
             <p className="text-xs text-[var(--ink-muted)]">
-              {formatFileSize(selectedAsset.sizeBytes)} ·{" "}
+              {formatFileSize(selectedAsset.sizeBytes)} Â·{" "}
               {selectedAsset.isIllustration ? "Foto ilustrasi demo" : "Unggahan lokal"}
             </p>
           </div>
@@ -226,7 +226,7 @@ export function MediaPicker({
                 value={altText}
                 onChange={(e) => setAltText(e.target.value)}
                 placeholder="Contoh: Poster kuliah tamu metalurgi ekstraktif"
-                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
               />
             </div>
 
@@ -243,7 +243,7 @@ export function MediaPicker({
                 value={captionText}
                 onChange={(e) => setCaptionText(e.target.value)}
                 placeholder="Contoh: Dokumentasi panitia kegiatan"
-                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3 py-2 text-sm text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export function MediaPicker({
           {uploadError && (
             <p
               role="alert"
-              className="rounded border border-[#E0B4B4] bg-[#FDF2F2] px-3 py-2 text-xs font-medium text-[#7A2020]"
+              className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-2 text-xs font-medium text-[var(--danger-text)]"
             >
               {uploadError}
             </p>

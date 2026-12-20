@@ -80,7 +80,7 @@ export default function AboutHistoryPage() {
             </Link>
             <Link
               href="/people"
-              className="inline-flex min-h-[44px] items-center rounded border border-[var(--border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
+              className="inline-flex min-h-[44px] items-center rounded border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
             >
               Lihat pengurus Periode 2026/2027
             </Link>

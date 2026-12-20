@@ -271,7 +271,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
       {error && (
         <div
           role="alert"
-          className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+          className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
         >
           {error}
         </div>
@@ -282,8 +282,8 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
           role={feedback.kind === "error" ? "alert" : "status"}
           className={`rounded border p-4 flex items-start gap-2.5 text-sm ${
             feedback.kind === "success"
-              ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[#2F5B12]"
-              : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
+              ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[var(--sme-green-text)]"
+              : "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)]"
           }`}
         >
           {feedback.kind === "success" ? (
@@ -293,7 +293,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             />
           ) : (
             <ShieldAlert
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#9A1B1B]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--danger-solid)]"
               aria-hidden="true"
             />
           )}
@@ -338,7 +338,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
 
       {/* Node Editor Form */}
       <section className="rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE6DD] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
           <div className="flex items-center gap-2">
             <GitBranch className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
             <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
@@ -370,7 +370,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
                 htmlFor="org-title"
                 className="block text-sm font-semibold text-[var(--ink)]"
               >
-                Nama jabatan atau unit <span className="text-[#7A2020]">*</span>
+                Nama jabatan atau unit <span className="text-[var(--danger-text)]">*</span>
               </label>
               <input
                 id="org-title"
@@ -380,12 +380,12 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
                 placeholder="Contoh: Divisi Riset & Kompetisi"
                 className={`w-full rounded border px-3.5 py-2 text-sm text-[var(--ink)] ${
                   errors.title
-                    ? "border-[#B42318] bg-[#FDF2F2]"
+                    ? "border-[var(--danger-solid)] bg-[var(--danger-bg)]"
                     : "border-[var(--border-strong)] bg-white"
                 }`}
               />
               {errors.title && (
-                <p role="alert" className="text-xs text-[#9A1B1B]">
+                <p role="alert" className="text-xs text-[var(--danger-solid)]">
                   {errors.title.message}
                 </p>
               )}
@@ -499,19 +499,19 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
             )}
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE6DD] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-4">
             <div className="flex flex-wrap items-center gap-2">
               {mode === "edit" && selectedNode && (
                 confirmDelete ? (
-                  <div className="inline-flex items-center gap-2 rounded border border-[#E0B4B4] bg-[#FDF2F2] px-3 py-1.5 text-xs">
-                    <span className="font-semibold text-[#7A2020]">
+                  <div className="inline-flex items-center gap-2 rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3 py-1.5 text-xs">
+                    <span className="font-semibold text-[var(--danger-text)]">
                       Hapus kotak ini?
                     </span>
                     <button
                       type="button"
                       disabled={saving}
                       onClick={() => void handleDelete()}
-                      className="font-bold text-[#7A2020] hover:underline"
+                      className="font-bold text-[var(--danger-text)] hover:underline"
                     >
                       Ya, hapus
                     </button>
@@ -527,7 +527,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(true)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[#E0B4B4] bg-white px-3.5 py-2 text-xs font-semibold text-[#7A2020] hover:bg-[#FDF2F2]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded border border-[var(--danger-border)] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Hapus kotak</span>
@@ -566,7 +566,7 @@ function OrgChartEditorContent({ session }: { session: AuthSession }) {
               type="button"
               disabled={saving}
               onClick={() => void handleReset()}
-              className="rounded bg-[#7A2020] px-3 py-1.5 text-xs font-semibold text-white"
+              className="rounded bg-[var(--danger-solid)] px-3 py-1.5 text-xs font-semibold text-white"
             >
               Ya, pulihkan
             </button>

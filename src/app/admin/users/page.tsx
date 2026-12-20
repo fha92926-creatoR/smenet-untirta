@@ -38,8 +38,8 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
 
   if (!isSuper) {
     return (
-      <section className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-6 space-y-3 max-w-xl">
-        <div className="flex items-center gap-2 text-[#7A2020]">
+      <section className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-6 space-y-3 max-w-xl">
+        <div className="flex items-center gap-2 text-[var(--danger-text)]">
           <ShieldAlert className="h-5 w-5" aria-hidden="true" />
           <h2 className="font-heading text-lg font-bold">
             Akses Dibatasi Khusus Superadmin
@@ -121,10 +121,10 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
           </div>
         </div>
         <div className="flex flex-wrap gap-2 shrink-0 text-xs font-semibold">
-          <span className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-2.5 py-1 text-[#2F5B12]">
+          <span className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-2.5 py-1 text-[var(--sme-green-text)]">
             Aktif: {activeCount}
           </span>
-          <span className="rounded border border-[#E0B4B4] bg-[#FDF2F2] px-2.5 py-1 text-[#7A2020]">
+          <span className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2.5 py-1 text-[var(--danger-text)]">
             Hangus / Diblokir: {bannedCount}
           </span>
         </div>
@@ -133,7 +133,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
       {error && (
         <div
           role="alert"
-          className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+          className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
         >
           {error}
         </div>
@@ -244,7 +244,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                       </p>
                       <p className="text-xs text-[var(--ink-muted)]">{acc.displayName}</p>
                       {acc.bannedReason && (
-                        <p className="mt-0.5 text-[11px] text-[#9A1B1B]">
+                        <p className="mt-0.5 text-[11px] text-[var(--danger-solid)]">
                           Alasan: {acc.bannedReason}
                         </p>
                       )}
@@ -259,7 +259,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                       <span
                         className={
                           acc.credentialChangesCount >= acc.maxCredentialChanges
-                            ? "font-bold text-[#9A1B1B]"
+                            ? "font-bold text-[var(--danger-solid)]"
                             : "text-[var(--ink)]"
                         }
                       >
@@ -279,16 +279,16 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                           Superadmin (Anda)
                         </span>
                       ) : acc.status === "banned" ? (
-                        <span className="text-xs font-medium text-[#9A1B1B]">
+                        <span className="text-xs font-medium text-[var(--danger-solid)]">
                           Nonaktif permanen
                         </span>
                       ) : confirmBlockId === acc.id ? (
-                        <div className="inline-flex items-center gap-2 rounded border border-[#E0B4B4] bg-[#FDF2F2] px-2.5 py-1">
+                        <div className="inline-flex items-center gap-2 rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2.5 py-1">
                           <button
                             type="button"
                             disabled={blocking}
                             onClick={() => void handleManualBlock(acc)}
-                            className="text-xs font-bold text-[#7A2020] hover:underline"
+                            className="text-xs font-bold text-[var(--danger-text)] hover:underline"
                           >
                             Ya, blokir
                           </button>
@@ -304,7 +304,7 @@ function UsersManagementContent({ session }: { session: AuthSession }) {
                         <button
                           type="button"
                           onClick={() => setConfirmBlockId(acc.id)}
-                          className="inline-flex items-center gap-1 rounded border border-[#E0B4B4] bg-white px-2.5 py-1 text-xs font-semibold text-[#7A2020] hover:bg-[#FDF2F2]"
+                          className="inline-flex items-center gap-1 rounded border border-[var(--danger-border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
                         >
                           <Ban className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Blokir</span>

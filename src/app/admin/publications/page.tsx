@@ -79,7 +79,7 @@ export default function AdminPublicationsPage() {
         {error && (
           <div
             role="alert"
-            className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+            className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
           >
             {error}
           </div>
@@ -196,7 +196,7 @@ export default function AdminPublicationsPage() {
                     </span>
                     {pub.isDemoFixture && (
                       <span className="text-xs text-[var(--ink-muted)]">
-                        · Fixture demo
+                        Â· Fixture demo
                       </span>
                     )}
                   </div>
@@ -209,7 +209,7 @@ export default function AdminPublicationsPage() {
                     </Link>
                   </h2>
                   <p className="text-xs text-[var(--ink-secondary)]">
-                    Penulis: {pub.author || "Belum diisi"} ·{" "}
+                    Penulis: {pub.author || "Belum diisi"} Â·{" "}
                     {pub.publishedAt
                       ? `Terbit ${formatDateWib(pub.publishedAt)}`
                       : "Belum diterbitkan"}
@@ -252,11 +252,11 @@ export default function AdminPublicationsPage() {
 
                   {canPublishOrDelete(session.role) &&
                     (confirmDeleteId === pub.id ? (
-                      <div className="inline-flex items-center gap-1.5 rounded border border-[#E0B4B4] bg-[#FDF2F2] px-2 py-1">
+                      <div className="inline-flex items-center gap-1.5 rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2 py-1">
                         <button
                           type="button"
                           onClick={() => void handleDelete(pub)}
-                          className="text-xs font-bold text-[#7A2020] hover:underline px-1"
+                          className="text-xs font-bold text-[var(--danger-text)] hover:underline px-1"
                         >
                           Ya, hapus
                         </button>
@@ -273,7 +273,7 @@ export default function AdminPublicationsPage() {
                         type="button"
                         onClick={() => setConfirmDeleteId(pub.id)}
                         aria-label={`Hapus publikasi ${pub.title}`}
-                        className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[#E0B4B4] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#7A2020] hover:bg-[#FDF2F2]"
+                        className="inline-flex min-h-[36px] items-center gap-1 rounded border border-[var(--danger-border)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Hapus</span>

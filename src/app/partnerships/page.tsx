@@ -82,7 +82,7 @@ export default function PartnershipsPage() {
           aria-labelledby="kanal-kemitraan"
           className="grid gap-6 md:grid-cols-12"
         >
-          <div className="md:col-span-7 rounded border border-[var(--border-hairline)] bg-white p-6 space-y-4">
+          <div className="md:col-span-7 rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-6 space-y-4">
             <h2
               id="kanal-kemitraan"
               className="section-title text-[var(--ink)]"
@@ -114,7 +114,7 @@ export default function PartnershipsPage() {
             </div>
           </div>
 
-          <aside className="md:col-span-5 rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-6 space-y-3">
+          <aside className="md:col-span-5 rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-6 space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
               <Info className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
               <span>Kebijakan Publikasi Mitra</span>

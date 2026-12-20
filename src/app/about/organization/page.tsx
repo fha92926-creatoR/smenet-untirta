@@ -54,7 +54,7 @@ export default function OrganizationPage() {
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
-                  Tentang · Struktur Kepengurusan
+                  Tentang Â· Struktur Kepengurusan
                 </p>
                 <StatusBadge label={ACTIVE_PERIOD_LABEL} tone="open" />
               </div>
@@ -84,7 +84,7 @@ export default function OrganizationPage() {
         {error && (
           <div
             role="alert"
-            className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+            className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
           >
             {error}
           </div>
@@ -130,7 +130,7 @@ export default function OrganizationPage() {
                   <div className="grid gap-3 md:grid-cols-12 md:items-start">
                     <div className="md:col-span-4 space-y-0.5">
                       <span className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
-                        0{index + 1} · {dept.shortCode}
+                        0{index + 1} Â· {dept.shortCode}
                       </span>
                       <h3 className="text-lg font-semibold text-[var(--ink)]">
                         {dept.name}
@@ -159,7 +159,7 @@ export default function OrganizationPage() {
           </section>
         )}
 
-        <div className="rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <h2 className="text-lg font-semibold text-[var(--ink)]">
               Kepengurusan Aktif {ACTIVE_PERIOD_LABEL}

@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light mode (default) */
 :root {
+  color-scheme: light;
   --paper: #faf9f6;
   --paper-muted: #f3f1eb;
   --surface: #ffffff;
@@ -13,29 +17,47 @@
   --sme-blue-dark: #005282;
   --sme-blue-soft: #eaf4fa;
   --sme-blue-border: #bcdcee;
+  --sme-blue-text: #005282;
   --sme-green: #507b1b;
   --sme-green-accent: #96c239;
   --sme-green-soft: #eef6e4;
   --sme-green-border: #c6dda7;
+  --sme-green-text: #2f5b12;
+  --sme-green-dark: #3f6215;
+  --danger-bg: #fdf2f2;
+  --danger-border: #e0b4b4;
+  --danger-text: #7a2020;
+  --danger-solid: #9a1b1b;
+  --danger-solid-hover: #7a1515;
 }
 
+/* Dark mode: dark background, dark blue cards/boxes, crisp readable text */
 .dark {
-  --paper: #1a1e22;
-  --paper-muted: #131619;
-  --surface: #22282e;
-  --ink: #f3f1eb;
-  --ink-secondary: #b8c0cc;
-  --ink-muted: #8b97a5;
-  --border-hairline: #2d343c;
-  --border-strong: #3d4752;
-  --sme-blue: #4da3db;
-  --sme-blue-dark: #2d8cc7;
-  --sme-blue-soft: #1a3a5c;
-  --sme-blue-border: #2d5a7a;
-  --sme-green: #a8d95d;
-  --sme-green-accent: #b8e66a;
-  --sme-green-soft: #2d3d1a;
-  --sme-green-border: #4a6b1f;
+  color-scheme: dark;
+  --paper: #0d1117;
+  --paper-muted: #161b22;
+  --surface: #003366;
+  --ink: #f0f6fc;
+  --ink-secondary: #d4e2f0;
+  --ink-muted: #b0c4d8;
+  --border-hairline: #1e4d7a;
+  --border-strong: #3a6fa3;
+  --sme-blue: #79c0ff;
+  --sme-blue-dark: #1f6feb;
+  --sme-blue-soft: #102a45;
+  --sme-blue-border: #3b82f6;
+  --sme-blue-text: #a5d6ff;
+  --sme-green: #56d364;
+  --sme-green-accent: #7ee787;
+  --sme-green-soft: #123320;
+  --sme-green-border: #2ea043;
+  --sme-green-text: #7ee787;
+  --sme-green-dark: #2ea043;
+  --danger-bg: #3b1219;
+  --danger-border: #f85149;
+  --danger-text: #ffdcd7;
+  --danger-solid: #b42318;
+  --danger-solid-hover: #912018;
 }
 
 @theme inline {
@@ -139,4 +161,79 @@ textarea:focus-visible,
 
 .skip-link:focus {
   left: 0.75rem;
+}
+
+/* =====================================================================
+   DARK MODE SAFETY LAYER
+   - Never use wildcard `* { color: ... !important }` because it breaks
+     nested alerts, badges, buttons, and icons.
+   - Map light-only utility classes cleanly to dark mode tokens.
+   ===================================================================== */
+
+/* Convert remaining bg-white cards/buttons/inputs to dark blue surface */
+.dark .bg-white {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* Ensure form controls are always crisp and readable in dark mode */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  color: var(--ink);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.dark select option {
+  background-color: #0d1117;
+  color: #f0f6fc;
+}
+
+/* Ensure hover states for light-gray/cream buttons remain readable */
+.dark .hover\:bg-\[\#dfe4e8\]:hover,
+.dark .hover\:bg-\[\#dceef8\]:hover {
+  background-color: var(--sme-blue-soft);
+  color: var(--ink);
+}
+
+/* High-contrast text on soft blue/green badges & banners */
+.dark .bg-\[var\(--sme-blue-soft\)\] {
+  color: var(--sme-blue-text);
+}
+
+.dark .bg-\[var\(--sme-green-soft\)\] {
+  color: var(--sme-green-text);
+}
+
+/* Ensure buttons with bright blue or green backgrounds stay crisp and readable */
+.dark .bg-\[var\(--sme-blue\)\].text-white,
+.dark a.bg-\[var\(--sme-blue\)\].text-white,
+.dark button.bg-\[var\(--sme-blue\)\].text-white {
+  background-color: #1f6feb;
+  color: #ffffff;
+}
+
+.dark .bg-\[var\(--sme-blue\)\].text-white:hover,
+.dark a.bg-\[var\(--sme-blue\)\].text-white:hover,
+.dark button.bg-\[var\(--sme-blue\)\].text-white:hover {
+  background-color: #388bfd;
+  color: #ffffff;
+}
+
+.dark .bg-\[var\(--sme-green\)\].text-white,
+.dark a.bg-\[var\(--sme-green\)\].text-white,
+.dark button.bg-\[var\(--sme-green\)\].text-white {
+  background-color: #238636;
+  color: #ffffff;
+}
+
+.dark .bg-\[var\(--sme-green\)\].text-white:hover,
+.dark a.bg-\[var\(--sme-green\)\].text-white:hover,
+.dark button.bg-\[var\(--sme-green\)\].text-white:hover {
+  background-color: #2ea043;
+  color: #ffffff;
 }

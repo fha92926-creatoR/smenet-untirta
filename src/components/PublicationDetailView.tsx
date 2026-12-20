@@ -80,7 +80,7 @@ export function PublicationDetailView({
               {publication.author || "Belum diisi"}
             </strong>
           </span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true">Â·</span>
           <time dateTime={publication.publishedAt ?? undefined}>
             {publication.publishedAt
               ? `Terbit ${formatDateWib(publication.publishedAt)}`
@@ -95,7 +95,7 @@ export function PublicationDetailView({
         </div>
       )}
 
-      <div className="mt-8 space-y-5 text-base font-normal leading-[1.65] text-[#25303A] sm:text-[1.0625rem]">
+      <div className="mt-8 space-y-5 text-base font-normal leading-[1.65] text-[var(--ink)] sm:text-[1.0625rem]">
         {paragraphs.length > 0 ? (
           paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)
         ) : (

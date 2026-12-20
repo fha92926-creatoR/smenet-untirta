@@ -36,7 +36,7 @@ export default function EventDetailPage() {
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
           <div
             role="alert"
-            className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+            className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
           >
             {error}
           </div>

@@ -22,7 +22,7 @@ export default function ContactPage() {
 
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
         <div className="grid gap-6 md:grid-cols-2">
-          <section className="rounded border border-[var(--border-hairline)] bg-white p-6 space-y-3">
+          <section className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-6 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
               Kanal Resmi Terverifikasi
             </p>
@@ -50,7 +50,7 @@ export default function ContactPage() {
             </p>
           </section>
 
-          <section className="rounded border border-[var(--border-hairline)] bg-white p-6 space-y-3">
+          <section className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-6 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-green)]">
               Lingkungan Kampus
             </p>

@@ -71,7 +71,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <aside className="md:col-span-5 rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-6 space-y-4">
+          <aside className="md:col-span-5 rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-6 space-y-4">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
               Tiga Bidang Utama
             </h2>

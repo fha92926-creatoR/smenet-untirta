@@ -1,4 +1,4 @@
-# SMENET Digital Platform (Prototipe Interaktif P0)
+# SMENET Digital Platform (Interaktif P0)
 
 Prototipe lokal aplikasi web **SMENET UNTIRTA Student Chapter** (Society for Mining, Metallurgy & Exploration, Universitas Sultan Ageng Tirtayasa) untuk demo pengurus pada desktop maupun ponsel.
 

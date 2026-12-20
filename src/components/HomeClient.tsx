@@ -104,7 +104,7 @@ export function HomeClient() {
         {error && (
           <div
             role="alert"
-            className="mb-6 rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+            className="mb-6 rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] p-4 text-sm text-[var(--sme-green)]"
           >
             {error}
           </div>
@@ -113,13 +113,13 @@ export function HomeClient() {
         {loading ? (
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="h-64 rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] lg:col-span-7" />
-            <div className="h-64 rounded border border-[var(--border-hairline)] bg-white lg:col-span-5" />
+            <div className="h-64 rounded border border-[var(--border-hairline)] bg-[var(--surface)] lg:col-span-5" />
           </div>
         ) : (
           <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
             {/* Agenda Panel: order-1 on mobile (appears BEFORE large photo), order-2 on desktop (right side) */}
             <div className="order-1 lg:order-2 lg:col-span-5">
-              <div className="rounded border border-[var(--border-hairline)] border-t-4 border-t-[var(--sme-blue)] bg-white p-5 sm:p-6">
+              <div className="rounded border border-[var(--border-hairline)] border-t-4 border-t-[var(--sme-blue)] bg-[var(--surface)] p-5 sm:p-6">
                 {selection?.kind === "upcoming" && featuredEvent ? (
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -149,7 +149,7 @@ export function HomeClient() {
                       </h2>
                     </div>
 
-                    <dl className="space-y-2.5 border-y border-[#EAE6DD] py-3.5 text-sm text-[var(--ink)]">
+                    <dl className="space-y-2.5 border-y border-[var(--border-hairline)] py-3.5 text-sm text-[var(--ink)]">
                       <div className="flex items-start gap-2.5">
                         <Calendar
                           className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sme-blue)]"
@@ -223,7 +223,7 @@ export function HomeClient() {
                       dapat membaca ringkasan kegiatan terakhir di bawah ini.
                     </p>
 
-                    <div className="space-y-1.5 border-y border-[#EAE6DD] py-3.5">
+                    <div className="space-y-1.5 border-y border-[var(--border-hairline)] py-3.5">
                       <p className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
                         {featuredEvent.category} · {formatDateWib(featuredEvent.startAt)}
                       </p>
@@ -423,7 +423,7 @@ export function HomeClient() {
               </Link>
               <Link
                 href="/people"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)] transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)] transition-colors"
               >
                 <Users className="h-4 w-4" aria-hidden="true" />
                 <span>Pengurus Periode 2026/2027</span>
@@ -445,7 +445,7 @@ export function HomeClient() {
             <div className="flex flex-col gap-2 pt-1">
               <Link
                 href="/partnerships"
-                className="inline-flex min-h-[44px] items-center justify-between rounded bg-white border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
+                className="inline-flex min-h-[44px] items-center justify-between rounded bg-[var(--surface)] border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
               >
                 <span>Pelajari bentuk kolaborasi</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

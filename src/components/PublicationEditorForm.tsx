@@ -241,7 +241,7 @@ export function PublicationEditorForm({
           <button
             type="button"
             onClick={() => setShowPreview((prev) => !prev)}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded border border-[var(--border-strong)] bg-white dark:bg-[var(--surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] dark:text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
           >
             {showPreview ? (
               <>
@@ -259,7 +259,7 @@ export function PublicationEditorForm({
           {currentPub?.status === "published" && (
             <Link
               href={`/publications/${currentPub.slug}`}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[var(--sme-green)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#3f6215]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded bg-[var(--sme-green)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--sme-green-dark)]"
             >
               <span>Lihat halaman publik</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -274,10 +274,10 @@ export function PublicationEditorForm({
           role={feedback.kind === "error" ? "alert" : "status"}
           className={`rounded border p-4 text-sm ${
             feedback.kind === "published"
-              ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[#2F5B12]"
+              ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[var(--sme-green-text)]"
               : feedback.kind === "draft"
-                ? "border-[var(--border-hairline)] bg-[var(--paper-muted)] text-[#2B3742]"
-                : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
+                ? "border-[var(--border-hairline)] bg-[var(--paper-muted)] text-[var(--ink)]"
+                : "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)]"
           }`}
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -289,7 +289,7 @@ export function PublicationEditorForm({
                 />
               ) : feedback.kind === "draft" ? (
                 <FileEdit
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#43505C]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ink-secondary)]"
                   aria-hidden="true"
                 />
               ) : null}
@@ -319,7 +319,7 @@ export function PublicationEditorForm({
               <button
                 type="button"
                 onClick={() => setShowPreview(true)}
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded border border-[#9AA6B2] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
+                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded border border-[var(--border-strong)] bg-white px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--sme-blue)] hover:text-[var(--sme-blue)]"
               >
                 <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Pratinjau draf</span>
@@ -348,10 +348,10 @@ export function PublicationEditorForm({
           e.preventDefault();
           void runAction("publish");
         }}
-        className="space-y-6 rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6"
+        className="space-y-6 rounded border border-[var(--border-hairline)] bg-white dark:bg-[var(--surface)] p-5 sm:p-6"
       >
         {/* Slug Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#EAE6DD] bg-[var(--paper)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-[var(--border-hairline)] bg-[var(--paper)] dark:bg-[var(--surface)] px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
           <div className="flex items-center gap-2 min-w-0">
             <Lock className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
             <span className="truncate">
@@ -374,7 +374,7 @@ export function PublicationEditorForm({
             htmlFor="pub-title"
             className="block text-sm font-semibold text-[var(--ink)]"
           >
-            Judul publikasi <span className="text-[#7A2020]">*</span>
+            Judul publikasi <span className="text-[var(--danger-text)]">*</span>
           </label>
           <input
             id="pub-title"
@@ -383,17 +383,17 @@ export function PublicationEditorForm({
             aria-invalid={Boolean(errors.title)}
             aria-describedby={errors.title ? "pub-title-err" : undefined}
             placeholder="Contoh: Ringkasan Proses Pelindian Nikel Laterit pada Skala Laboratorium"
-            className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
+            className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)] ${
               errors.title
-                ? "border-[#B42318] bg-[#FDF2F2]"
-                : "border-[var(--border-strong)] bg-white"
+                ? "border-[var(--danger-solid)] bg-[var(--danger-bg)] dark:bg-[var(--danger-bg)]"
+                : "border-[var(--border-strong)] bg-white dark:bg-[var(--surface)]"
             }`}
           />
           {errors.title && (
             <p
               id="pub-title-err"
               role="alert"
-              className="text-xs font-medium text-[#9A1B1B]"
+              className="text-xs font-medium text-[var(--danger-solid)]"
             >
               {errors.title.message}
             </p>
@@ -412,7 +412,7 @@ export function PublicationEditorForm({
             <select
               id="pub-category"
               {...register("category")}
-              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
             >
               {PUBLICATION_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -439,17 +439,17 @@ export function PublicationEditorForm({
               aria-invalid={Boolean(errors.author)}
               aria-describedby={errors.author ? "pub-author-err" : undefined}
               placeholder="Contoh: Tim Redaksi Keilmuan SMENET"
-              className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] ${
+              className={`w-full rounded border px-3.5 py-2.5 text-sm text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)] ${
                 errors.author
-                  ? "border-[#B42318] bg-[#FDF2F2]"
-                  : "border-[var(--border-strong)] bg-white"
+                  ? "border-[var(--danger-solid)] bg-[var(--danger-bg)] dark:bg-[var(--danger-bg)]"
+                  : "border-[var(--border-strong)] bg-white dark:bg-[var(--surface)]"
               }`}
             />
             {errors.author && (
               <p
                 id="pub-author-err"
                 role="alert"
-                className="text-xs font-medium text-[#9A1B1B]"
+                className="text-xs font-medium text-[var(--danger-solid)]"
               >
                 {errors.author.message}
               </p>
@@ -470,7 +470,7 @@ export function PublicationEditorForm({
             type="text"
             {...register("excerpt")}
             placeholder="Jika dikosongkan, ringkasan akan diambil otomatis dari paragraf pembuka."
-            className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
+            className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
           />
         </div>
 
@@ -492,17 +492,17 @@ export function PublicationEditorForm({
             aria-invalid={Boolean(errors.content)}
             aria-describedby={errors.content ? "pub-content-err" : undefined}
             placeholder="Tulis isi catatan praktikum, liputan kegiatan, atau kajian teknis di sini..."
-            className={`w-full rounded border px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink)] ${
+            className={`w-full rounded border px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)] ${
               errors.content
-                ? "border-[#B42318] bg-[#FDF2F2]"
-                : "border-[var(--border-strong)] bg-white"
+                ? "border-[var(--danger-solid)] bg-[var(--danger-bg)] dark:bg-[var(--danger-bg)]"
+                : "border-[var(--border-strong)] bg-white dark:bg-[var(--surface)]"
             }`}
           />
           {errors.content && (
             <p
               id="pub-content-err"
               role="alert"
-              className="text-xs font-medium text-[#9A1B1B]"
+              className="text-xs font-medium text-[var(--danger-solid)]"
             >
               {errors.content.message}
             </p>
@@ -536,7 +536,7 @@ export function PublicationEditorForm({
             rows={3}
             {...register("referencesText")}
             placeholder="Contoh: Wills, B. A., & Finch, J. A. (2016). Mineral Processing Technology."
-            className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)]"
+            className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
           />
         </div>
 
@@ -562,7 +562,7 @@ export function PublicationEditorForm({
               type="button"
               disabled={submittingAction !== null}
               onClick={() => void runAction("draft")}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-[var(--ink-muted)] bg-[var(--paper-muted)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[#dfe4e8] disabled:opacity-60"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded border border-[var(--ink-muted)] bg-[var(--paper-muted)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--paper-muted)] disabled:opacity-60"
             >
               <Save className="h-4 w-4" aria-hidden="true" />
               <span>
@@ -594,3 +594,4 @@ export function PublicationEditorForm({
     </div>
   );
 }
+

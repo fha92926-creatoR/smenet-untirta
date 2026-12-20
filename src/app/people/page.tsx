@@ -72,7 +72,7 @@ export default function PeoplePage() {
         {error && (
           <div
             role="alert"
-            className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+            className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] p-4 text-sm text-[var(--sme-green)]"
           >
             {error}
           </div>

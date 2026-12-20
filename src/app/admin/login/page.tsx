@@ -70,14 +70,14 @@ function LoginFormContent() {
   };
 
   return (
-    <section className="rounded border border-[var(--border-hairline)] border-t-4 border-t-[var(--sme-blue)] bg-white p-6 sm:p-8 space-y-6">
+    <section className="rounded border border-[var(--border-hairline)] border-t-4 border-t-[var(--sme-blue)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
       <div className="flex items-start justify-between gap-3">
         <ChapterBrand href="/" />
       </div>
 
-      <div className="space-y-2 border-t border-[#EAE6DD] pt-5">
+      <div className="space-y-2 border-t border-[var(--border-hairline)] pt-5">
         <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
-          Portal Pengurus Tertutup · 40 Akun Resmi
+          Portal Pengurus Tertutup Â· 40 Akun Resmi
         </p>
         <h1 className="font-editorial text-3xl font-normal leading-[1.1] text-[var(--ink)] sm:text-[2.25rem]">
           Masuk ke Portal SMENET UNTIRTA
@@ -92,7 +92,7 @@ function LoginFormContent() {
       {bannedParam && !errorMessage && (
         <div
           role="alert"
-          className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 flex items-start gap-2.5 text-sm text-[#7A2020]"
+          className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 flex items-start gap-2.5 text-sm text-[var(--danger-text)]"
         >
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <div className="space-y-1">
@@ -113,7 +113,7 @@ function LoginFormContent() {
               <code className="font-mono">@{existingSession.username}</code>
             </p>
             <p className="text-xs text-[var(--ink)]">
-              {existingSession.displayName} ·{" "}
+              {existingSession.displayName} Â·{" "}
               {getRoleDisplayLabel(existingSession.role)}
             </p>
           </div>
@@ -128,7 +128,7 @@ function LoginFormContent() {
             <button
               type="button"
               onClick={() => void handleSwitchAccount()}
-              className="inline-flex min-h-[42px] items-center justify-center rounded border border-[var(--border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[#7A2020] hover:text-[#7A2020]"
+              className="inline-flex min-h-[42px] items-center justify-center rounded border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--danger-solid)] hover:text-[var(--danger-text)]"
             >
               Ganti akun
             </button>
@@ -153,7 +153,7 @@ function LoginFormContent() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Contoh: chairman.it, admin.01, atau staff.01"
-              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
+              className="w-full rounded border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
             />
           </div>
 
@@ -172,8 +172,8 @@ function LoginFormContent() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Masukkan password dari dokumen kredensial"
-                className="w-full rounded border border-[var(--border-strong)] bg-white py-2.5 pl-3.5 pr-11 text-sm font-mono text-[var(--ink)]"
+                placeholder="Masukkan password akun resmi"
+                className="w-full rounded border border-[var(--border-strong)] bg-[var(--surface)] py-2.5 pl-3.5 pr-11 text-sm font-mono text-[var(--ink)]"
               />
               <button
                 type="button"
@@ -197,12 +197,12 @@ function LoginFormContent() {
               role="alert"
               className={`rounded border p-3.5 text-sm ${
                 isBannedError
-                  ? "border-[#B42318] bg-[#FDF2F2] text-[#7A2020]"
-                  : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
+                  ? "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)]"
+                  : "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)]"
               }`}
             >
               <p className="font-semibold">
-                {isBannedError ? "Akses Ditolak · Akun Hangus" : "Gagal Masuk"}
+                {isBannedError ? "Akses Ditolak Â· Akun Hangus" : "Gagal Masuk"}
               </p>
               <p className="mt-0.5 text-xs leading-relaxed">{errorMessage}</p>
             </div>
@@ -219,7 +219,7 @@ function LoginFormContent() {
         </form>
       )}
 
-      <div className="flex items-start gap-2.5 border-t border-[#EAE6DD] pt-4 text-xs text-[var(--ink-muted)]">
+      <div className="flex items-start gap-2.5 border-t border-[var(--border-hairline)] pt-4 text-xs text-[var(--ink-muted)]">
         <ShieldAlert
           className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-muted)]"
           aria-hidden="true"
@@ -239,7 +239,7 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen flex-col bg-[var(--paper)] text-[var(--ink)]">
       <div className="flex h-1 w-full" aria-hidden="true">
         <div className="h-full w-4/5 bg-[var(--sme-blue)]" />
-        <div className="h-full w-1/5 bg-[#96C239]" />
+        <div className="h-full w-1/5 bg-[var(--sme-green-accent)]" />
       </div>
 
       <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-12 sm:px-6">
@@ -255,7 +255,7 @@ export default function AdminLoginPage() {
 
         <Suspense
           fallback={
-            <div className="rounded border border-[var(--border-hairline)] bg-white p-8 text-sm text-[var(--ink-muted)]">
+            <div className="rounded border border-[var(--border-hairline)] bg-[var(--surface)] p-8 text-sm text-[var(--ink-muted)]">
               Memuat halaman masuk portal...
             </div>
           }

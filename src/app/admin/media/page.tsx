@@ -181,7 +181,7 @@ export default function AdminMediaPage() {
                 htmlFor="media-file-input"
                 className="block text-sm font-semibold text-[var(--ink)]"
               >
-                Pilih berkas gambar <span className="text-[#7A2020]">*</span>
+                Pilih berkas gambar <span className="text-[var(--danger-text)]">*</span>
               </label>
               <input
                 ref={fileInputRef}
@@ -191,7 +191,7 @@ export default function AdminMediaPage() {
                 className="block w-full rounded border border-[var(--border-strong)] bg-[var(--paper)] px-3 py-2 text-sm text-[var(--ink)] file:mr-4 file:rounded file:border-0 file:bg-[var(--sme-blue)] file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[var(--sme-blue-dark)]"
               />
               {selectedFile && (
-                <p className="text-xs text-[#2F5B12]">
+                <p className="text-xs text-[var(--sme-green-text)]">
                   Berkas siap diunggah: <strong>{selectedFile.name}</strong> (
                   {formatFileSize(selectedFile.size)})
                 </p>
@@ -205,7 +205,7 @@ export default function AdminMediaPage() {
                   className="block text-sm font-semibold text-[var(--ink)]"
                 >
                   Teks alternatif (alt text){" "}
-                  <span className="text-[#7A2020]">*</span>
+                  <span className="text-[var(--danger-text)]">*</span>
                 </label>
                 <input
                   id="media-alt-input"
@@ -238,7 +238,7 @@ export default function AdminMediaPage() {
             {uploadError && (
               <div
                 role="alert"
-                className="rounded border border-[#E0B4B4] bg-[#FDF2F2] px-4 py-3 text-sm font-medium text-[#7A2020]"
+                className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-3 text-sm font-medium text-[var(--danger-text)]"
               >
                 {uploadError}
               </div>
@@ -247,7 +247,7 @@ export default function AdminMediaPage() {
             {uploadSuccess && (
               <div
                 role="status"
-                className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-4 py-3 text-sm font-medium text-[#2F5B12]"
+                className="rounded border border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] px-4 py-3 text-sm font-medium text-[var(--sme-green-text)]"
               >
                 {uploadSuccess}
               </div>
@@ -283,7 +283,7 @@ export default function AdminMediaPage() {
           {error && (
             <div
               role="alert"
-              className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+              className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
             >
               {error}
             </div>
@@ -351,7 +351,7 @@ export default function AdminMediaPage() {
                             />
                           </div>
                           {editError && (
-                            <p role="alert" className="text-xs text-[#9A1B1B]">
+                            <p role="alert" className="text-xs text-[var(--danger-solid)]">
                               {editError}
                             </p>
                           )}
@@ -404,17 +404,17 @@ export default function AdminMediaPage() {
                             </p>
                           )}
                           <p className="text-[11px] text-[var(--ink-muted)]">
-                            {asset.mimeType.replace("image/", "").toUpperCase()} ·{" "}
+                            {asset.mimeType.replace("image/", "").toUpperCase()} Â·{" "}
                             {formatFileSize(asset.sizeBytes)}
                             {asset.width && asset.height
-                              ? ` · ${asset.width}x${asset.height} px`
+                              ? ` Â· ${asset.width}x${asset.height} px`
                               : ""}
                           </p>
                         </div>
                       )}
 
                       {!isEditing && (
-                        <div className="flex flex-wrap items-center gap-2 border-t border-[#EAE6DD] pt-3">
+                        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-3">
                           <button
                             type="button"
                             onClick={() => startEdit(asset)}
@@ -426,11 +426,11 @@ export default function AdminMediaPage() {
 
                           {canPublishOrDelete(session.role) &&
                             (confirmDeleteId === asset.id ? (
-                              <div className="inline-flex items-center gap-1.5 rounded border border-[#E0B4B4] bg-[#FDF2F2] px-2 py-1">
+                              <div className="inline-flex items-center gap-1.5 rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] px-2 py-1">
                                 <button
                                   type="button"
                                   onClick={() => void handleDelete(asset)}
-                                  className="text-xs font-bold text-[#7A2020] hover:underline px-1"
+                                  className="text-xs font-bold text-[var(--danger-text)] hover:underline px-1"
                                 >
                                   Ya, hapus
                                 </button>
@@ -446,7 +446,7 @@ export default function AdminMediaPage() {
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(asset.id)}
-                                className="inline-flex min-h-[34px] items-center gap-1 rounded border border-[#E0B4B4] bg-white px-2.5 py-1 text-xs font-semibold text-[#7A2020] hover:bg-[#FDF2F2]"
+                                className="inline-flex min-h-[34px] items-center gap-1 rounded border border-[var(--danger-border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--danger-text)] hover:bg-[var(--danger-bg)]"
                               >
                                 <Trash2
                                   className="h-3.5 w-3.5"

@@ -35,7 +35,7 @@ export default function AdminEditPublicationPage() {
           {error && (
             <div
               role="alert"
-              className="rounded border border-[#E0B4B4] bg-[#FDF2F2] p-4 text-sm text-[#7A2020]"
+              className="rounded border border-[var(--danger-border)] bg-[var(--danger-bg)] p-4 text-sm text-[var(--danger-text)]"
             >
               {error}
             </div>

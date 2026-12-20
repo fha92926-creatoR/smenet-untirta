@@ -3,12 +3,12 @@ import React from "react";
 export type BadgeTone = "open" | "closed" | "draft" | "info" | "past" | "blue";
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  open: "bg-[var(--sme-green-soft)] text-[var(--sme-green)] border-[var(--sme-green-border)]",
+  open: "bg-[var(--sme-green-soft)] text-[var(--sme-green-text)] border-[var(--sme-green-border)]",
   closed: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border-[var(--border-strong)]",
   draft: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border-[var(--border-hairline)]",
-  info: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)] border-[var(--sme-blue-border)]",
+  info: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-text)] border-[var(--sme-blue-border)]",
   past: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border-[var(--border-strong)]",
-  blue: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)] border-[var(--sme-blue-border)]",
+  blue: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-text)] border-[var(--sme-blue-border)]",
 };
 
 const DOT_CLASSES: Record<BadgeTone, string> = {

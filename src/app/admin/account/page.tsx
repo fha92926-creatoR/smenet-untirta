@@ -102,7 +102,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sme-blue)]">
-              Identitas Akun Tetap · {session.accountCode}
+              Identitas Akun Tetap Â· {session.accountCode}
             </p>
             <h2 className="font-heading text-xl font-bold text-[var(--ink)]">
               {session.displayName}
@@ -112,7 +112,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               <code className="rounded bg-[var(--paper-muted)] px-1.5 py-0.5 font-mono font-semibold text-[var(--ink)]">
                 @{session.username}
               </code>{" "}
-              · {getRoleDisplayLabel(session.role)}
+              Â· {getRoleDisplayLabel(session.role)}
             </p>
           </div>
           <StatusBadge label="Aktif" tone="open" />
@@ -122,7 +122,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
         <div
           className={`rounded border p-4 space-y-3 ${
             quotaExhausted
-              ? "border-[#B42318] bg-[#FDF2F2]"
+              ? "border-[var(--danger-solid)] bg-[var(--danger-bg)]"
               : remaining === 1
                 ? "border-[var(--border-strong)] bg-[var(--paper-muted)]"
                 : "border-[var(--sme-blue-border)] bg-[var(--sme-blue-soft)]"
@@ -135,7 +135,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
             <span
               className={`rounded px-2 py-0.5 text-xs font-bold ${
                 quotaExhausted
-                  ? "bg-[#7A2020] text-white"
+                  ? "bg-[var(--danger-solid)] text-white"
                   : "bg-white text-[var(--sme-blue-dark)]"
               }`}
             >
@@ -150,7 +150,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
                 className={`h-2.5 rounded ${
                   slot <= used
                     ? quotaExhausted
-                      ? "bg-[#B42318]"
+                      ? "bg-[var(--danger-solid)]"
                       : "bg-[var(--sme-blue)]"
                     : "bg-white border border-[var(--border-strong)]"
                 }`}
@@ -159,7 +159,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
           </div>
 
           {quotaExhausted ? (
-            <div className="flex items-start gap-2 text-xs text-[#7A2020]">
+            <div className="flex items-start gap-2 text-xs text-[var(--danger-text)]">
               <AlertTriangle
                 className="mt-0.5 h-4 w-4 shrink-0"
                 aria-hidden="true"
@@ -183,7 +183,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
 
       {/* Change Username / Password Form */}
       <section className="rounded border border-[var(--border-hairline)] bg-white p-5 sm:p-6 space-y-5">
-        <div className="flex items-center justify-between gap-2 border-b border-[#EAE6DD] pb-3">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
           <div className="flex items-center gap-2">
             <KeyRound className="h-4 w-4 text-[var(--sme-blue)]" aria-hidden="true" />
             <h2 className="font-heading text-lg font-bold text-[var(--ink)]">
@@ -214,8 +214,8 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
             role={feedback.kind === "error" ? "alert" : "status"}
             className={`rounded border p-4 flex items-start gap-2.5 text-sm ${
               feedback.kind === "success"
-                ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[#2F5B12]"
-                : "border-[#E0B4B4] bg-[#FDF2F2] text-[#7A2020]"
+                ? "border-[var(--sme-green-border)] bg-[var(--sme-green-soft)] text-[var(--sme-green-text)]"
+                : "border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-text)]"
             }`}
           >
             {feedback.kind === "success" ? (
@@ -225,7 +225,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               />
             ) : (
               <ShieldAlert
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#9A1B1B]"
+                className="mt-0.5 h-5 w-5 shrink-0 text-[var(--danger-text)]"
                 aria-hidden="true"
               />
             )}
@@ -239,7 +239,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               htmlFor="acc-current-password"
               className="block text-sm font-semibold text-[var(--ink)]"
             >
-              Password saat ini <span className="text-[#7A2020]">*</span>
+              Password saat ini <span className="text-[var(--danger-text)]">*</span>
             </label>
             <input
               id="acc-current-password"
@@ -248,7 +248,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               placeholder="Wajib diisi untuk verifikasi pemilik akun"
-              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
             />
           </div>
 
@@ -266,7 +266,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               spellCheck={false}
               value={newUsername}
               onChange={(e) => setNewUsername(e.target.value)}
-              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
+              className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
             />
             <p className="text-xs text-[var(--ink-muted)]">
               3 sampai 32 karakter huruf kecil, angka, titik (.), garis bawah
@@ -289,7 +289,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimal 8 karakter"
-                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
               />
             </div>
 
@@ -307,12 +307,12 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Ulangi password baru"
-                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)]"
+                className="w-full rounded border border-[var(--border-strong)] bg-white px-3.5 py-2.5 text-sm font-mono text-[var(--ink)] dark:bg-[var(--surface)] dark:text-[var(--ink)]"
               />
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-[#EAE6DD] pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-[var(--border-hairline)] pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-[var(--ink-muted)]">
               {quotaExhausted
                 ? "Kuota 3x sudah habis. Menyimpan perubahan lagi akan memblokir akun ini."
@@ -323,7 +323,7 @@ function AccountSettingsContent({ session }: { session: AuthSession }) {
               disabled={submitting}
               className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded px-5 py-2 text-sm font-semibold text-white disabled:opacity-60 ${
                 quotaExhausted
-                  ? "bg-[#9A1B1B] hover:bg-[#7A1515]"
+                  ? "bg-[var(--danger-solid-hover)] hover:bg-[var(--danger-solid-hover)]"
                   : "bg-[var(--sme-blue)] hover:bg-[var(--sme-blue-dark)]"
               }`}
             >

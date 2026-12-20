@@ -35,23 +35,23 @@ const CATEGORY_META: Record<
   bph: {
     label: "BPH",
     cardClass:
-      "border border-[var(--sme-blue-border)] border-t-[3px] border-t-[var(--sme-blue)] bg-white text-[var(--ink)]",
-    badgeClass: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)] border border-[var(--sme-blue-border)]",
-    avatarBg: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-dark)]",
+      "border border-[var(--sme-blue-border)] border-t-[3px] border-t-[var(--sme-blue)] bg-[var(--surface)] text-[var(--ink)]",
+    badgeClass: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-text)] border border-[var(--sme-blue-border)]",
+    avatarBg: "bg-[var(--sme-blue-soft)] text-[var(--sme-blue-text)]",
   },
   divisi: {
     label: "Divisi",
     cardClass:
-      "border border-[var(--sme-green-border)] border-t-[3px] border-t-[var(--sme-green)] bg-white text-[var(--ink)]",
-    badgeClass: "bg-[var(--sme-green-soft)] text-[#2F5B12] border border-[var(--sme-green-border)]",
-    avatarBg: "bg-[var(--sme-green-soft)] text-[#2F5B12]",
+      "border border-[var(--sme-green-border)] border-t-[3px] border-t-[var(--sme-green)] bg-[var(--surface)] text-[var(--ink)]",
+    badgeClass: "bg-[var(--sme-green-soft)] text-[var(--sme-green-text)] border border-[var(--sme-green-border)]",
+    avatarBg: "bg-[var(--sme-green-soft)] text-[var(--sme-green-text)]",
   },
   staf: {
     label: "Sub-Tim / Staf",
     cardClass:
-      "border border-[var(--border-strong)] border-t-[3px] border-t-[var(--ink-muted)] bg-[var(--paper)] text-[var(--ink)]",
+      "border border-[var(--border-strong)] border-t-[3px] border-t-[var(--ink-muted)] bg-[var(--surface)] text-[var(--ink)]",
     badgeClass: "bg-[var(--paper-muted)] text-[var(--ink-secondary)] border border-[var(--border-strong)]",
-    avatarBg: "bg-[#EAE6DD] text-[var(--ink-secondary)]",
+    avatarBg: "bg-[var(--paper-muted)] text-[var(--ink-secondary)]",
   },
 };
 
@@ -355,7 +355,7 @@ export function OrgFlowchart({
       </div>
 
       {/* Desktop Flowchart Canvas */}
-      <div className="hidden md:block overflow-x-auto rounded border border-[var(--border-hairline)] bg-[#F5F3EE] p-6">
+      <div className="hidden md:block overflow-x-auto rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-6">
         <div className="inline-flex min-w-full flex-col items-center gap-8">
           {forest.map((root) => (
             <DesktopFlowBranch
@@ -370,7 +370,7 @@ export function OrgFlowchart({
       </div>
 
       {/* Mobile Vertical Flowchart */}
-      <div className="md:hidden rounded border border-[var(--border-hairline)] bg-[#F5F3EE] p-4 space-y-6">
+      <div className="md:hidden rounded border border-[var(--border-hairline)] bg-[var(--paper-muted)] p-4 space-y-6">
         {forest.map((root) => (
           <MobileFlowBranch
             key={root.id}
